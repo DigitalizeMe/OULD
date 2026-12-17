@@ -1,0 +1,52 @@
+@prefix ex:    <http://example.org/example#> .
+@prefix ould:  <https://w3id.org/cmod/ould#> .
+@prefix ocp:   <https://w3id.org/cmod/ocp#> .
+@prefix prov:  <http://www.w3.org/ns/prov#> .
+@prefix time:  <http://www.w3.org/2006/time#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+
+# OULD-S-07. Three updates form a closed chain along ould:hasSuccessor.
+# Both directions are asserted so the chain does not depend on the inverse template.
+# ex:cc_a is the step whose predecessor is later in update time.
+
+ex:cc_entity a ould:UpdatableEntity ;
+    ould:hasUpdateChain ex:cc_chain .
+
+ex:cc_chain a ould:UpdateChain ;
+    ould:hasUpdateChainElement ex:cc_a, ex:cc_b, ex:cc_c .
+
+ex:cc_a a ould:Update ;
+    ould:hasUpdatableEntity ex:cc_entity ;
+    ould:isUpdateChainElementOf ex:cc_chain ;
+    ould:hasSuccessor ex:cc_b ;
+    ould:hasPredecessor ex:cc_c ;
+    prov:wasGeneratedBy ex:cc_act_a ;
+    time:inXSDDateTime "2025-01-01T10:00:00Z"^^xsd:dateTime ;
+    ocp:hasActualTime "2024-12-01T10:00:00Z"^^xsd:dateTime .
+
+ex:cc_b a ould:Update ;
+    ould:hasUpdatableEntity ex:cc_entity ;
+    ould:isUpdateChainElementOf ex:cc_chain ;
+    ould:hasSuccessor ex:cc_c ;
+    ould:hasPredecessor ex:cc_a ;
+    prov:wasGeneratedBy ex:cc_act_b ;
+    time:inXSDDateTime "2025-02-01T10:00:00Z"^^xsd:dateTime ;
+    ocp:hasActualTime "2025-01-15T10:00:00Z"^^xsd:dateTime .
+
+ex:cc_c a ould:Update ;
+    ould:hasUpdatableEntity ex:cc_entity ;
+    ould:isUpdateChainElementOf ex:cc_chain ;
+    ould:hasSuccessor ex:cc_a ;
+    ould:hasPredecessor ex:cc_b ;
+    prov:wasGeneratedBy ex:cc_act_c ;
+    time:inXSDDateTime "2025-03-01T10:00:00Z"^^xsd:dateTime ;
+    ocp:hasActualTime "2025-02-15T10:00:00Z"^^xsd:dateTime .
+
+ex:cc_act_a a ould:UpdateActivity ;
+    prov:generated ex:cc_a .
+
+ex:cc_act_b a ould:UpdateActivity ;
+    prov:generated ex:cc_b .
+
+ex:cc_act_c a ould:UpdateActivity ;
+    prov:generated ex:cc_c .

@@ -1,0 +1,129 @@
+@prefix ex: <http://example.org/example#> .
+@prefix occp: <https://w3id.org/cmod/occp#> .
+@prefix ocp: <https://w3id.org/cmod/ocp#> .
+@prefix ould: <https://w3id.org/cmod/ould#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+
+# ====================================================================================
+# OULD_OCCP_S09_SiteChronology
+# Goal:
+#   - Site-level chronology links and temporal structure across entities.
+#   - Demonstrates:
+#       * ould:hasChronologyEntry to OCP/OCCP temporal entities
+#   - Related:
+#       * SPARQL/series/S09_site_phases_and_links.rq (CQ10)
+#       * CONSTRUCT 03_update_entity_link
+# ====================================================================================
+
+
+ex:ConstructionLifecycle ocp:containsPhase ex:phaseB_model_review ;
+    ocp:lifecycleOf ex:IFC_Architecture_parsed .
+
+ex:cycleA_building_review ocp:belongsToProcess ex:Lifecycle_IfcBuilding ;
+    ocp:hasCycleNumber 1 .
+
+ex:cycleA_floor_review ocp:belongsToProcess ex:Lifecycle_floor .
+
+ex:cycleA_model_review ocp:hasCycleNumber 1 .
+
+ex:cycleA_slab_left_review ocp:belongsToProcess ex:Lifecycle_slab_left ;
+    ocp:hasCycleNumber 1 .
+
+ex:cycleA_slab_review ocp:belongsToProcess ex:Lifecycle_IfcSlab ;
+    ocp:hasCycleNumber 1 .
+
+ex:cycleA_slab_right_review ocp:belongsToProcess ex:Lifecycle_slab_right ;
+    ocp:hasCycleNumber 1 .
+
+ex:Lifecycle_IFC_Site a ocp:Process ;
+    ocp:containsPhase ex:phaseA_site ;
+    ocp:hasProcessID "Lifecycle_IFC_Site_001" ;
+    ocp:lifecycleOf ex:IFC_Site_parsed .
+
+ex:instant_EndOfPlanning_site a time:Instant ;
+    ocp:hasEstimatedTime "2025-01-31T23:59:59Z"^^xsd:dateTime .
+
+ex:phaseA_building ocp:belongsToProcess ex:Lifecycle_IfcBuilding .
+
+ex:phaseA_floor ocp:belongsToProcess ex:Lifecycle_floor .
+
+ex:phaseA_slab ocp:belongsToProcess ex:Lifecycle_IfcSlab .
+
+ex:phaseA_slab_left ocp:belongsToProcess ex:Lifecycle_slab_left .
+
+ex:phaseA_slab_right ocp:belongsToProcess ex:Lifecycle_slab_right .
+
+ex:phaseB_building_review ocp:belongsToProcess ex:Lifecycle_IfcBuilding .
+
+ex:phaseB_floor_review ocp:belongsToProcess ex:Lifecycle_floor .
+
+ex:phaseB_slab_left_review ocp:belongsToProcess ex:Lifecycle_slab_left .
+
+ex:phaseB_slab_review ocp:belongsToProcess ex:Lifecycle_IfcSlab .
+
+ex:phaseB_slab_right_review ocp:belongsToProcess ex:Lifecycle_slab_right .
+
+ex:ua_site_container_init a ould:UpdateActivity ;
+    prov:generated ex:ue_site_container_init ;
+    ould:hasUpdatedEvent ex:instant_BeginningOfPlanning_site .
+
+ex:IFC_Site_parsed a ould:UpdatableEntity ;
+    ould:hasChronologyEntry ex:instant_BeginningOfPlanning_site,
+        ex:phaseA_site ;
+    ould:hasUpdateChain ex:uc_site_container .
+
+ex:uc_site_container a ould:UpdateChain ;
+    ould:hasUpdateChainElement ex:ue_site_container_init .
+
+ex:ue_site_container_init a time:Instant,
+        ould:Update ;
+    time:inXSDDateTime "2025-01-05T05:07:46Z"^^xsd:dateTime ;
+    prov:wasGeneratedBy ex:ua_site_container_init ;
+    ocp:hasActualTime "2025-01-01T08:05:00Z"^^xsd:dateTime ;
+    ould:hasUpdatableEntity ex:IFC_Site_parsed ;
+    ould:isUpdateChainElementOf ex:uc_site_container .
+
+ex:Lifecycle_IfcBuilding a ocp:Process ;
+    ocp:containsPhase ex:phaseA_building,
+        ex:phaseB_building_review ;
+    ocp:hasProcessID "Lifecycle_IfcBuilding_001" ;
+    ocp:lifecycleOf ex:IfcBuilding .
+
+ex:Lifecycle_IfcSlab a ocp:Process ;
+    ocp:containsPhase ex:phaseA_slab,
+        ex:phaseB_slab_review ;
+    ocp:hasProcessID "Lifecycle_IfcSlab_001" ;
+    ocp:lifecycleOf ex:IfcSlab .
+
+ex:Lifecycle_floor a ocp:Process ;
+    ocp:containsPhase ex:phaseA_floor,
+        ex:phaseB_floor_review ;
+    ocp:hasProcessID "Lifecycle_floor_001" ;
+    ocp:lifecycleOf ex:floor .
+
+ex:Lifecycle_slab_left a ocp:Process ;
+    ocp:containsPhase ex:phaseA_slab_left,
+        ex:phaseB_slab_left_review ;
+    ocp:hasProcessID "Lifecycle_slab_left_001" ;
+    ocp:lifecycleOf ex:house_-_roof_-_slab_left .
+
+ex:Lifecycle_slab_right a ocp:Process ;
+    ocp:containsPhase ex:phaseA_slab_right,
+        ex:phaseB_slab_right_review ;
+    ocp:hasProcessID "Lifecycle_slab_right_001" ;
+    ocp:lifecycleOf ex:house_-_roof_-_slab_right .
+
+ex:instant_BeginningOfPlanning_site a time:Instant,
+        time:TemporalEntity,
+        occp:BeginningOfPlanning ;
+    ocp:belongsToPhase ex:phaseA_site ;
+    ocp:hasActualTime "2025-01-01T08:00:00Z"^^xsd:dateTime ;
+    ocp:startsPhase ex:phaseA_site .
+
+ex:phaseA_site a occp:PhaseA_Planning ;
+    ocp:belongsToProcess ex:Lifecycle_IFC_Site ;
+    ocp:hasActualBeginning ex:instant_BeginningOfPlanning_site ;
+    ocp:hasEstimatedEnd ex:instant_EndOfPlanning_site .

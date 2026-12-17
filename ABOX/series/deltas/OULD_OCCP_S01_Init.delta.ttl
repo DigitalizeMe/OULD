@@ -1,0 +1,60 @@
+@prefix ex: <http://example.org/example#> .
+@prefix occp: <https://w3id.org/cmod/occp#> .
+@prefix ocp: <https://w3id.org/cmod/ocp#> .
+@prefix ould: <https://w3id.org/cmod/ould#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+
+# ====================================================================================
+# OULD_OCCP_S01_Init
+# Goal:
+#   - Bootstrap the publication example: OCP/OCCP process and phases, first UpdateChain and Update on IFC_Architecture_parsed
+#   - dual chronology (ocp:hasActualTime vs time:inXSDDateTime).
+#   - Demonstrates:
+#       * ould:UpdatableEntity, ould:UpdateChain, ould:Update (as time:Instant)
+#       * ocp:Process / occp phase typing, ocp:hasEstimatedEnd on time:Instant
+#       * prov:wasGeneratedBy / prov:generated for UpdateActivity
+#   - Related:
+#       * SPARQL/series/S01_latest_state_per_entity.rq (CQ2 chain ends)
+#       * CONSTRUCT 03, 04, 06, 07 and 08 on S14 (see _shared/pipeline_order.py)
+#       * SHACL: Update, UpdateActivity, UpdateChain, UpdatableEntity
+# ====================================================================================
+
+
+ex:ConstructionLifecycle a ocp:Process ;
+    ocp:containsPhase ex:phaseA_model ;
+    ocp:hasProcessID "ConstructionLifecycle_001" .
+
+ex:IFC_Architecture_parsed a ould:UpdatableEntity ;
+    ould:hasChronologyEntry ex:instant_BeginningOfPlanning_model ;
+    ould:hasHash "h_IFC_Architecture_v1" ;
+    ould:hasIFCModelID "2XPjUk2q9pQdibXj5p2Iwm" ;
+    ould:hasUpdateChain ex:uc_model .
+
+ex:instant_EstimatedEndOfPlanning_model a time:Instant ;
+    ocp:hasEstimatedTime "2025-01-31T17:00:00Z"^^xsd:dateTime .
+
+ex:ua_model_init a ould:UpdateActivity ;
+    prov:generated ex:ue_model_v1 .
+
+ex:instant_BeginningOfPlanning_model a occp:BeginningOfPlanning ;
+    ocp:hasActualTime "2025-01-01T08:00:00Z"^^xsd:dateTime ;
+    ocp:startsPhase ex:phaseA_model .
+
+ex:phaseA_model a occp:PhaseA_Planning ;
+    ocp:belongsToProcess ex:ConstructionLifecycle ;
+    ocp:hasActualBeginning ex:instant_BeginningOfPlanning_model ;
+    ocp:hasEstimatedEnd ex:instant_EstimatedEndOfPlanning_model .
+
+ex:uc_model a ould:UpdateChain ;
+    ould:hasUpdateChainElement ex:ue_model_v1 .
+
+ex:ue_model_v1 a time:Instant,
+        ould:Update ;
+    time:inXSDDateTime "2025-01-02T19:37:50Z"^^xsd:dateTime ;
+    prov:wasGeneratedBy ex:ua_model_init ;
+    ocp:hasActualTime "2025-01-01T08:00:00Z"^^xsd:dateTime ;
+    ould:hasUpdatableEntity ex:IFC_Architecture_parsed ;
+    ould:isUpdateChainElementOf ex:uc_model .

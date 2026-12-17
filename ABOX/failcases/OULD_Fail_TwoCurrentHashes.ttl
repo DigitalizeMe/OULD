@@ -1,0 +1,37 @@
+@prefix ex:    <http://example.org/example#> .
+@prefix amo:   <https://w3id.org/cmod/amo#> .
+@prefix ould:  <https://w3id.org/cmod/ould#> .
+@prefix ocp:   <https://w3id.org/cmod/ocp#> .
+@prefix prov:  <http://www.w3.org/ns/prov#> .
+@prefix time:  <http://www.w3.org/2006/time#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+
+# Two current hashes on one entity. History belongs on the activity, not on the entity.
+
+ex:two_area a amo:Area ;
+    amo:hasAnchor ex:two_anchor ;
+    amo:hasCRSCode "EPSG:25832" .
+
+ex:two_anchor a amo:Anchor ;
+    amo:isAnchorOf ex:two_area ;
+    amo:hasCRSCode "EPSG:25832" ;
+    amo:refersToIfcElement "3zR0BOEcLADRKln4HYporH" .
+
+ex:two_entity a ould:UpdatableEntity ;
+    ould:hasHash "h_old" , "h_new" ;
+    ould:hasUpdateChain ex:two_chain ;
+    amo:hasSpatialScope ex:two_anchor .
+
+ex:two_chain a ould:UpdateChain ;
+    ould:hasUpdateChainElement ex:two_u .
+
+ex:two_u a ould:Update ;
+    ould:hasUpdatableEntity ex:two_entity ;
+    ould:isUpdateChainElementOf ex:two_chain ;
+    prov:wasGeneratedBy ex:two_act ;
+    time:inXSDDateTime "2025-03-01T10:00:00Z"^^xsd:dateTime ;
+    ocp:hasActualTime "2025-02-01T10:00:00Z"^^xsd:dateTime .
+
+ex:two_act a ould:UpdateActivity ;
+    prov:generated ex:two_u ;
+    ould:hasNewHash "h_new" .

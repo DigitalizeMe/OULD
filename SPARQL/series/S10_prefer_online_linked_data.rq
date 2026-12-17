@@ -1,0 +1,10 @@
+PREFIX ould: <https://w3id.org/cmod/ould#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+
+# Prefer online URL if present, else fall back to offline path.
+SELECT ?ld (COALESCE(?online, ?offline) AS ?preferred) ?online ?offline WHERE {
+  ?ld a ould:LinkedData .
+  OPTIONAL { ?ld ould:hasOnlineData  ?online }
+  OPTIONAL { ?ld ould:hasOfflineData ?offline }
+}
+

@@ -1,0 +1,20 @@
+PREFIX ould: <https://w3id.org/cmod/ould#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX ocp: <https://w3id.org/cmod/ocp#>
+
+# Chain heads and chain length per entity.
+# - Head: the latest update state (M5), i.e. the chain element without a successor
+#   (no other update has it as predecessor). Chain membership is read in both directions.
+# - ?t is the update timestamp (time:inXSDDateTime) of the head, not the building chronology.
+# - Length: count of head and all its predecessors via ould:hasPredecessor*
+SELECT ?entity ?head ?t (COUNT(DISTINCT ?u) AS ?chainLength) WHERE {
+  ?entity ould:hasUpdateChain ?chain .
+  { ?chain ould:hasUpdateChainElement ?head } UNION { ?head ould:isUpdateChainElementOf ?chain }
+  FILTER NOT EXISTS { ?next ould:hasPredecessor ?head }
+
+  OPTIONAL { ?head time:inXSDDateTime ?t }
+
+  ?head ould:hasPredecessor* ?u .
+}
+GROUP BY ?entity ?head ?t
+ORDER BY ?entity ?t

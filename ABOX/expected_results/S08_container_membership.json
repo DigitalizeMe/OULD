@@ -1,0 +1,20 @@
+[
+  {
+    "entity": "http://example.org/example#IFC_Site_parsed"
+  },
+  {
+    "entity": "http://example.org/example#IfcBuilding"
+  },
+  {
+    "entity": "http://example.org/example#IfcSlab"
+  },
+  {
+    "entity": "http://example.org/example#floor"
+  },
+  {
+    "entity": "http://example.org/example#house_-_roof_-_slab_left"
+  },
+  {
+    "entity": "http://example.org/example#house_-_roof_-_slab_right"
+  }
+]

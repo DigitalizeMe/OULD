@@ -1,0 +1,4 @@
+@prefix ns1: <https://w3id.org/cmod/ould#> .
+
+<http://example.org/nachweis#U> ns1:hasUpdatableEntity <http://example.org/nachweis#Entity> .
+

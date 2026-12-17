@@ -1,0 +1,47 @@
+[
+  {
+    "ld": "http://example.org/example#floor_material_pdf",
+    "generic": "C:/linked/floor/Material_Info.pdf",
+    "offline": "C:/linked/floor/Material_Info.pdf"
+  },
+  {
+    "ld": "http://example.org/example#floor_material_online",
+    "generic": null,
+    "offline": null
+  },
+  {
+    "ld": "http://example.org/example#floor_material_pdf_v2",
+    "generic": null,
+    "offline": "C:/linked/floor/Material_Info_v2.pdf"
+  },
+  {
+    "ld": "http://example.org/example#slab_left_drawing_online",
+    "generic": null,
+    "offline": null
+  },
+  {
+    "ld": "http://example.org/example#slab_left_drawing_pdf",
+    "generic": null,
+    "offline": "C:/linked/slab_left/Drawing.pdf"
+  },
+  {
+    "ld": "http://example.org/example#slab_left_drawing_pdf_v2a",
+    "generic": null,
+    "offline": "C:/linked/slab_left/Drawing_v2a.pdf"
+  },
+  {
+    "ld": "http://example.org/example#slab_left_drawing_pdf_v3",
+    "generic": null,
+    "offline": "C:/linked/slab_left/Drawing_v3.pdf"
+  },
+  {
+    "ld": "http://example.org/example#slab_right_manufacturer_online",
+    "generic": null,
+    "offline": null
+  },
+  {
+    "ld": "http://example.org/example#slab_right_manufacturer_pdf",
+    "generic": null,
+    "offline": "C:/linked/slab_right/Manufacturer_Info.pdf"
+  }
+]

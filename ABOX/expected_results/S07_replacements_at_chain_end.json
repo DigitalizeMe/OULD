@@ -1,0 +1,12 @@
+[
+  {
+    "activity": "http://example.org/example#ua_floor_ld_replace_2025_01_12",
+    "replaced": "http://example.org/example#ue_floor_ld_2025_01_08",
+    "numReplacedForActivity": "1"
+  },
+  {
+    "activity": "http://example.org/example#ua_slab_left_ld_2025_01_09_alt",
+    "replaced": "http://example.org/example#ue_slab_left_ld_2025_01_08",
+    "numReplacedForActivity": "1"
+  }
+]

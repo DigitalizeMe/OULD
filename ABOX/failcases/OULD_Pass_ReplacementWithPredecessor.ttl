@@ -1,0 +1,37 @@
+@prefix ex:    <http://example.org/example#> .
+@prefix ould:  <https://w3id.org/cmod/ould#> .
+@prefix ocp:   <https://w3id.org/cmod/ocp#> .
+@prefix prov:  <http://www.w3.org/ns/prov#> .
+@prefix time:  <http://www.w3.org/2006/time#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+
+# OULD-S-04 positive. The generated update follows the replaced update in the
+# same chain and on the same entity. The graph must stay conformant.
+
+ex:s04p_entity a ould:UpdatableEntity ;
+    ould:hasUpdateChain ex:s04p_chain .
+
+ex:s04p_chain a ould:UpdateChain ;
+    ould:hasUpdateChainElement ex:s04p_old, ex:s04p_new .
+
+ex:s04p_old a ould:Update ;
+    ould:hasUpdatableEntity ex:s04p_entity ;
+    ould:isUpdateChainElementOf ex:s04p_chain ;
+    prov:wasGeneratedBy ex:s04p_act_old ;
+    time:inXSDDateTime "2025-03-01T10:00:00Z"^^xsd:dateTime ;
+    ocp:hasActualTime "2025-02-01T10:00:00Z"^^xsd:dateTime .
+
+ex:s04p_act_old a ould:UpdateActivity ;
+    prov:generated ex:s04p_old .
+
+ex:s04p_new a ould:Update ;
+    ould:hasUpdatableEntity ex:s04p_entity ;
+    ould:isUpdateChainElementOf ex:s04p_chain ;
+    ould:hasPredecessor ex:s04p_old ;
+    prov:wasGeneratedBy ex:s04p_repl ;
+    time:inXSDDateTime "2025-03-02T10:00:00Z"^^xsd:dateTime ;
+    ocp:hasActualTime "2025-02-02T10:00:00Z"^^xsd:dateTime .
+
+ex:s04p_repl a ould:UpdateReplacementActivity ;
+    prov:generated ex:s04p_new ;
+    ould:replacesUpdate ex:s04p_old .

@@ -1,0 +1,78 @@
+@prefix ex:    <http://example.org/example#> .
+@prefix ould:  <https://w3id.org/cmod/ould#> .
+@prefix ocp:   <https://w3id.org/cmod/ocp#> .
+@prefix amo:   <https://w3id.org/cmod/amo#> .
+@prefix prov:  <http://www.w3.org/ns/prov#> .
+@prefix time:  <http://www.w3.org/2006/time#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+
+# OULD-S-02. The warning fires only when neither the Update nor its UpdatableEntity
+# has amo:hasSpatialScope. Anchors are not mandatory.
+# ex:s02_u has an entity anchor and no update anchor, so it stays silent.
+# ex:s02_ok carries the entity anchor on the update and stays silent.
+# ex:s02_none has neither and is the Warning.
+# ex:s02_none_entity is LinkedData. amo:SpatiallyScopedEntityShape excludes
+# LinkedData, so this file isolates ould:UpdateWithoutAnchorShape.
+
+ex:s02_area a amo:Area ;
+    amo:hasAnchor ex:s02_anchor ;
+    amo:hasCRSCode "EPSG:25832" .
+
+ex:s02_anchor a amo:Anchor ;
+    amo:isAnchorOf ex:s02_area ;
+    amo:hasCRSCode "EPSG:25832" ;
+    amo:refersToIfcElement "3zR0BOEcLADRKln4HYporH" .
+
+ex:s02_entity a ould:UpdatableEntity ;
+    ould:hasUpdateChain ex:s02_chain ;
+    amo:hasSpatialScope ex:s02_anchor .
+
+ex:s02_chain a ould:UpdateChain ;
+    ould:hasUpdateChainElement ex:s02_u .
+
+ex:s02_u a ould:Update ;
+    ould:hasUpdatableEntity ex:s02_entity ;
+    ould:isUpdateChainElementOf ex:s02_chain ;
+    prov:wasGeneratedBy ex:s02_act ;
+    time:inXSDDateTime "2025-03-01T10:00:00Z"^^xsd:dateTime ;
+    ocp:hasActualTime "2025-02-01T10:00:00Z"^^xsd:dateTime .
+
+ex:s02_act a ould:UpdateActivity ;
+    prov:generated ex:s02_u .
+
+ex:s02_ok_entity a ould:UpdatableEntity ;
+    ould:hasUpdateChain ex:s02_ok_chain ;
+    amo:hasSpatialScope ex:s02_anchor .
+
+ex:s02_ok_chain a ould:UpdateChain ;
+    ould:hasUpdateChainElement ex:s02_ok_u .
+
+ex:s02_ok_u a ould:Update ;
+    ould:hasUpdatableEntity ex:s02_ok_entity ;
+    ould:isUpdateChainElementOf ex:s02_ok_chain ;
+    amo:hasSpatialScope ex:s02_anchor ;
+    prov:wasGeneratedBy ex:s02_ok_act ;
+    time:inXSDDateTime "2025-03-02T10:00:00Z"^^xsd:dateTime ;
+    ocp:hasActualTime "2025-02-02T10:00:00Z"^^xsd:dateTime .
+
+ex:s02_ok_act a ould:UpdateActivity ;
+    prov:generated ex:s02_ok_u .
+
+ex:s02_none_entity a ould:UpdatableEntity , ould:LinkedData ;
+    ould:hasUpdateChain ex:s02_none_chain ;
+    ould:hasOfflineData "s02_none.ifc" ;
+    ould:hasChronologyEntry ex:s02_none_u ;
+    prov:generatedAtTime "2025-02-03T10:00:00Z"^^xsd:dateTime .
+
+ex:s02_none_chain a ould:UpdateChain ;
+    ould:hasUpdateChainElement ex:s02_none_u .
+
+ex:s02_none_u a ould:Update ;
+    ould:hasUpdatableEntity ex:s02_none_entity ;
+    ould:isUpdateChainElementOf ex:s02_none_chain ;
+    prov:wasGeneratedBy ex:s02_none_act ;
+    time:inXSDDateTime "2025-03-03T10:00:00Z"^^xsd:dateTime ;
+    ocp:hasActualTime "2025-02-03T10:00:00Z"^^xsd:dateTime .
+
+ex:s02_none_act a ould:UpdateActivity ;
+    prov:generated ex:s02_none_u .

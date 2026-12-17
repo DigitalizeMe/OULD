@@ -1,0 +1,42 @@
+[
+  {
+    "leaf": "http://example.org/example#IfcBuilding",
+    "root": "http://example.org/example#IFC_Architecture_parsed",
+    "p1": "http://example.org/example#IFC_Architecture_parsed",
+    "p2": null,
+    "p3": null,
+    "path": "http://example.org/example#IFC_Architecture_parsed > http://example.org/example#IfcBuilding"
+  },
+  {
+    "leaf": "http://example.org/example#floor",
+    "root": "http://example.org/example#IFC_Architecture_parsed",
+    "p1": "http://example.org/example#IfcSlab",
+    "p2": "http://example.org/example#IFC_Architecture_parsed",
+    "p3": null,
+    "path": "http://example.org/example#IFC_Architecture_parsed > http://example.org/example#IfcSlab > http://example.org/example#floor"
+  },
+  {
+    "leaf": "http://example.org/example#house_-_roof_-_slab_left",
+    "root": "http://example.org/example#IFC_Architecture_parsed",
+    "p1": "http://example.org/example#IfcSlab",
+    "p2": "http://example.org/example#IFC_Architecture_parsed",
+    "p3": null,
+    "path": "http://example.org/example#IFC_Architecture_parsed > http://example.org/example#IfcSlab > http://example.org/example#house_-_roof_-_slab_left"
+  },
+  {
+    "leaf": "http://example.org/example#house_-_roof_-_slab_right",
+    "root": "http://example.org/example#IFC_Architecture_parsed",
+    "p1": "http://example.org/example#IfcSlab",
+    "p2": "http://example.org/example#IFC_Architecture_parsed",
+    "p3": null,
+    "path": "http://example.org/example#IFC_Architecture_parsed > http://example.org/example#IfcSlab > http://example.org/example#house_-_roof_-_slab_right"
+  },
+  {
+    "leaf": "http://example.org/example#IFC_Site_parsed",
+    "root": "http://example.org/example#IFC_Site_parsed",
+    "p1": null,
+    "p2": null,
+    "p3": null,
+    "path": "http://example.org/example#IFC_Site_parsed"
+  }
+]

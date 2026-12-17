@@ -1,0 +1,372 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+   xmlns:dct="http://purl.org/dc/terms/"
+   xmlns:foaf="http://xmlns.com/foaf/0.1/"
+   xmlns:owl="http://www.w3.org/2002/07/owl#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+   xmlns:vann="http://purl.org/vocab/vann/"
+>
+  <rdf:Description rdf:about="https://w3id.org/cmod/ould#UpdateChain">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/prov#Collection"/>
+    <owl:disjointWith rdf:resource="https://w3id.org/cmod/ould#UpdatableEntity"/>
+    <rdfs:comment xml:lang="en">Logical grouping/collection of Update events for a given UpdatableEntity. Members are Update events. SHACL constraints for conformant usage: (1) At least one member must be declared via ould:hasUpdateChainElement. (2) All values of ould:hasUpdateChainElement must be ould:Update events.</rdfs:comment>
+    <rdfs:label xml:lang="en">Update Chain</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/cmod/ould#hasPreviousHash">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="https://w3id.org/cmod/ould#UpdateActivity"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:comment xml:lang="en">Old hash observed by the update activity (delta). SHACL constraint: If ould:hasPreviousHash is provided, ould:hasNewHash must be provided and must differ.</rdfs:comment>
+    <rdfs:label xml:lang="en">has previous hash</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/cmod/ould#hasNewOnlineData">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:subPropertyOf rdf:resource="https://w3id.org/cmod/ould#hasNewDataLocation"/>
+    <rdfs:domain rdf:resource="https://w3id.org/cmod/ould#UpdateActivity"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#anyURI"/>
+    <rdfs:comment xml:lang="en">New online URL produced by the update activity.</rdfs:comment>
+    <rdfs:label xml:lang="en">has new online data</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/cmod/ould#UpdateReplacementActivity">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/cmod/ould#UpdateActivity"/>
+    <rdfs:comment xml:lang="en">Update activity that replaces the last Update of an update chain. The new Update is generated via prov:generated or its inverse prov:wasGeneratedBy and follows the replaced Update via ould:hasPredecessor. Update chains stay linear. Branches and merges are not modelled, versioning of alternative states is left to Git. SHACL constraints for conformant usage: (1) Must generate exactly one ould:Update event via prov:generated or its inverse prov:wasGeneratedBy. (2) Must reference exactly one replaced ould:Update event via ould:replacesUpdate. (3) Violation: the replaced Update must not have a successor other than the ould:Update that this same UpdateReplacementActivity generates via prov:generated or prov:wasGeneratedBy. (4) Violation: each Update generated via prov:generated or prov:wasGeneratedBy must follow the replaced Update via ould:hasPredecessor, and both Updates must belong to the same UpdateChain and the same UpdatableEntity.</rdfs:comment>
+    <rdfs:label xml:lang="en">Update Replacement Activity</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/cmod/ould#hasHash">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="https://w3id.org/cmod/ould#UpdatableEntity"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:comment xml:lang="en">Current content hash of this updatable entity's latest state. At most one current hash. Older hashes stay on the update activity as ould:hasPreviousHash and ould:hasNewHash. SHACL constraint: at most one string.</rdfs:comment>
+    <rdfs:label xml:lang="en">has hash</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/cmod/ould#hasSuccessorTransitive">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#TransitiveProperty"/>
+    <rdfs:domain rdf:resource="https://w3id.org/cmod/ould#Update"/>
+    <rdfs:range rdf:resource="https://w3id.org/cmod/ould#Update"/>
+    <owl:inverseOf rdf:resource="https://w3id.org/cmod/ould#hasPredecessorTransitive"/>
+    <rdfs:comment xml:lang="en">Transitive super-property of ould:hasSuccessor. Links an Update to every later Update of the same chain. Intended for OWL reasoners. Data should assert only ould:hasSuccessor. Without a reasoner use the property path ould:hasSuccessor+.</rdfs:comment>
+    <rdfs:label xml:lang="en">has successor (transitive)</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/cmod/ould#Container">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/cmod/ould#UpdatableEntity"/>
+    <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/prov#Collection"/>
+    <rdfs:comment xml:lang="en">Container that groups UpdatableEntities; also a prov:Collection so hadMember applies. SHACL constraint for conformant usage: ould:contains must point to ould:UpdatableEntity individuals.</rdfs:comment>
+    <rdfs:label xml:lang="en">Container</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/cmod/ould#entryTime">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="https://w3id.org/cmod/ould#Update"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+    <rdfs:comment xml:lang="en">Convenience timestamp with time zone (e.g. 2025-03-01T08:00:00Z) on the Update event; prefer time:inXSDDateTime. When present, ould:EntryAndActivityTimeFormatShape requires xsd:dateTime in UTC with a trailing Z. +00:00 and -00:00 are the same UTC form. ocp:hasActualTime, ocp:hasEstimatedTime, time:inXSDDateTime and prov:generatedAtTime are checked by the OCP time format shape, not here.</rdfs:comment>
+    <rdfs:label xml:lang="en">entry time</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/cmod/ould#hasPreviousDataLocation">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="https://w3id.org/cmod/ould#UpdateActivity"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2000/01/rdf-schema#Literal"/>
+    <rdfs:comment xml:lang="en">Previous data location observed by the update activity. Generic superproperty for previous online/offline location values. SHACL: together with ould:hasNewDataLocation and the specific online/offline delta properties, any asserted LinkedData location delta triggers the rule that exactly one ould:hasAffectedLinkedData must be present (UpdateActivityShape SPARQL union over location-delta paths).</rdfs:comment>
+    <rdfs:label xml:lang="en">has previous data location</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/cmod/ould#hasUpdatedEvent">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://w3id.org/cmod/ould#UpdateActivity"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2006/time#TemporalEntity"/>
+    <owl:inverseOf rdf:resource="https://w3id.org/cmod/ould#isUpdated"/>
+    <rdfs:comment xml:lang="en">Links the update activity to the lifecycle temporal entity it concerns. This is the OCP/OCCP instant the documented building state refers to, or the phase interval if no matching instant exists, or a temporal entity whose time value the activity corrects. Several update activities may point to the same temporal entity. The building time stays on the instant (ocp:hasActualTime or ocp:hasEstimatedTime). The update time is time:inXSDDateTime on the generated ould:Update. SHACL constraint: If present, must point to a time:TemporalEntity.</rdfs:comment>
+    <rdfs:label xml:lang="en">has updated event</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/cmod/ould#hasDataLocation">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="https://w3id.org/cmod/ould#LinkedData"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2000/01/rdf-schema#Literal"/>
+    <rdfs:comment xml:lang="en">Generic data location for the linked data (URI or local path).</rdfs:comment>
+    <rdfs:label xml:lang="en">has data location</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/cmod/ould#isContainedIn">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://w3id.org/cmod/ould#UpdatableEntity"/>
+    <rdfs:range rdf:resource="https://w3id.org/cmod/ould#Container"/>
+    <owl:inverseOf rdf:resource="https://w3id.org/cmod/ould#contains"/>
+    <rdfs:comment xml:lang="en">Updatable entity is contained in the container (collection membership).</rdfs:comment>
+    <rdfs:label xml:lang="en">is contained in</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/cmod/ould#isUpdateChainElementOf">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://w3id.org/cmod/ould#Update"/>
+    <rdfs:range rdf:resource="https://w3id.org/cmod/ould#UpdateChain"/>
+    <owl:inverseOf rdf:resource="https://w3id.org/cmod/ould#hasUpdateChainElement"/>
+    <rdfs:comment xml:lang="en">Inverse membership: an Update event belongs to an UpdateChain. SHACL constraint: Each ould:Update must belong to exactly one ould:UpdateChain via ould:isUpdateChainElementOf.</rdfs:comment>
+    <rdfs:label xml:lang="en">is update chain element of</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/cmod/ould#hasNewOfflineData">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:subPropertyOf rdf:resource="https://w3id.org/cmod/ould#hasNewDataLocation"/>
+    <rdfs:domain rdf:resource="https://w3id.org/cmod/ould#UpdateActivity"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:comment xml:lang="en">New offline/local path produced by the update activity.</rdfs:comment>
+    <rdfs:label xml:lang="en">has new offline data</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/cmod/ould#hasNewIFCModelID">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="https://w3id.org/cmod/ould#UpdateActivity"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:comment xml:lang="en">New IFC identifier produced by the update activity (delta). SHACL constraint: If ould:hasPreviousIFCModelID is provided, ould:hasNewIFCModelID must be provided and must differ.</rdfs:comment>
+    <rdfs:label xml:lang="en">has new GlobalId</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/cmod/ould#Update">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/prov#Entity"/>
+    <rdfs:subClassOf rdf:resource="http://www.w3.org/2006/time#Instant"/>
+    <rdfs:comment xml:lang="en">Atomic update record as a single node: a PROV entity whose OWL definition subclasses time:Instant. Carries the timestamp; is generated by an UpdateActivity. (1) An ould:Update is a subclass of time:Instant, so a reasoner infers rdf:type time:Instant. (2) Without OWL reasoning, explicitly assert rdf:type time:Instant when TIME-related interoperability or validation matters; SHACL does not require that triple. SHACL constraints for conformant usage - Violations: (3) Exactly one time:inXSDDateTime of type xsd:dateTime with explicit time zone, written in UTC with a trailing Z. The general time format shape in OCP covers time:inXSDDateTime, ocp:hasActualTime, ocp:hasEstimatedTime and prov:generatedAtTime, so OULD does not repeat that check. ould:entryTime, when present, is checked by ould:EntryAndActivityTimeFormatShape. cMod uses time:inXSDDateTime with zoned xsd:dateTime instead of time:inXSDDateTimeStamp, because SPARQL 1.1 compares and sorts only xsd:dateTime values reliably (see ocp:hasActualTime). (4) At least one building-chronology timestamp: ocp:hasActualTime or ocp:hasEstimatedTime. (5) Exactly one prov:wasGeneratedBy to an ould:UpdateActivity. (6) Exactly one ould:isUpdateChainElementOf to an ould:UpdateChain. (7) Exactly one ould:hasUpdatableEntity to an ould:UpdatableEntity. (8) If ould:hasPredecessor is asserted, it must be an ould:Update, must not overlap ould:hasSuccessor, each predecessor must have an earlier time:inXSDDateTime than this Update, and an Update must not be its own predecessor (closed chain). (9) If ould:hasSuccessor is asserted, it must be an ould:Update. (10) A closed chain along ould:hasSuccessor, including a self-loop and any longer closed chain, is a Violation. Warnings: (11) A predecessor Update should belong to the same UpdateChain as this Update. (12) A predecessor Update should reference the same UpdatableEntity as this Update. For a new linked-data file snapshot, the ould:LinkedData individual must assert ould:hasChronologyEntry pointing to this Update; the generating ould:UpdateActivity uses ould:hasAffectedLinkedData and location/hash deltas as described under ould:UpdateActivity.</rdfs:comment>
+    <rdfs:label xml:lang="en">Update</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/cmod/ould#hasAffectedLinkedData">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://w3id.org/cmod/ould#UpdateActivity"/>
+    <rdfs:range rdf:resource="https://w3id.org/cmod/ould#LinkedData"/>
+    <owl:inverseOf rdf:resource="https://w3id.org/cmod/ould#isAffectedLinkedDataOf"/>
+    <rdfs:comment xml:lang="en">Identifies the LinkedData individual whose file location or content delta is described by this UpdateActivity. SHACL: at most one value (sh:maxCount 1); if asserted, the LinkedData must use ould:hasChronologyEntry to an ould:Update generated by this activity (prov:generated); if ould:hasNewOfflineData or ould:hasNewOnlineData is asserted, values must match the affected LinkedData. Use when asserting location deltas or when introducing a new LinkedData version with hash-only deltas on the activity. File order along the update chain is not required and does not use this property.</rdfs:comment>
+    <rdfs:label xml:lang="en">has affected linked data</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="nebfc4f4ec9fc49a9a1b1f6e6cd3f5d5ab1">
+    <rdf:type rdf:resource="http://xmlns.com/foaf/0.1/Person"/>
+    <foaf:name>Albrecht Vaatz</foaf:name>
+    <foaf:homepage rdf:resource="https://orcid.org/0009-0008-9255-2107"/>
+    <foaf:mbox rdf:resource="mailto:albrecht.vaatz@mailbox.tu-dresden.de"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/cmod/ould#hasSuccessor">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:subPropertyOf rdf:resource="https://w3id.org/cmod/ould#hasSuccessorTransitive"/>
+    <rdfs:domain rdf:resource="https://w3id.org/cmod/ould#Update"/>
+    <rdfs:range rdf:resource="https://w3id.org/cmod/ould#Update"/>
+    <owl:inverseOf rdf:resource="https://w3id.org/cmod/ould#hasPredecessor"/>
+    <rdfs:comment xml:lang="en">Direct link to the immediately following Update event in the chain. Not transitive. All later Updates are reached via the property path ould:hasSuccessor+ or, with an OWL reasoner, via ould:hasSuccessorTransitive. SHACL constraints: (1) Must be an ould:Update. (2) A closed chain along ould:hasSuccessor, including a self-loop and any longer closed chain, is a Violation.</rdfs:comment>
+    <rdfs:label xml:lang="en">has successor</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/cmod/ould#hasPredecessor">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:subPropertyOf rdf:resource="https://w3id.org/cmod/ould#hasPredecessorTransitive"/>
+    <rdfs:domain rdf:resource="https://w3id.org/cmod/ould#Update"/>
+    <rdfs:range rdf:resource="https://w3id.org/cmod/ould#Update"/>
+    <owl:inverseOf rdf:resource="https://w3id.org/cmod/ould#hasSuccessor"/>
+    <rdfs:comment xml:lang="en">Direct link to the immediately preceding Update event in the chain. Not transitive. All earlier Updates are reached via the property path ould:hasPredecessor+ or, with an OWL reasoner, via ould:hasPredecessorTransitive. SHACL constraints: (1) Must be an ould:Update and must not overlap with successors. (2) A predecessor Update must have an earlier update timestamp (time:inXSDDateTime) than this Update. (3) An Update must not be its own predecessor (closed chain).</rdfs:comment>
+    <rdfs:label xml:lang="en">has predecessor</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/cmod/ould#hasNewHash">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="https://w3id.org/cmod/ould#UpdateActivity"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:comment xml:lang="en">New hash produced by the update activity (delta). SHACL constraint: If ould:hasPreviousHash is provided, ould:hasNewHash must be provided and must differ.</rdfs:comment>
+    <rdfs:label xml:lang="en">has new hash</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/cmod/ould#hasLinkedData">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:subPropertyOf rdf:resource="http://purl.org/dc/terms/relation"/>
+    <rdfs:domain rdf:resource="https://w3id.org/cmod/ould#UpdatableEntity"/>
+    <rdfs:range rdf:resource="https://w3id.org/cmod/ould#LinkedData"/>
+    <rdfs:comment xml:lang="en">Link an updatable entity to a Linked Data file/object. SHACL constraint: If asserted, each object must be an ould:LinkedData individual (UpdatableEntityShape).</rdfs:comment>
+    <rdfs:label xml:lang="en">has linked data</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/cmod/ould">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology"/>
+    <owl:imports rdf:resource="http://www.w3.org/2006/time#"/>
+    <owl:imports rdf:resource="http://www.w3.org/ns/prov-o#"/>
+    <owl:imports rdf:resource="http://purl.org/dc/terms/"/>
+    <owl:versionIRI rdf:resource="https://w3id.org/cmod/ould/1.0"/>
+    <rdfs:label xml:lang="en">OULD – Ontology for Updates and Linked Data</rdfs:label>
+    <rdfs:comment xml:lang="en">Ontology for Updates and Linked Data (OULD) for cMod; integrates with PROV-O and OWL-Time; interoperable with OCP/OCCP.</rdfs:comment>
+    <dct:title xml:lang="en">OULD – Ontology for Updates and Linked Data</dct:title>
+    <dct:description xml:lang="en">The Ontology for Updates and Linked Data (OULD) models change events (updates), their activities (delta carriers), and the connection to versionable data objects (linked data). It integrates OWL-Time (time instants/intervals) and PROV-O (provenance) and is interoperable with OCP (chronological processes) and OCCP (domain-specific process classes). Core classes are ould:UpdatableEntity, ould:LinkedData, ould:Update, ould:UpdateActivity, ould:UpdateReplacementActivity, ould:UpdateChain, and ould:Container. An ould:Update is both a time:Instant and a prov:Entity. An ould:UpdateActivity produces updates and carries deltas (hash / IFC ID changes). ould:UpdateChain groups updates of an ould:UpdatableEntity. Integrity is the hash chain; versioning stays with Git. OULD SHACL constraints are published in the term namespace (https://w3id.org/cmod/ould#), e.g. ould:UpdateEventShape, not under a separate /shapes# graph.</dct:description>
+    <dct:creator rdf:nodeID="nebfc4f4ec9fc49a9a1b1f6e6cd3f5d5ab1"/>
+    <dct:created rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-10-01</dct:created>
+    <dct:issued rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-10-01</dct:issued>
+    <dct:modified rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-10-01</dct:modified>
+    <dct:license rdf:resource="https://creativecommons.org/licenses/by/4.0/"/>
+    <owl:versionInfo>1.0</owl:versionInfo>
+    <vann:preferredNamespacePrefix>ould</vann:preferredNamespacePrefix>
+    <vann:preferredNamespaceUri>https://w3id.org/cmod/ould#</vann:preferredNamespaceUri>
+    <rdfs:seeAlso rdf:resource="https://w3id.org/cmod/"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/cmod/ould#hasUpdateChainElement">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:subPropertyOf rdf:resource="http://www.w3.org/ns/prov#hadMember"/>
+    <rdfs:domain rdf:resource="https://w3id.org/cmod/ould#UpdateChain"/>
+    <rdfs:range rdf:resource="https://w3id.org/cmod/ould#Update"/>
+    <owl:inverseOf rdf:resource="https://w3id.org/cmod/ould#isUpdateChainElementOf"/>
+    <rdfs:comment xml:lang="en">Membership: an UpdateChain has an Update event as member (subproperty of prov:hadMember). SHACL constraint: All chain elements must be ould:Update events.</rdfs:comment>
+    <rdfs:label xml:lang="en">has update chain element</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/cmod/ould#hasOfflineData">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:subPropertyOf rdf:resource="https://w3id.org/cmod/ould#hasDataLocation"/>
+    <rdfs:domain rdf:resource="https://w3id.org/cmod/ould#LinkedData"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:comment xml:lang="en">Offline/local path for the linked data (subproperty of hasDataLocation). SHACL constraints: (1) Must provide at least one location (either ould:hasOnlineData or ould:hasOfflineData). (2) If present, must be a string (e.g., file path).</rdfs:comment>
+    <rdfs:label xml:lang="en">has offline data</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/cmod/ould#LinkedData">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/cmod/ould#UpdatableEntity"/>
+    <rdfs:comment xml:lang="en">Concrete, external, and historically distinguishable dataset/document/file linked to a model element (also versionable). SHACL constraints for conformant usage: (1) Must provide at least one location: either ould:hasOnlineData (xsd:anyURI) or ould:hasOfflineData (xsd:string). (2) If both are present, ould:hasOnlineData must be an anyURI and ould:hasOfflineData must be a string (e.g., file path). (3) Must assert exactly one ould:hasChronologyEntry to the ould:Update that introduces this snapshot. (4) SHACL recommends asserting prov:generatedAtTime to anchor the referenced file snapshot in file chronology (reported as sh:Warning if absent). Violations when prov:generatedAtTime is present: (5) It must not be later than the introducing Update's time:inXSDDateTime. (6) Warning: a LinkedData individual with prov:wasDerivedFrom must not have an earlier prov:generatedAtTime than the source (ould:DerivedFileBeforeSourceShape). File order along the update chain is not required, forward or backward. Older files may be added later.</rdfs:comment>
+    <rdfs:label xml:lang="en">Linked Data</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/cmod/ould#hasPreviousOnlineData">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:subPropertyOf rdf:resource="https://w3id.org/cmod/ould#hasPreviousDataLocation"/>
+    <rdfs:domain rdf:resource="https://w3id.org/cmod/ould#UpdateActivity"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#anyURI"/>
+    <rdfs:comment xml:lang="en">Previous online URL observed by the update activity.</rdfs:comment>
+    <rdfs:label xml:lang="en">has previous online data</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/cmod/ould#hasIFCModelID">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="https://w3id.org/cmod/ould#UpdatableEntity"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:comment xml:lang="en">IFC GlobalId of this updatable entity in its newest update state, i.e. the IfcGloballyUniqueId carried by the newest update of the entity's update chain. At most one current GlobalId. Older values stay on the update activity as ould:hasPreviousIFCModelID and ould:hasNewIFCModelID. The local name hasIFCModelID is kept. The value is the GlobalId of the entity, not a separate model identifier. A changed GlobalId of the same component is recorded on the UpdateActivity. An exchanged component is a new ould:UpdatableEntity with its own chain, not a new GlobalId of the old entity. SHACL constraint: at most one string.</rdfs:comment>
+    <rdfs:label xml:lang="en">has IFC GlobalId</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/cmod/ould#isChronologyEntryOf">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <owl:inverseOf rdf:resource="https://w3id.org/cmod/ould#hasChronologyEntry"/>
+    <rdfs:domain rdf:resource="http://www.w3.org/2006/time#TemporalEntity"/>
+    <rdfs:range rdf:resource="https://w3id.org/cmod/ould#UpdatableEntity"/>
+    <rdfs:comment xml:lang="en">Inverse bridge: lifecycle entry points back to the updatable entity it qualifies.</rdfs:comment>
+    <rdfs:label xml:lang="en">is chronology entry of</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/cmod/ould#hasNewDataLocation">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="https://w3id.org/cmod/ould#UpdateActivity"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2000/01/rdf-schema#Literal"/>
+    <rdfs:comment xml:lang="en">New data location produced by the update activity. Generic superproperty for new online/offline location values. SHACL: together with ould:hasPreviousDataLocation and the specific online/offline delta properties, any asserted LinkedData location delta triggers the rule that exactly one ould:hasAffectedLinkedData must be present (UpdateActivityShape SPARQL union over location-delta paths).</rdfs:comment>
+    <rdfs:label xml:lang="en">has new data location</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/cmod/ould#hasChild">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:subPropertyOf rdf:resource="http://purl.org/dc/terms/hasPart"/>
+    <rdfs:domain rdf:resource="https://w3id.org/cmod/ould#UpdatableEntity"/>
+    <rdfs:range rdf:resource="https://w3id.org/cmod/ould#UpdatableEntity"/>
+    <owl:inverseOf rdf:resource="https://w3id.org/cmod/ould#hasParent"/>
+    <rdfs:comment xml:lang="en">Hierarchy: child part (mapped to dct:hasPart).</rdfs:comment>
+    <rdfs:label xml:lang="en">has child</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/cmod/ould#isAffectedLinkedDataOf">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://w3id.org/cmod/ould#LinkedData"/>
+    <rdfs:range rdf:resource="https://w3id.org/cmod/ould#UpdateActivity"/>
+    <owl:inverseOf rdf:resource="https://w3id.org/cmod/ould#hasAffectedLinkedData"/>
+    <rdfs:comment xml:lang="en">Inverse relation: this LinkedData is the one whose location/content delta is described by the UpdateActivity.</rdfs:comment>
+    <rdfs:label xml:lang="en">is affected linked data of</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/cmod/ould#hasPreviousIFCModelID">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="https://w3id.org/cmod/ould#UpdateActivity"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:comment xml:lang="en">Old IFC identifier observed by the update activity (delta). SHACL constraint: If ould:hasPreviousIFCModelID is provided, ould:hasNewIFCModelID must be provided and must differ.</rdfs:comment>
+    <rdfs:label xml:lang="en">has previous GlobalId</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/cmod/ould#hasUpdateChain">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://w3id.org/cmod/ould#UpdatableEntity"/>
+    <rdfs:range rdf:resource="https://w3id.org/cmod/ould#UpdateChain"/>
+    <rdfs:comment xml:lang="en">Attach an UpdateChain to an UpdatableEntity. SHACL constraint: Must point to an ould:UpdateChain.</rdfs:comment>
+    <rdfs:label xml:lang="en">has update chain</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/cmod/ould#hasPredecessorTransitive">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#TransitiveProperty"/>
+    <rdfs:domain rdf:resource="https://w3id.org/cmod/ould#Update"/>
+    <rdfs:range rdf:resource="https://w3id.org/cmod/ould#Update"/>
+    <owl:inverseOf rdf:resource="https://w3id.org/cmod/ould#hasSuccessorTransitive"/>
+    <rdfs:comment xml:lang="en">Transitive super-property of ould:hasPredecessor. Links an Update to every earlier Update of the same chain. Intended for OWL reasoners. Data should assert only ould:hasPredecessor. Without a reasoner use the property path ould:hasPredecessor+.</rdfs:comment>
+    <rdfs:label xml:lang="en">has predecessor (transitive)</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/cmod/ould#replacesUpdate">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://w3id.org/cmod/ould#UpdateReplacementActivity"/>
+    <rdfs:range rdf:resource="https://w3id.org/cmod/ould#Update"/>
+    <rdfs:comment xml:lang="en">Links a replacement activity to the Update event it replaces. SHACL constraints: (1) Exactly one replaced ould:Update is required on UpdateReplacementActivity. (2) Violation: only the last Update of a chain can be replaced, so the replaced Update must not have any successor except the new ould:Update generated by the same UpdateReplacementActivity via prov:generated. (3) Violation: each generated Update must follow the replaced Update via ould:hasPredecessor, and both Updates must belong to the same UpdateChain and the same UpdatableEntity.</rdfs:comment>
+    <rdfs:label xml:lang="en">replaces update</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/cmod/ould#hasOnlineData">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:subPropertyOf rdf:resource="https://w3id.org/cmod/ould#hasDataLocation"/>
+    <rdfs:domain rdf:resource="https://w3id.org/cmod/ould#LinkedData"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#anyURI"/>
+    <rdfs:comment xml:lang="en">Online URL for the linked data (subproperty of hasDataLocation). SHACL constraints: (1) Must provide at least one location (either ould:hasOnlineData or ould:hasOfflineData). (2) If present, must be an anyURI.</rdfs:comment>
+    <rdfs:label xml:lang="en">has online data</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/cmod/ould#hasUpdatableEntity">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://w3id.org/cmod/ould#Update"/>
+    <rdfs:range rdf:resource="https://w3id.org/cmod/ould#UpdatableEntity"/>
+    <owl:inverseOf rdf:resource="https://w3id.org/cmod/ould#hasUpdate"/>
+    <rdfs:comment xml:lang="en">Inverse convenience link from an Update event to the (logical) UpdatableEntity it concerns. SHACL constraint: Each ould:Update must reference exactly one ould:UpdatableEntity via ould:hasUpdatableEntity.</rdfs:comment>
+    <rdfs:label xml:lang="en">has updatable entity</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/cmod/ould#hasChronologyEntry">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://w3id.org/cmod/ould#UpdatableEntity"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2006/time#TemporalEntity"/>
+    <rdfs:comment xml:lang="en">Relates an updatable entity (component/model/file) to a temporal entity that represents an entry in its chronology (phase/process/transition, instant/interval). For ould:LinkedData individuals, SHACL requires exactly one ould:hasChronologyEntry pointing to the ould:Update that introduces that file snapshot (not merely an OCP/OCCP phase instant).</rdfs:comment>
+    <rdfs:label xml:lang="en">has chronology entry</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/cmod/ould#hasPreviousOfflineData">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:subPropertyOf rdf:resource="https://w3id.org/cmod/ould#hasPreviousDataLocation"/>
+    <rdfs:domain rdf:resource="https://w3id.org/cmod/ould#UpdateActivity"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:comment xml:lang="en">Previous offline/local path observed by the update activity.</rdfs:comment>
+    <rdfs:label xml:lang="en">has previous offline data</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/cmod/ould#isUpdated">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://www.w3.org/2006/time#TemporalEntity"/>
+    <rdfs:range rdf:resource="https://w3id.org/cmod/ould#UpdateActivity"/>
+    <owl:inverseOf rdf:resource="https://w3id.org/cmod/ould#hasUpdatedEvent"/>
+    <rdfs:comment xml:lang="en">A lifecycle temporal entity is referenced or updated by the given update activity (inverse of ould:hasUpdatedEvent).</rdfs:comment>
+    <rdfs:label xml:lang="en">is updated</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/cmod/ould#UpdatableEntity">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/prov#Entity"/>
+    <rdfs:comment xml:lang="en">Any entity whose state can change over time (e.g., IFC model/component, linked data file). Represents the logical thing; the current state is stored here. SHACL constraints for conformant usage: (1) Optional current state fields: at most one ould:hasHash and at most one ould:hasIFCModelID, each a string if present. Older values stay on the update activity. (2) ould:hasUpdateChain must point to an ould:UpdateChain. (3) ould:hasUpdate, if asserted, must point to an ould:Update event. (4) ould:hasLinkedData, if asserted, must point to an ould:LinkedData individual.</rdfs:comment>
+    <rdfs:label xml:lang="en">Updatable Entity</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/cmod/ould#hasUpdate">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://w3id.org/cmod/ould#UpdatableEntity"/>
+    <rdfs:range rdf:resource="https://w3id.org/cmod/ould#Update"/>
+    <owl:inverseOf rdf:resource="https://w3id.org/cmod/ould#hasUpdatableEntity"/>
+    <rdfs:comment xml:lang="en">Convenience link from an UpdatableEntity to an Update event. The event is generated by an UpdateActivity. SHACL constraint: If asserted, must point to an ould:Update event.</rdfs:comment>
+    <rdfs:label xml:lang="en">has update</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/cmod/ould#hasParent">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:subPropertyOf rdf:resource="http://purl.org/dc/terms/isPartOf"/>
+    <rdfs:domain rdf:resource="https://w3id.org/cmod/ould#UpdatableEntity"/>
+    <rdfs:range rdf:resource="https://w3id.org/cmod/ould#UpdatableEntity"/>
+    <owl:inverseOf rdf:resource="https://w3id.org/cmod/ould#hasChild"/>
+    <rdfs:comment xml:lang="en">Hierarchy: parent part (mapped to dct:isPartOf).</rdfs:comment>
+    <rdfs:label xml:lang="en">has parent</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/cmod/ould#contains">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:subPropertyOf rdf:resource="http://www.w3.org/ns/prov#hadMember"/>
+    <rdfs:domain rdf:resource="https://w3id.org/cmod/ould#Container"/>
+    <rdfs:range rdf:resource="https://w3id.org/cmod/ould#UpdatableEntity"/>
+    <owl:inverseOf rdf:resource="https://w3id.org/cmod/ould#isContainedIn"/>
+    <rdfs:comment xml:lang="en">Container contains updatable entities (collection membership; subproperty of prov:hadMember). SHACL constraint: Must point to ould:UpdatableEntity individuals.</rdfs:comment>
+    <rdfs:label xml:lang="en">contains</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/cmod/ould#UpdateActivity">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/prov#Activity"/>
+    <rdfs:comment xml:lang="en">Process that performs the change. Holds delta information (previous/new hash/ID, location, etc.) and generates the Update event. SHACL constraints for conformant usage: (1) Must generate exactly one ould:Update event. The link is prov:generated or its inverse prov:wasGeneratedBy. (2) ould:hasUpdatedEvent, if present, must point to a time:TemporalEntity. (3) If ould:hasPreviousHash is provided, ould:hasNewHash must be provided and must differ; same for IFC ID and for offline/online location pairs (previous vs new). (4) If any LinkedData location delta (e.g. ould:hasNewOfflineData) is asserted, exactly one ould:hasAffectedLinkedData must identify the ould:LinkedData individual, and that LinkedData must use ould:hasChronologyEntry to at least one Update generated by this activity; new offline/online values must match the LinkedData's ould:hasOfflineData / ould:hasOnlineData. Warning: (5) If ould:hasAffectedLinkedData is asserted and the affected LinkedData is not itself the UpdatableEntity of the generated Update, that LinkedData should also appear in the same entity's inventory via ould:hasLinkedData. (6) If prov:startedAtTime or prov:endedAtTime is present, it must be xsd:dateTime in UTC with a trailing Z. ould:EntryAndActivityTimeFormatShape checks those two properties and ould:entryTime. It does not check ocp:hasActualTime, ocp:hasEstimatedTime, time:inXSDDateTime or prov:generatedAtTime.</rdfs:comment>
+    <rdfs:label xml:lang="en">Update Activity</rdfs:label>
+  </rdf:Description>
+</rdf:RDF>

@@ -1,0 +1,8 @@
+# OULD CONSTRUCT Query 7: hasSuccessor
+# Infers: ould:hasSuccessor from ould:hasPredecessor
+# Closes the missing inverse where a raw graph asserts only ould:hasPredecessor. The gap is present in raw graphs, including the OULD series and the demonstrators.
+# Usage: Execute on graph with hasPredecessor triples
+
+PREFIX ould: <https://w3id.org/cmod/ould#>
+CONSTRUCT { ?u ould:hasSuccessor ?v }
+WHERE { ?v ould:hasPredecessor ?u . FILTER(?u != ?v) }

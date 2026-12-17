@@ -1,0 +1,66 @@
+@prefix ex:    <http://example.org/example#> .
+@prefix amo:   <https://w3id.org/cmod/amo#> .
+@prefix ould:  <https://w3id.org/cmod/ould#> .
+@prefix ocp:   <https://w3id.org/cmod/ocp#> .
+@prefix prov:  <http://www.w3.org/ns/prov#> .
+@prefix time:  <http://www.w3.org/2006/time#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+
+# Warning. A LinkedData derived from a source must not have an earlier prov:generatedAtTime.
+# The two files are not ordered by ould:hasPredecessor. Equality is not this case.
+
+ex:df_area a amo:Area ;
+    amo:hasAnchor ex:df_anchor ;
+    amo:hasCRSCode "EPSG:25832" .
+
+ex:df_anchor a amo:Anchor ;
+    amo:isAnchorOf ex:df_area ;
+    amo:hasCRSCode "EPSG:25832" ;
+    amo:refersToIfcElement "3zR0BOEcLADRKln4HYporH" .
+
+ex:df_src_entity a ould:UpdatableEntity ;
+    ould:hasUpdateChain ex:df_src_chain ;
+    ould:hasLinkedData ex:df_src ;
+    amo:hasSpatialScope ex:df_anchor .
+
+ex:df_src_chain a ould:UpdateChain ;
+    ould:hasUpdateChainElement ex:df_src_u .
+
+ex:df_src_u a ould:Update ;
+    ould:hasUpdatableEntity ex:df_src_entity ;
+    ould:isUpdateChainElementOf ex:df_src_chain ;
+    prov:wasGeneratedBy ex:df_src_act ;
+    time:inXSDDateTime "2025-04-01T10:00:00Z"^^xsd:dateTime ;
+    ocp:hasActualTime "2025-03-01T10:00:00Z"^^xsd:dateTime .
+
+ex:df_src_act a ould:UpdateActivity ;
+    prov:generated ex:df_src_u .
+
+ex:df_src a ould:LinkedData ;
+    ould:hasOfflineData "df/source.ifc" ;
+    ould:hasChronologyEntry ex:df_src_u ;
+    prov:generatedAtTime "2025-03-01T10:00:00Z"^^xsd:dateTime .
+
+ex:df_der_entity a ould:UpdatableEntity ;
+    ould:hasUpdateChain ex:df_der_chain ;
+    ould:hasLinkedData ex:df_der ;
+    amo:hasSpatialScope ex:df_anchor .
+
+ex:df_der_chain a ould:UpdateChain ;
+    ould:hasUpdateChainElement ex:df_der_u .
+
+ex:df_der_u a ould:Update ;
+    ould:hasUpdatableEntity ex:df_der_entity ;
+    ould:isUpdateChainElementOf ex:df_der_chain ;
+    prov:wasGeneratedBy ex:df_der_act ;
+    time:inXSDDateTime "2025-04-02T10:00:00Z"^^xsd:dateTime ;
+    ocp:hasActualTime "2025-03-02T10:00:00Z"^^xsd:dateTime .
+
+ex:df_der_act a ould:UpdateActivity ;
+    prov:generated ex:df_der_u .
+
+ex:df_der a ould:LinkedData ;
+    ould:hasOfflineData "df/derived.ifc" ;
+    ould:hasChronologyEntry ex:df_der_u ;
+    prov:wasDerivedFrom ex:df_src ;
+    prov:generatedAtTime "2025-02-01T10:00:00Z"^^xsd:dateTime .

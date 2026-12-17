@@ -1,0 +1,9 @@
+PREFIX ould: <https://w3id.org/cmod/ould#>
+PREFIX ocp: <https://w3id.org/cmod/ocp#>
+
+# List site containers and their chronology entries
+SELECT ?container ?entry WHERE {
+  ?container a ould:Container ; ould:hasChronologyEntry ?entry .
+}
+
+

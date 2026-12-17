@@ -1,0 +1,47 @@
+@prefix ex: <http://example.org/example#> .
+@prefix occp: <https://w3id.org/cmod/occp#> .
+@prefix ocp: <https://w3id.org/cmod/ocp#> .
+@prefix ould: <https://w3id.org/cmod/ould#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+
+# Tripel, die in OULD_OCCP_S09_SiteChronology gegenueber der Basis entfallen (20).
+
+
+ex:cycleA_building_review ocp:belongsToProcess ex:ConstructionLifecycle ;
+    ocp:hasCycleNumber 9 .
+
+ex:cycleA_floor_review ocp:belongsToProcess ex:ConstructionLifecycle .
+
+ex:cycleA_model_review ocp:hasCycleNumber 11 .
+
+ex:cycleA_slab_left_review ocp:belongsToProcess ex:ConstructionLifecycle ;
+    ocp:hasCycleNumber 3 .
+
+ex:cycleA_slab_review ocp:belongsToProcess ex:ConstructionLifecycle ;
+    ocp:hasCycleNumber 7 .
+
+ex:cycleA_slab_right_review ocp:belongsToProcess ex:ConstructionLifecycle ;
+    ocp:hasCycleNumber 5 .
+
+ex:phaseA_building ocp:belongsToProcess ex:ConstructionLifecycle .
+
+ex:phaseA_floor ocp:belongsToProcess ex:ConstructionLifecycle .
+
+ex:phaseA_slab ocp:belongsToProcess ex:ConstructionLifecycle .
+
+ex:phaseA_slab_left ocp:belongsToProcess ex:ConstructionLifecycle .
+
+ex:phaseA_slab_right ocp:belongsToProcess ex:ConstructionLifecycle .
+
+ex:phaseB_building_review ocp:belongsToProcess ex:ConstructionLifecycle .
+
+ex:phaseB_floor_review ocp:belongsToProcess ex:ConstructionLifecycle .
+
+ex:phaseB_slab_left_review ocp:belongsToProcess ex:ConstructionLifecycle .
+
+ex:phaseB_slab_review ocp:belongsToProcess ex:ConstructionLifecycle .
+
+ex:phaseB_slab_right_review ocp:belongsToProcess ex:ConstructionLifecycle .

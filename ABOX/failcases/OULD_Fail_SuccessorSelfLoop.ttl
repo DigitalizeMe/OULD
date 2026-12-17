@@ -1,0 +1,26 @@
+@prefix ex:    <http://example.org/example#> .
+@prefix ould:  <https://w3id.org/cmod/ould#> .
+@prefix ocp:   <https://w3id.org/cmod/ocp#> .
+@prefix prov:  <http://www.w3.org/ns/prov#> .
+@prefix time:  <http://www.w3.org/2006/time#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+
+# OULD-S-07. A self-loop on ould:hasSuccessor is a closed chain and a Violation.
+# The OULD inverse template does not copy a self-loop onto ould:hasPredecessor.
+
+ex:loop_entity a ould:UpdatableEntity ;
+    ould:hasUpdateChain ex:loop_chain .
+
+ex:loop_chain a ould:UpdateChain ;
+    ould:hasUpdateChainElement ex:loop_u .
+
+ex:loop_u a ould:Update ;
+    ould:hasUpdatableEntity ex:loop_entity ;
+    ould:isUpdateChainElementOf ex:loop_chain ;
+    ould:hasSuccessor ex:loop_u ;
+    prov:wasGeneratedBy ex:loop_act ;
+    time:inXSDDateTime "2025-03-01T10:00:00Z"^^xsd:dateTime ;
+    ocp:hasActualTime "2025-02-01T10:00:00Z"^^xsd:dateTime .
+
+ex:loop_act a ould:UpdateActivity ;
+    prov:generated ex:loop_u .

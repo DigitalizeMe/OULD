@@ -1,0 +1,23 @@
+@prefix ex:    <http://example.org/example#> .
+@prefix amo:   <https://w3id.org/cmod/amo#> .
+@prefix ould:  <https://w3id.org/cmod/ould#> .
+@prefix ocp:   <https://w3id.org/cmod/ocp#> .
+@prefix prov:  <http://www.w3.org/ns/prov#> .
+@prefix time:  <http://www.w3.org/2006/time#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+
+# The activity is linked only by prov:wasGeneratedBy. prov:generated is absent.
+
+ex:inv_area a amo:Area ; amo:hasAnchor ex:inv_anchor ; amo:hasCRSCode "EPSG:25832" .
+ex:inv_anchor a amo:Anchor ; amo:isAnchorOf ex:inv_area ; amo:hasCRSCode "EPSG:25832" ;
+    amo:refersToIfcElement "3zR0BOEcLADRKln4HYporH" .
+ex:inv_entity a ould:UpdatableEntity ; ould:hasUpdateChain ex:inv_chain ;
+    amo:hasSpatialScope ex:inv_anchor .
+ex:inv_chain a ould:UpdateChain ; ould:hasUpdateChainElement ex:inv_u .
+ex:inv_u a ould:Update ;
+    ould:hasUpdatableEntity ex:inv_entity ;
+    ould:isUpdateChainElementOf ex:inv_chain ;
+    prov:wasGeneratedBy ex:inv_act ;
+    time:inXSDDateTime "2025-03-01T10:00:00Z"^^xsd:dateTime ;
+    ocp:hasActualTime "2025-02-01T10:00:00Z"^^xsd:dateTime .
+ex:inv_act a ould:UpdateActivity .

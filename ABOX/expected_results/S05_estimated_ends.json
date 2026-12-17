@@ -1,0 +1,97 @@
+[
+  {
+    "phase": "http://example.org/example#cycleA_floor_review",
+    "endInstant": "http://example.org/example#instant_ReviewApproval_floor_est",
+    "date": "2025-01-10T00:00:00+00:00"
+  },
+  {
+    "phase": "http://example.org/example#phaseA_floor",
+    "endInstant": "http://example.org/example#instant_ReviewApproval_floor_est",
+    "date": "2025-01-10T00:00:00+00:00"
+  },
+  {
+    "phase": "http://example.org/example#cycleA_slab_left_review",
+    "endInstant": "http://example.org/example#instant_ReviewApproval_slab_left_est",
+    "date": "2025-01-12T00:00:00+00:00"
+  },
+  {
+    "phase": "http://example.org/example#phaseA_slab_left",
+    "endInstant": "http://example.org/example#instant_ReviewApproval_slab_left_est",
+    "date": "2025-01-12T00:00:00+00:00"
+  },
+  {
+    "phase": "http://example.org/example#cycleA_slab_right_review",
+    "endInstant": "http://example.org/example#instant_ReviewApproval_slab_right_est",
+    "date": "2025-01-12T00:00:00+00:00"
+  },
+  {
+    "phase": "http://example.org/example#phaseA_slab_right",
+    "endInstant": "http://example.org/example#instant_ReviewApproval_slab_right_est",
+    "date": "2025-01-12T00:00:00+00:00"
+  },
+  {
+    "phase": "http://example.org/example#cycleA_slab_review",
+    "endInstant": "http://example.org/example#instant_ReviewApproval_slab_est",
+    "date": "2025-01-13T00:00:00+00:00"
+  },
+  {
+    "phase": "http://example.org/example#phaseA_slab",
+    "endInstant": "http://example.org/example#instant_ReviewApproval_slab_est",
+    "date": "2025-01-13T00:00:00+00:00"
+  },
+  {
+    "phase": "http://example.org/example#cycleA_building_review",
+    "endInstant": "http://example.org/example#instant_ReviewApproval_building_est",
+    "date": "2025-01-18T00:00:00+00:00"
+  },
+  {
+    "phase": "http://example.org/example#phaseA_building",
+    "endInstant": "http://example.org/example#instant_ReviewApproval_building_est",
+    "date": "2025-01-18T00:00:00+00:00"
+  },
+  {
+    "phase": "http://example.org/example#cycleA_model_review",
+    "endInstant": "http://example.org/example#instant_ReviewApproval_model_est",
+    "date": "2025-01-20T00:00:00+00:00"
+  },
+  {
+    "phase": "http://example.org/example#phaseA_model",
+    "endInstant": "http://example.org/example#instant_ReviewApproval_model_est",
+    "date": "2025-01-20T00:00:00+00:00"
+  },
+  {
+    "phase": "http://example.org/example#phaseA_building",
+    "endInstant": "http://example.org/example#instant_EstimatedEndOfPlanning_building",
+    "date": "2025-01-31T17:00:00+00:00"
+  },
+  {
+    "phase": "http://example.org/example#phaseA_floor",
+    "endInstant": "http://example.org/example#instant_EstimatedEndOfPlanning_floor",
+    "date": "2025-01-31T17:00:00+00:00"
+  },
+  {
+    "phase": "http://example.org/example#phaseA_model",
+    "endInstant": "http://example.org/example#instant_EstimatedEndOfPlanning_model",
+    "date": "2025-01-31T17:00:00+00:00"
+  },
+  {
+    "phase": "http://example.org/example#phaseA_slab",
+    "endInstant": "http://example.org/example#instant_EstimatedEndOfPlanning_slab",
+    "date": "2025-01-31T17:00:00+00:00"
+  },
+  {
+    "phase": "http://example.org/example#phaseA_slab_left",
+    "endInstant": "http://example.org/example#instant_EstimatedEndOfPlanning_slab_left",
+    "date": "2025-01-31T17:00:00+00:00"
+  },
+  {
+    "phase": "http://example.org/example#phaseA_slab_right",
+    "endInstant": "http://example.org/example#instant_EstimatedEndOfPlanning_slab_right",
+    "date": "2025-01-31T17:00:00+00:00"
+  },
+  {
+    "phase": "http://example.org/example#phaseA_site",
+    "endInstant": "http://example.org/example#instant_EndOfPlanning_site",
+    "date": "2025-01-31T23:59:59+00:00"
+  }
+]

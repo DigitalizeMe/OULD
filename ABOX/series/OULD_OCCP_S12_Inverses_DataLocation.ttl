@@ -1,0 +1,930 @@
+@prefix ex:   <http://example.org/example#> .
+@prefix occp: <https://w3id.org/cmod/occp#> .
+@prefix ocp: <https://w3id.org/cmod/ocp#> .
+@prefix ould: <https://w3id.org/cmod/ould#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# ====================================================================================
+# OULD_OCCP_S01_Init (carried over from previous series)
+# ====================================================================================
+
+ex:ConstructionLifecycle a ocp:Process ;
+    ocp:containsPhase ex:phaseA_model ;
+    ocp:hasProcessID "ConstructionLifecycle_001" .
+
+ex:IFC_Architecture_parsed a ould:UpdatableEntity ;
+    ould:hasChronologyEntry ex:instant_BeginningOfPlanning_model ;
+    ould:hasIFCModelID "2XPjUk2q9pQdibXj5p2Iwm" ;
+    ould:hasUpdateChain ex:uc_model .
+
+ex:instant_BeginningOfPlanning_model a occp:BeginningOfPlanning ;
+    ocp:hasActualTime "2025-01-01T08:00:00Z"^^xsd:dateTime ;
+    ocp:startsPhase ex:phaseA_model .
+
+ex:instant_EstimatedEndOfPlanning_model a time:Instant ;
+    ocp:hasEstimatedTime "2025-01-31T17:00:00Z"^^xsd:dateTime .
+
+ex:phaseA_model a occp:PhaseA_Planning ;
+    ocp:belongsToProcess ex:ConstructionLifecycle ;
+    ocp:hasActualBeginning ex:instant_BeginningOfPlanning_model ;
+    ocp:hasEstimatedEnd ex:instant_EstimatedEndOfPlanning_model .
+
+ex:ua_model_init a ould:UpdateActivity ;
+    prov:generated ex:ue_model_v1 .
+
+ex:uc_model a ould:UpdateChain ;
+    ould:hasUpdateChainElement ex:ue_model_v1 .
+
+ex:ue_model_v1 a time:Instant,
+        ould:Update ;
+    time:inXSDDateTime "2025-01-02T19:37:50Z"^^xsd:dateTime ;
+    prov:wasGeneratedBy ex:ua_model_init ;
+    ocp:hasActualTime "2025-01-01T08:00:00Z"^^xsd:dateTime ;
+    ould:hasUpdatableEntity ex:IFC_Architecture_parsed ;
+    ould:isUpdateChainElementOf ex:uc_model .
+
+# ====================================================================================
+# OULD_OCCP_S02_AddBuilding (carried over from previous series)
+# ====================================================================================
+
+ex:IFC_Architecture_parsed ould:hasChild ex:IfcBuilding .
+
+ex:IfcBuilding a ould:UpdatableEntity ;
+    ould:hasChronologyEntry ex:instant_BeginningOfPlanning_building,
+        ex:phaseA_building ;
+    ould:hasIFCModelID "1b6aSqXlg53YWJUfYcj2ZJ" ;
+    ould:hasParent ex:IFC_Architecture_parsed ;
+    ould:hasUpdateChain ex:uc_building .
+
+ex:instant_BeginningOfPlanning_building a occp:BeginningOfPlanning ;
+    ocp:hasActualTime "2025-01-03T10:00:00Z"^^xsd:dateTime ;
+    ocp:startsPhase ex:phaseA_building .
+
+ex:instant_EstimatedEndOfPlanning_building a time:Instant ;
+    ocp:hasEstimatedTime "2025-01-31T17:00:00Z"^^xsd:dateTime .
+
+ex:phaseA_building a occp:PhaseA_Planning ;
+    ocp:belongsToProcess ex:Lifecycle_IfcBuilding ;
+    ocp:hasActualBeginning ex:instant_BeginningOfPlanning_building ;
+    ocp:hasEstimatedEnd ex:instant_EstimatedEndOfPlanning_building .
+
+ex:ua_add_building a ould:UpdateActivity ;
+    prov:generated ex:ue_model_v2 ;
+    ould:hasNewHash "h_IFC_Architecture_v2" ;
+    ould:hasPreviousHash "h_IFC_Architecture_v1" .
+
+# The building update is its own activity. One UpdateActivity generates exactly one Update.
+ex:ua_building_v1 a ould:UpdateActivity ;
+    prov:generated ex:ue_building_v1 .
+
+ex:uc_building a ould:UpdateChain ;
+    ould:hasUpdateChainElement ex:ue_building_v1 .
+
+ex:uc_model ould:hasUpdateChainElement ex:ue_model_v2 .
+
+ex:ue_building_v1 a time:Instant,
+        ould:Update ;
+    time:inXSDDateTime "2025-01-05T07:21:38Z"^^xsd:dateTime ;
+    prov:wasGeneratedBy ex:ua_building_v1 ;
+    ocp:hasActualTime "2025-01-03T10:00:00Z"^^xsd:dateTime ;
+    ould:hasUpdatableEntity ex:IfcBuilding ;
+    ould:isUpdateChainElementOf ex:uc_building .
+
+ex:ue_model_v2 a time:Instant,
+        ould:Update ;
+    time:inXSDDateTime "2025-01-16T19:37:50Z"^^xsd:dateTime ;
+    prov:wasGeneratedBy ex:ua_add_building ;
+    ocp:hasActualTime "2025-01-03T10:00:00Z"^^xsd:dateTime ;
+    ould:hasPredecessor ex:ue_model_v1 ;
+    ould:hasUpdatableEntity ex:IFC_Architecture_parsed ;
+    ould:isUpdateChainElementOf ex:uc_model .
+
+# ====================================================================================
+# OULD_OCCP_S03_AddStorey (carried over from previous series)
+# ====================================================================================
+
+ex:IFC_Architecture_parsed ould:hasChild ex:IfcSlab ;
+    ould:hasHash "h_IFC_Architecture_v3" .
+
+ex:IfcSlab a ould:UpdatableEntity ;
+    ould:hasChronologyEntry ex:instant_BeginningOfPlanning_slab,
+        ex:phaseA_slab ;
+    ould:hasIFCModelID "2TOC4eJ5N1UAHfZZ5vp$om" ;
+    ould:hasParent ex:IFC_Architecture_parsed ;
+    ould:hasUpdateChain ex:uc_slab .
+
+ex:instant_BeginningOfPlanning_slab a occp:BeginningOfPlanning ;
+    ocp:hasActualTime "2025-01-05T09:00:00Z"^^xsd:dateTime ;
+    ocp:startsPhase ex:phaseA_slab .
+
+ex:instant_EstimatedEndOfPlanning_slab a time:Instant ;
+    ocp:hasEstimatedTime "2025-01-31T17:00:00Z"^^xsd:dateTime .
+
+ex:phaseA_slab a occp:PhaseA_Planning ;
+    ocp:belongsToProcess ex:Lifecycle_IfcSlab ;
+    ocp:hasActualBeginning ex:instant_BeginningOfPlanning_slab ;
+    ocp:hasEstimatedEnd ex:instant_EstimatedEndOfPlanning_slab .
+
+# ex:ua_add_slab produces ex:ue_slab_v1 (2025-01-10T10:08:24Z). ex:ua_model_v3 produces ex:ue_model_v3 (2025-01-30T19:37:50Z).
+ex:ua_add_slab a ould:UpdateActivity ;
+    prov:generated ex:ue_slab_v1 .
+
+# The architecture-model update keeps the hash pair. One UpdateActivity generates exactly one Update.
+ex:ua_model_v3 a ould:UpdateActivity ;
+    prov:generated ex:ue_model_v3 ;
+    ould:hasNewHash "h_IFC_Architecture_v3" ;
+    ould:hasPreviousHash "h_IFC_Architecture_v2" .
+
+ex:uc_model ould:hasUpdateChainElement ex:ue_model_v3 .
+
+ex:uc_slab a ould:UpdateChain ;
+    ould:hasUpdateChainElement ex:ue_slab_v1 .
+
+ex:ue_model_v3 a time:Instant,
+        ould:Update ;
+    time:inXSDDateTime "2025-01-30T19:37:50Z"^^xsd:dateTime ;
+    prov:wasGeneratedBy ex:ua_model_v3 ;
+    ocp:hasActualTime "2025-01-05T09:00:00Z"^^xsd:dateTime ;
+    ould:hasPredecessor ex:ue_model_v2 ;
+    ould:hasUpdatableEntity ex:IFC_Architecture_parsed ;
+    ould:isUpdateChainElementOf ex:uc_model .
+
+ex:ue_slab_v1 a time:Instant,
+        ould:Update ;
+    time:inXSDDateTime "2025-01-10T10:08:24Z"^^xsd:dateTime ;
+    prov:wasGeneratedBy ex:ua_add_slab ;
+    ocp:hasActualTime "2025-01-05T09:00:00Z"^^xsd:dateTime ;
+    ould:hasUpdatableEntity ex:IfcSlab ;
+    ould:isUpdateChainElementOf ex:uc_slab .
+
+# ====================================================================================
+# OULD_OCCP_S04_AddBuildingSubcomponent (carried over from previous series)
+# ====================================================================================
+
+ex:IfcSlab ould:hasChild ex:floor,
+        ex:house_-_roof_-_slab_left,
+        ex:house_-_roof_-_slab_right .
+
+ex:floor a ould:UpdatableEntity ;
+    ould:hasChronologyEntry ex:instant_BeginningOfPlanning_floor,
+        ex:phaseA_floor ;
+    ould:hasParent ex:IfcSlab ;
+    ould:hasUpdateChain ex:uc_floor .
+
+ex:house_-_roof_-_slab_left a ould:UpdatableEntity ;
+    ould:hasChronologyEntry ex:instant_BeginningOfPlanning_slab_left,
+        ex:phaseA_slab_left ;
+    ould:hasIFCModelID "0ZTBBPo6f6bxqV2K7Oelrq" ;
+    ould:hasParent ex:IfcSlab ;
+    ould:hasUpdateChain ex:uc_slab_left .
+
+ex:house_-_roof_-_slab_right a ould:UpdatableEntity ;
+    ould:hasChronologyEntry ex:instant_BeginningOfPlanning_slab_right,
+        ex:phaseA_slab_right ;
+    ould:hasIFCModelID "12UVOn4wvAJPMUExKdZLb8" ;
+    ould:hasParent ex:IfcSlab ;
+    ould:hasUpdateChain ex:uc_slab_right .
+
+ex:instant_BeginningOfPlanning_floor a occp:BeginningOfPlanning ;
+    ocp:hasActualTime "2025-01-07T09:00:00Z"^^xsd:dateTime ;
+    ocp:startsPhase ex:phaseA_floor .
+
+ex:instant_BeginningOfPlanning_slab_left a occp:BeginningOfPlanning ;
+    ocp:hasActualTime "2025-01-07T09:05:00Z"^^xsd:dateTime ;
+    ocp:startsPhase ex:phaseA_slab_left .
+
+ex:instant_BeginningOfPlanning_slab_right a occp:BeginningOfPlanning ;
+    ocp:hasActualTime "2025-01-07T09:10:00Z"^^xsd:dateTime ;
+    ocp:startsPhase ex:phaseA_slab_right .
+
+ex:instant_EstimatedEndOfPlanning_floor a time:Instant ;
+    ocp:hasEstimatedTime "2025-01-31T17:00:00Z"^^xsd:dateTime .
+
+ex:instant_EstimatedEndOfPlanning_slab_left a time:Instant ;
+    ocp:hasEstimatedTime "2025-01-31T17:00:00Z"^^xsd:dateTime .
+
+ex:instant_EstimatedEndOfPlanning_slab_right a time:Instant ;
+    ocp:hasEstimatedTime "2025-01-31T17:00:00Z"^^xsd:dateTime .
+
+ex:phaseA_floor a occp:PhaseA_Planning ;
+    ocp:belongsToProcess ex:Lifecycle_floor ;
+    ocp:hasActualBeginning ex:instant_BeginningOfPlanning_floor ;
+    ocp:hasEstimatedEnd ex:instant_EstimatedEndOfPlanning_floor .
+
+ex:phaseA_slab_left a occp:PhaseA_Planning ;
+    ocp:belongsToProcess ex:Lifecycle_slab_left ;
+    ocp:hasActualBeginning ex:instant_BeginningOfPlanning_slab_left ;
+    ocp:hasEstimatedEnd ex:instant_EstimatedEndOfPlanning_slab_left .
+
+ex:phaseA_slab_right a occp:PhaseA_Planning ;
+    ocp:belongsToProcess ex:Lifecycle_slab_right ;
+    ocp:hasActualBeginning ex:instant_BeginningOfPlanning_slab_right ;
+    ocp:hasEstimatedEnd ex:instant_EstimatedEndOfPlanning_slab_right .
+
+ex:ua_add_floor a ould:UpdateActivity ;
+    prov:generated ex:ue_floor_v1 .
+
+ex:ua_add_slab_left a ould:UpdateActivity ;
+    prov:generated ex:ue_slab_left_v1 .
+
+ex:ua_add_slab_right a ould:UpdateActivity ;
+    prov:generated ex:ue_slab_right_v1 .
+
+ex:uc_floor a ould:UpdateChain ;
+    ould:hasUpdateChainElement ex:ue_floor_v1 .
+
+ex:uc_slab_left a ould:UpdateChain ;
+    ould:hasUpdateChainElement ex:ue_slab_left_v1 .
+
+ex:uc_slab_right a ould:UpdateChain ;
+    ould:hasUpdateChainElement ex:ue_slab_right_v1 .
+
+ex:ue_floor_v1 a time:Instant,
+        ould:Update ;
+    time:inXSDDateTime "2025-01-11T21:35:49Z"^^xsd:dateTime ;
+    prov:wasGeneratedBy ex:ua_add_floor ;
+    ocp:hasActualTime "2025-01-07T09:00:00Z"^^xsd:dateTime ;
+    ould:hasUpdatableEntity ex:floor ;
+    ould:isUpdateChainElementOf ex:uc_floor .
+
+ex:ue_slab_left_v1 a time:Instant,
+        ould:Update ;
+    time:inXSDDateTime "2025-01-08T20:00:23Z"^^xsd:dateTime ;
+    prov:wasGeneratedBy ex:ua_add_slab_left ;
+    ocp:hasActualTime "2025-01-07T09:05:00Z"^^xsd:dateTime ;
+    ould:hasUpdatableEntity ex:house_-_roof_-_slab_left ;
+    ould:isUpdateChainElementOf ex:uc_slab_left .
+
+ex:ue_slab_right_v1 a time:Instant,
+        ould:Update ;
+    time:inXSDDateTime "2025-01-11T16:03:00Z"^^xsd:dateTime ;
+    prov:wasGeneratedBy ex:ua_add_slab_right ;
+    ocp:hasActualTime "2025-01-07T09:10:00Z"^^xsd:dateTime ;
+    ould:hasUpdatableEntity ex:house_-_roof_-_slab_right ;
+    ould:isUpdateChainElementOf ex:uc_slab_right .
+# ====================================================================================
+# OULD_OCCP_S05_EstimatedEnds (carried over from previous series)
+# ====================================================================================
+
+ex:IFC_Architecture_parsed ould:hasChronologyEntry ex:instant_ReviewApproval_model_est .
+
+ex:IfcBuilding ould:hasChronologyEntry ex:instant_ReviewApproval_building_est .
+
+ex:IfcSlab ould:hasChronologyEntry ex:instant_ReviewApproval_slab_est .
+
+ex:floor ould:hasChronologyEntry ex:instant_BeginningOfPlanning_floor,
+        ex:phaseA_floor,
+        ex:instant_EditBeforeSubmission_floor,
+        ex:instant_ReviewApproval_floor_est .
+
+ex:house_-_roof_-_slab_left ould:hasChronologyEntry ex:instant_BeginningOfPlanning_slab_left,
+        ex:phaseA_slab_left,
+        ex:instant_EditBeforeSubmission_slab_left,
+        ex:instant_ReviewApproval_slab_left_est .
+
+ex:house_-_roof_-_slab_right ould:hasChronologyEntry ex:instant_BeginningOfPlanning_slab_right,
+        ex:phaseA_slab_right,
+        ex:instant_EditBeforeSubmission_slab_right,
+        ex:instant_ReviewApproval_slab_right_est .
+
+ex:instant_EditBeforeSubmission_floor a time:Instant,
+        time:TemporalEntity,
+        occp:EditBeforeSubmissionToReview ;
+    ocp:belongsToPhase ex:phaseA_floor ;
+    ocp:hasActualTime "2025-01-08T09:30:00Z"^^xsd:dateTime .
+
+ex:instant_EditBeforeSubmission_slab_left a time:Instant,
+        time:TemporalEntity,
+        occp:EditBeforeSubmissionToReview ;
+    ocp:belongsToPhase ex:phaseA_slab_left ;
+    ocp:hasActualTime "2025-01-08T10:00:00Z"^^xsd:dateTime .
+
+ex:instant_EditBeforeSubmission_slab_right a time:Instant,
+        time:TemporalEntity,
+        occp:EditBeforeSubmissionToReview ;
+    ocp:belongsToPhase ex:phaseA_slab_right ;
+    ocp:hasActualTime "2025-01-08T10:30:00Z"^^xsd:dateTime .
+
+ex:instant_ReviewApproval_building_est a occp:ReviewApproval ;
+    ocp:belongsToPhase ex:phaseB_building_review ;
+    ocp:hasEstimatedTime "2025-01-18T00:00:00Z"^^xsd:dateTime .
+
+ex:instant_ReviewApproval_building_act a occp:ReviewApproval ;
+    ocp:belongsToPhase ex:phaseB_building_review ;
+    ocp:hasActualTime "2025-01-18T00:00:00Z"^^xsd:dateTime .
+
+ex:instant_ReviewApproval_floor_est a occp:ReviewApproval ;
+    ocp:belongsToPhase ex:phaseB_floor_review ;
+    ocp:hasEstimatedTime "2025-01-10T00:00:00Z"^^xsd:dateTime .
+
+ex:instant_ReviewApproval_floor_act a occp:ReviewApproval ;
+    ocp:belongsToPhase ex:phaseB_floor_review ;
+    ocp:hasActualTime "2025-01-10T00:00:00Z"^^xsd:dateTime .
+
+ex:instant_ReviewApproval_model_est a occp:ReviewApproval ;
+    ocp:belongsToPhase ex:phaseB_model_review ;
+    ocp:hasEstimatedTime "2025-01-20T00:00:00Z"^^xsd:dateTime .
+
+ex:instant_ReviewApproval_model_act a occp:ReviewApproval ;
+    ocp:belongsToPhase ex:phaseB_model_review ;
+    ocp:hasActualTime "2025-01-20T00:00:00Z"^^xsd:dateTime .
+
+ex:instant_ReviewApproval_slab_est a occp:ReviewApproval ;
+    ocp:belongsToPhase ex:phaseB_slab_review ;
+    ocp:hasEstimatedTime "2025-01-13T00:00:00Z"^^xsd:dateTime .
+
+ex:instant_ReviewApproval_slab_act a occp:ReviewApproval ;
+    ocp:belongsToPhase ex:phaseB_slab_review ;
+    ocp:hasActualTime "2025-01-13T00:00:00Z"^^xsd:dateTime .
+
+ex:instant_ReviewApproval_slab_left_est a occp:ReviewApproval ;
+    ocp:belongsToPhase ex:phaseB_slab_left_review ;
+    ocp:hasEstimatedTime "2025-01-12T00:00:00Z"^^xsd:dateTime .
+
+ex:instant_ReviewApproval_slab_left_act a occp:ReviewApproval ;
+    ocp:belongsToPhase ex:phaseB_slab_left_review ;
+    ocp:hasActualTime "2025-01-12T00:00:00Z"^^xsd:dateTime .
+
+ex:instant_ReviewApproval_slab_right_est a occp:ReviewApproval ;
+    ocp:belongsToPhase ex:phaseB_slab_right_review ;
+    ocp:hasEstimatedTime "2025-01-12T00:00:00Z"^^xsd:dateTime .
+
+ex:instant_ReviewApproval_slab_right_act a occp:ReviewApproval ;
+    ocp:belongsToPhase ex:phaseB_slab_right_review ;
+    ocp:hasActualTime "2025-01-12T00:00:00Z"^^xsd:dateTime .
+
+# The review approvals happen as planned. The clock time of the estimate and the actual end is the same.
+# The target of ocp:hasEstimatedEnd carries only ocp:hasEstimatedTime.
+# The actual end is a separate instant with the same time, linked by ocp:hasActualEnd.
+ex:phaseA_building ocp:hasEstimatedEnd ex:instant_ReviewApproval_building_est .
+ex:phaseA_building ocp:hasActualEnd ex:instant_ReviewApproval_building_act .
+
+ex:phaseA_floor ocp:hasEstimatedEnd ex:instant_ReviewApproval_floor_est .
+ex:phaseA_floor ocp:hasActualEnd ex:instant_ReviewApproval_floor_act .
+
+ex:phaseA_model ocp:hasEstimatedEnd ex:instant_ReviewApproval_model_est .
+ex:phaseA_model ocp:hasActualEnd ex:instant_ReviewApproval_model_act .
+
+ex:phaseA_slab ocp:hasEstimatedEnd ex:instant_ReviewApproval_slab_est .
+ex:phaseA_slab ocp:hasActualEnd ex:instant_ReviewApproval_slab_act .
+
+ex:phaseA_slab_left ocp:hasEstimatedEnd ex:instant_ReviewApproval_slab_left_est .
+ex:phaseA_slab_left ocp:hasActualEnd ex:instant_ReviewApproval_slab_left_act .
+
+ex:phaseA_slab_right ocp:hasEstimatedEnd ex:instant_ReviewApproval_slab_right_est .
+ex:phaseA_slab_right ocp:hasActualEnd ex:instant_ReviewApproval_slab_right_act .
+
+ex:phaseB_building_review a occp:PhaseB_Review ;
+    ocp:belongsToProcess ex:Lifecycle_IfcBuilding .
+
+ex:phaseB_floor_review a occp:PhaseB_Review ;
+    ocp:belongsToProcess ex:Lifecycle_floor .
+
+ex:phaseB_model_review a occp:PhaseB_Review ;
+    ocp:belongsToProcess ex:ConstructionLifecycle .
+
+ex:phaseB_slab_left_review a occp:PhaseB_Review ;
+    ocp:belongsToProcess ex:Lifecycle_slab_left .
+
+ex:phaseB_slab_review a occp:PhaseB_Review ;
+    ocp:belongsToProcess ex:Lifecycle_IfcSlab .
+
+ex:phaseB_slab_right_review a occp:PhaseB_Review ;
+    ocp:belongsToProcess ex:Lifecycle_slab_right .
+
+# Estimated review start, one day before the estimated ReviewApproval of the same Phase B.
+# The start starts and belongs to that Phase B and starts its Cycle A.
+# The cycle ends on the existing ReviewApproval. The approval ends that cycle and, because the process has no CompletionOfPlanning, ends the Phase B.
+# Each review belongs to its own lifecycle. Cycle numbers are local to that lifecycle. ex:cycleA_building_review is 1 on ex:Lifecycle_IfcBuilding.
+
+ex:instant_ReviewStart_building_est a occp:ReviewStart ;
+    ocp:startsPhase ex:phaseB_building_review ;
+    ocp:belongsToPhase ex:phaseB_building_review ;
+    ocp:startsCycle ex:cycleA_building_review ;
+    ocp:hasEstimatedTime "2025-01-17T00:00:00Z"^^xsd:dateTime .
+
+ex:cycleA_building_review a occp:CycleA_PlanningReview ;
+    ocp:belongsToProcess ex:Lifecycle_IfcBuilding ;
+    ocp:hasCycleNumber 1 ;
+    ocp:hasEstimatedBeginning ex:instant_ReviewStart_building_est ;
+    ocp:hasEstimatedEnd ex:instant_ReviewApproval_building_est .
+
+ex:instant_ReviewApproval_building_est ocp:endsCycle ex:cycleA_building_review ;
+    ocp:endsPhase ex:phaseB_building_review .
+
+ex:instant_ReviewStart_floor_est a occp:ReviewStart ;
+    ocp:startsPhase ex:phaseB_floor_review ;
+    ocp:belongsToPhase ex:phaseB_floor_review ;
+    ocp:startsCycle ex:cycleA_floor_review ;
+    ocp:hasEstimatedTime "2025-01-09T00:00:00Z"^^xsd:dateTime .
+
+ex:cycleA_floor_review a occp:CycleA_PlanningReview ;
+    ocp:belongsToProcess ex:Lifecycle_floor ;
+    ocp:hasCycleNumber 1 ;
+    ocp:hasEstimatedBeginning ex:instant_ReviewStart_floor_est ;
+    ocp:hasEstimatedEnd ex:instant_ReviewApproval_floor_est .
+
+ex:instant_ReviewApproval_floor_est ocp:endsCycle ex:cycleA_floor_review ;
+    ocp:endsPhase ex:phaseB_floor_review .
+
+ex:instant_ReviewStart_model_est a occp:ReviewStart ;
+    ocp:startsPhase ex:phaseB_model_review ;
+    ocp:belongsToPhase ex:phaseB_model_review ;
+    ocp:startsCycle ex:cycleA_model_review ;
+    ocp:hasEstimatedTime "2025-01-19T00:00:00Z"^^xsd:dateTime .
+
+ex:cycleA_model_review a occp:CycleA_PlanningReview ;
+    ocp:belongsToProcess ex:ConstructionLifecycle ;
+    ocp:hasCycleNumber 1 ;
+    ocp:hasEstimatedBeginning ex:instant_ReviewStart_model_est ;
+    ocp:hasEstimatedEnd ex:instant_ReviewApproval_model_est .
+
+ex:instant_ReviewApproval_model_est ocp:endsCycle ex:cycleA_model_review ;
+    ocp:endsPhase ex:phaseB_model_review .
+
+ex:instant_ReviewStart_slab_left_est a occp:ReviewStart ;
+    ocp:startsPhase ex:phaseB_slab_left_review ;
+    ocp:belongsToPhase ex:phaseB_slab_left_review ;
+    ocp:startsCycle ex:cycleA_slab_left_review ;
+    ocp:hasEstimatedTime "2025-01-11T00:00:00Z"^^xsd:dateTime .
+
+ex:cycleA_slab_left_review a occp:CycleA_PlanningReview ;
+    ocp:belongsToProcess ex:Lifecycle_slab_left ;
+    ocp:hasCycleNumber 1 ;
+    ocp:hasEstimatedBeginning ex:instant_ReviewStart_slab_left_est ;
+    ocp:hasEstimatedEnd ex:instant_ReviewApproval_slab_left_est .
+
+ex:instant_ReviewApproval_slab_left_est ocp:endsCycle ex:cycleA_slab_left_review ;
+    ocp:endsPhase ex:phaseB_slab_left_review .
+
+ex:instant_ReviewStart_slab_est a occp:ReviewStart ;
+    ocp:startsPhase ex:phaseB_slab_review ;
+    ocp:belongsToPhase ex:phaseB_slab_review ;
+    ocp:startsCycle ex:cycleA_slab_review ;
+    ocp:hasEstimatedTime "2025-01-12T00:00:00Z"^^xsd:dateTime .
+
+ex:cycleA_slab_review a occp:CycleA_PlanningReview ;
+    ocp:belongsToProcess ex:Lifecycle_IfcSlab ;
+    ocp:hasCycleNumber 1 ;
+    ocp:hasEstimatedBeginning ex:instant_ReviewStart_slab_est ;
+    ocp:hasEstimatedEnd ex:instant_ReviewApproval_slab_est .
+
+ex:instant_ReviewApproval_slab_est ocp:endsCycle ex:cycleA_slab_review ;
+    ocp:endsPhase ex:phaseB_slab_review .
+
+ex:instant_ReviewStart_slab_right_est a occp:ReviewStart ;
+    ocp:startsPhase ex:phaseB_slab_right_review ;
+    ocp:belongsToPhase ex:phaseB_slab_right_review ;
+    ocp:startsCycle ex:cycleA_slab_right_review ;
+    ocp:hasEstimatedTime "2025-01-11T00:00:00Z"^^xsd:dateTime .
+
+ex:cycleA_slab_right_review a occp:CycleA_PlanningReview ;
+    ocp:belongsToProcess ex:Lifecycle_slab_right ;
+    ocp:hasCycleNumber 1 ;
+    ocp:hasEstimatedBeginning ex:instant_ReviewStart_slab_right_est ;
+    ocp:hasEstimatedEnd ex:instant_ReviewApproval_slab_right_est .
+
+ex:instant_ReviewApproval_slab_right_est ocp:endsCycle ex:cycleA_slab_right_review ;
+    ocp:endsPhase ex:phaseB_slab_right_review .
+# ====================================================================================
+# OULD_OCCP_S06_LinkedData (carried over from previous series)
+# ====================================================================================
+
+ex:floor ould:hasLinkedData ex:floor_material_pdf ;
+    ould:hasUpdate ex:ue_floor_ld_2025_01_08 .
+
+ex:house_-_roof_-_slab_left ould:hasChronologyEntry ex:instant_EditBeforeSubmission_slab_left_2025_01_09 ;
+    ould:hasLinkedData ex:slab_left_drawing_pdf,
+        ex:slab_left_drawing_pdf_v2a ;
+    ould:hasUpdate ex:ue_slab_left_ld_2025_01_08 .
+
+ex:house_-_roof_-_slab_right ould:hasLinkedData ex:slab_right_manufacturer_pdf ;
+    ould:hasUpdate ex:ue_slab_right_ld_2025_01_08 .
+
+ex:instant_EditBeforeSubmission_slab_left_2025_01_09 a time:Instant,
+        time:TemporalEntity,
+        occp:EditBeforeSubmissionToReview ;
+    ocp:belongsToPhase ex:phaseA_slab_left ;
+    ocp:hasActualTime "2025-01-09T08:30:00Z"^^xsd:dateTime .
+
+ex:floor_material_pdf a ould:LinkedData ;
+    prov:generatedAtTime "2025-01-20T10:00:00Z"^^xsd:dateTime ;
+    ould:hasChronologyEntry ex:ue_floor_ld_2025_01_08 ;
+    ould:hasDataLocation "C:/linked/floor/Material_Info.pdf" ;
+    ould:hasOfflineData "C:/linked/floor/Material_Info.pdf" .
+
+ex:slab_left_drawing_pdf a ould:LinkedData ;
+    prov:generatedAtTime "2025-01-10T10:00:00Z"^^xsd:dateTime ;
+    ould:hasChronologyEntry ex:ue_slab_left_ld_2025_01_08 ;
+    ould:hasOfflineData "C:/linked/slab_left/Drawing.pdf" .
+
+ex:slab_left_drawing_pdf_v2a a ould:LinkedData ;
+    prov:generatedAtTime "2025-01-12T10:00:00Z"^^xsd:dateTime ;
+    ould:hasChronologyEntry ex:ue_slab_left_ld_2025_01_09_alt ;
+    ould:hasOfflineData "C:/linked/slab_left/Drawing_v2a.pdf" .
+
+ex:slab_right_manufacturer_pdf a ould:LinkedData ;
+    prov:generatedAtTime "2025-01-11T10:00:00Z"^^xsd:dateTime ;
+    ould:hasChronologyEntry ex:ue_slab_right_ld_2025_01_08 ;
+    ould:hasOfflineData "C:/linked/slab_right/Manufacturer_Info.pdf" .
+
+ex:ua_floor_ld_2025_01_08 a ould:UpdateActivity ;
+    prov:generated ex:ue_floor_ld_2025_01_08 ;
+    ould:hasAffectedLinkedData ex:floor_material_pdf ;
+    ould:hasUpdatedEvent ex:instant_EditBeforeSubmission_floor .
+
+ex:ua_slab_left_ld_2025_01_08 a ould:UpdateActivity ;
+    prov:generated ex:ue_slab_left_ld_2025_01_08 ;
+    ould:hasAffectedLinkedData ex:slab_left_drawing_pdf ;
+    ould:hasUpdatedEvent ex:instant_EditBeforeSubmission_slab_left .
+
+ex:ua_slab_left_ld_2025_01_09_alt a ould:UpdateActivity,
+        ould:UpdateReplacementActivity ;
+    prov:generated ex:ue_slab_left_ld_2025_01_09_alt ;
+    ould:replacesUpdate ex:ue_slab_left_ld_2025_01_08 ;
+    ould:hasAffectedLinkedData ex:slab_left_drawing_pdf_v2a ;
+    ould:hasUpdatedEvent ex:instant_EditBeforeSubmission_slab_left_2025_01_09 .
+
+ex:ua_slab_right_ld_2025_01_08 a ould:UpdateActivity ;
+    prov:generated ex:ue_slab_right_ld_2025_01_08 ;
+    ould:hasAffectedLinkedData ex:slab_right_manufacturer_pdf ;
+    ould:hasUpdatedEvent ex:instant_EditBeforeSubmission_slab_right .
+
+ex:uc_floor ould:hasUpdateChainElement ex:ue_floor_ld_2025_01_08 .
+
+ex:uc_slab_left ould:hasUpdateChainElement ex:ue_slab_left_ld_2025_01_08,
+        ex:ue_slab_left_ld_2025_01_09_alt .
+
+ex:uc_slab_right ould:hasUpdateChainElement ex:ue_slab_right_ld_2025_01_08 .
+
+ex:ue_floor_ld_2025_01_08 a time:Instant,
+        ould:Update ;
+    time:inXSDDateTime "2025-01-25T21:35:49Z"^^xsd:dateTime ;
+    prov:wasGeneratedBy ex:ua_floor_ld_2025_01_08 ;
+    ocp:hasActualTime "2025-01-08T09:30:00Z"^^xsd:dateTime ;
+    ould:hasPredecessor ex:ue_floor_v1 ;
+    ould:hasUpdatableEntity ex:floor ;
+    ould:isUpdateChainElementOf ex:uc_floor .
+
+ex:ue_slab_left_ld_2025_01_08 a time:Instant,
+        ould:Update ;
+    time:inXSDDateTime "2025-01-22T20:00:23Z"^^xsd:dateTime ;
+    prov:wasGeneratedBy ex:ua_slab_left_ld_2025_01_08 ;
+    ocp:hasActualTime "2025-01-08T10:00:00Z"^^xsd:dateTime ;
+    ould:hasPredecessor ex:ue_slab_left_v1 ;
+    ould:hasUpdatableEntity ex:house_-_roof_-_slab_left ;
+    ould:isUpdateChainElementOf ex:uc_slab_left .
+
+ex:ue_slab_left_ld_2025_01_09_alt a time:Instant,
+        ould:Update ;
+    time:inXSDDateTime "2025-01-23T20:00:23Z"^^xsd:dateTime ;
+    prov:wasGeneratedBy ex:ua_slab_left_ld_2025_01_09_alt ;
+    ocp:hasActualTime "2025-01-09T08:30:00Z"^^xsd:dateTime ;
+    ould:hasPredecessor ex:ue_slab_left_ld_2025_01_08 ;
+    ould:hasUpdatableEntity ex:house_-_roof_-_slab_left ;
+    ould:isUpdateChainElementOf ex:uc_slab_left .
+
+ex:ue_slab_right_ld_2025_01_08 a time:Instant,
+        ould:Update ;
+    time:inXSDDateTime "2025-01-25T16:03:00Z"^^xsd:dateTime ;
+    prov:wasGeneratedBy ex:ua_slab_right_ld_2025_01_08 ;
+    ocp:hasActualTime "2025-01-08T10:30:00Z"^^xsd:dateTime ;
+    ould:hasPredecessor ex:ue_slab_right_v1 ;
+    ould:hasUpdatableEntity ex:house_-_roof_-_slab_right ;
+    ould:isUpdateChainElementOf ex:uc_slab_right .
+# ====================================================================================
+# OULD_OCCP_S07_UpdateReplacement (carried over from previous series)
+# ====================================================================================
+
+ex:floor ould:hasChronologyEntry ex:instant_EditBeforeSubmission_floor_replace ;
+    ould:hasLinkedData ex:floor_material_pdf,
+        ex:floor_material_pdf_v2 .
+
+ex:house_-_roof_-_slab_left ould:hasChronologyEntry ex:instant_EditBeforeSubmission_slab_left_2025_01_15 ;
+    ould:hasLinkedData ex:slab_left_drawing_pdf,
+        ex:slab_left_drawing_pdf_v2a,
+        ex:slab_left_drawing_pdf_v3 .
+
+ex:instant_EditBeforeSubmission_floor_replace a time:Instant,
+        time:TemporalEntity,
+        occp:EditBeforeSubmissionToReview ;
+    ocp:belongsToPhase ex:phaseA_floor ;
+    ocp:hasActualTime "2025-01-09T09:00:00Z"^^xsd:dateTime .
+
+ex:instant_EditBeforeSubmission_slab_left_2025_01_15 a time:Instant,
+        time:TemporalEntity,
+        occp:EditBeforeSubmissionToReview ;
+    ocp:belongsToPhase ex:phaseA_slab_left ;
+    ocp:hasActualTime "2025-01-11T09:00:00Z"^^xsd:dateTime .
+
+ex:floor_material_pdf_v2 a ould:LinkedData ;
+    prov:generatedAtTime "2025-02-05T10:00:00Z"^^xsd:dateTime ;
+    ould:hasChronologyEntry ex:ue_floor_ld_2025_01_12 ;
+    ould:hasOfflineData "C:/linked/floor/Material_Info_v2.pdf" .
+
+ex:slab_left_drawing_pdf_v3 a ould:LinkedData ;
+    prov:generatedAtTime "2025-01-24T10:00:00Z"^^xsd:dateTime ;
+    ould:hasChronologyEntry ex:ue_slab_left_ld_2025_01_15 ;
+    ould:hasOfflineData "C:/linked/slab_left/Drawing_v3.pdf" .
+
+ex:ua_floor_ld_replace_2025_01_12 a ould:UpdateActivity,
+        ould:UpdateReplacementActivity ;
+    prov:generated ex:ue_floor_ld_2025_01_12 ;
+    ould:hasAffectedLinkedData ex:floor_material_pdf_v2 ;
+    ould:hasNewHash "hash_floor_mat_v2" ;
+    ould:hasPreviousHash "hash_floor_mat_v1" ;
+    ould:hasUpdatedEvent ex:instant_EditBeforeSubmission_floor_replace ;
+    ould:replacesUpdate ex:ue_floor_ld_2025_01_08 .
+
+ex:ua_slab_left_ld_2025_01_15 a ould:UpdateActivity ;
+    prov:generated ex:ue_slab_left_ld_2025_01_15 ;
+    ould:hasAffectedLinkedData ex:slab_left_drawing_pdf_v3 ;
+    ould:hasNewHash "hash_slab_left_v3" ;
+    ould:hasPreviousHash "hash_slab_left_v2a" ;
+    ould:hasUpdatedEvent ex:instant_EditBeforeSubmission_slab_left_2025_01_15 .
+
+ex:uc_floor ould:hasUpdateChainElement ex:ue_floor_ld_2025_01_12 .
+
+ex:uc_slab_left ould:hasUpdateChainElement ex:ue_slab_left_ld_2025_01_15 .
+
+ex:ue_floor_ld_2025_01_12 a time:Instant,
+        ould:Update ;
+    time:inXSDDateTime "2025-02-10T21:35:49Z"^^xsd:dateTime ;
+    prov:wasGeneratedBy ex:ua_floor_ld_replace_2025_01_12 ;
+    ocp:hasActualTime "2025-01-09T09:00:00Z"^^xsd:dateTime ;
+    ould:hasPredecessor ex:ue_floor_ld_2025_01_08 ;
+    ould:hasUpdatableEntity ex:floor ;
+    ould:isUpdateChainElementOf ex:uc_floor .
+
+ex:ue_slab_left_ld_2025_01_15 a time:Instant,
+        ould:Update ;
+    time:inXSDDateTime "2025-01-26T12:00:00Z"^^xsd:dateTime ;
+    prov:wasGeneratedBy ex:ua_slab_left_ld_2025_01_15 ;
+    ocp:hasActualTime "2025-01-11T09:00:00Z"^^xsd:dateTime ;
+    ould:hasPredecessor ex:ue_slab_left_ld_2025_01_09_alt ;
+    ould:hasUpdatableEntity ex:house_-_roof_-_slab_left ;
+    ould:isUpdateChainElementOf ex:uc_slab_left .
+# ====================================================================================
+# OULD_OCCP_S08_SiteContainer (carried over from previous series)
+# ====================================================================================
+
+ex:IFC_Site_parsed a ould:Container ;
+    ould:contains ex:IFC_Architecture_parsed ;
+    ould:hasHash "h_IFC_Site_v1" ;
+    ould:hasIFCModelID "0MeIOxWsw2OFyUb2VKewKj" .
+
+ex:IFC_Architecture_parsed ould:isContainedIn ex:IFC_Site_parsed .
+# ====================================================================================
+# OULD_OCCP_S09_SiteChronology (carried over from previous series)
+# ====================================================================================
+
+ex:instant_BeginningOfPlanning_site a time:Instant,
+        time:TemporalEntity,
+        occp:BeginningOfPlanning ;
+    ocp:belongsToPhase ex:phaseA_site ;
+    ocp:hasActualTime "2025-01-01T08:00:00Z"^^xsd:dateTime ;
+    ocp:startsPhase ex:phaseA_site .
+
+ex:instant_EndOfPlanning_site a time:Instant ;
+    ocp:hasEstimatedTime "2025-01-31T23:59:59Z"^^xsd:dateTime .
+
+ex:phaseA_site a occp:PhaseA_Planning ;
+    ocp:belongsToProcess ex:Lifecycle_IFC_Site ;
+    ocp:hasActualBeginning ex:instant_BeginningOfPlanning_site ;
+    ocp:hasEstimatedEnd ex:instant_EndOfPlanning_site .
+
+ex:ua_site_container_init a ould:UpdateActivity ;
+    prov:generated ex:ue_site_container_init ;
+    ould:hasUpdatedEvent ex:instant_BeginningOfPlanning_site .
+
+ex:uc_site_container a ould:UpdateChain ;
+    ould:hasUpdateChainElement ex:ue_site_container_init .
+
+ex:ue_site_container_init a time:Instant,
+        ould:Update ;
+    time:inXSDDateTime "2025-01-05T05:07:46Z"^^xsd:dateTime ;
+    prov:wasGeneratedBy ex:ua_site_container_init ;
+    ocp:hasActualTime "2025-01-01T08:05:00Z"^^xsd:dateTime ;
+    ould:hasUpdatableEntity ex:IFC_Site_parsed ;
+    ould:isUpdateChainElementOf ex:uc_site_container .
+
+# Since r3 each component has its own lifecycle. ex:ConstructionLifecycle stays the lifecycle of the model.
+ex:ConstructionLifecycle ocp:lifecycleOf ex:IFC_Architecture_parsed ;
+    ocp:containsPhase ex:phaseB_model_review .
+
+ex:Lifecycle_IfcBuilding a ocp:Process ;
+    ocp:hasProcessID "Lifecycle_IfcBuilding_001" ;
+    ocp:lifecycleOf ex:IfcBuilding ;
+    ocp:containsPhase ex:phaseA_building, ex:phaseB_building_review .
+
+ex:Lifecycle_IfcSlab a ocp:Process ;
+    ocp:hasProcessID "Lifecycle_IfcSlab_001" ;
+    ocp:lifecycleOf ex:IfcSlab ;
+    ocp:containsPhase ex:phaseA_slab, ex:phaseB_slab_review .
+
+ex:Lifecycle_floor a ocp:Process ;
+    ocp:hasProcessID "Lifecycle_floor_001" ;
+    ocp:lifecycleOf ex:floor ;
+    ocp:containsPhase ex:phaseA_floor, ex:phaseB_floor_review .
+
+ex:Lifecycle_slab_left a ocp:Process ;
+    ocp:hasProcessID "Lifecycle_slab_left_001" ;
+    ocp:lifecycleOf ex:house_-_roof_-_slab_left ;
+    ocp:containsPhase ex:phaseA_slab_left, ex:phaseB_slab_left_review .
+
+ex:Lifecycle_slab_right a ocp:Process ;
+    ocp:hasProcessID "Lifecycle_slab_right_001" ;
+    ocp:lifecycleOf ex:house_-_roof_-_slab_right ;
+    ocp:containsPhase ex:phaseA_slab_right, ex:phaseB_slab_right_review .
+
+ex:Lifecycle_IFC_Site a ocp:Process ;
+    ocp:hasProcessID "Lifecycle_IFC_Site_001" ;
+    ocp:lifecycleOf ex:IFC_Site_parsed ;
+    ocp:containsPhase ex:phaseA_site .
+
+ex:IFC_Site_parsed a ould:UpdatableEntity ;
+    ould:hasChronologyEntry ex:instant_BeginningOfPlanning_site,
+        ex:phaseA_site ;
+    ould:hasUpdateChain ex:uc_site_container .
+# ====================================================================================
+# OULD_OCCP_S10_BatchUpdate_OnlineLinkedData (carried over from previous series)
+# ====================================================================================
+
+ex:floor_material_online a ould:LinkedData ;
+    prov:generatedAtTime "2025-03-02T21:35:49Z"^^xsd:dateTime ;
+    ould:hasChronologyEntry ex:ue_floor_online_2025_01_16 ;
+    ould:hasOnlineData "https://data.example.org/floor/Material_Info_v2.pdf"^^xsd:anyURI .
+
+ex:slab_left_drawing_online a ould:LinkedData ;
+    prov:generatedAtTime "2025-02-12T11:53:56Z"^^xsd:dateTime ;
+    ould:hasChronologyEntry ex:ue_slab_left_online_2025_01_16 ;
+    ould:hasOnlineData "https://data.example.org/slab_left/Drawing_v3.pdf"^^xsd:anyURI .
+
+ex:slab_right_manufacturer_online a ould:LinkedData ;
+    prov:generatedAtTime "2025-02-19T16:03:00Z"^^xsd:dateTime ;
+    ould:hasChronologyEntry ex:ue_slab_right_online_2025_01_16 ;
+    ould:hasOnlineData "https://data.example.org/slab_right/Manufacturer_Info.pdf"^^xsd:anyURI .
+
+ex:ua_floor_batch_2025_01_16 a ould:UpdateActivity ;
+    prov:generated ex:ue_floor_batch_2025_01_16 ;
+    ould:hasNewHash "h_floor_v2_1" ;
+    ould:hasPreviousHash "hash_floor_mat_v2" .
+
+ex:ua_floor_online_2025_01_16 a ould:UpdateActivity ;
+    prov:generated ex:ue_floor_online_2025_01_16 .
+
+ex:ua_slab_left_batch_2025_01_16 a ould:UpdateActivity ;
+    prov:generated ex:ue_slab_left_batch_2025_01_16 ;
+    ould:hasNewHash "h_slab_left_v3_1" ;
+    ould:hasPreviousHash "hash_slab_left_v3" .
+
+ex:ua_slab_left_online_2025_01_16 a ould:UpdateActivity ;
+    prov:generated ex:ue_slab_left_online_2025_01_16 .
+
+ex:ua_slab_right_batch_2025_01_16 a ould:UpdateActivity ;
+    prov:generated ex:ue_slab_right_batch_2025_01_16 ;
+    ould:hasNewHash "h_slab_right_v1_1" ;
+    ould:hasPreviousHash "h_slab_right_v1_prev" .
+
+ex:ua_slab_right_online_2025_01_16 a ould:UpdateActivity ;
+    prov:generated ex:ue_slab_right_online_2025_01_16 .
+
+ex:ue_floor_batch_2025_01_16 a time:Instant,
+        ould:Update ;
+    time:inXSDDateTime "2025-02-22T21:35:49Z"^^xsd:dateTime ;
+    prov:wasGeneratedBy ex:ua_floor_batch_2025_01_16 ;
+    ocp:hasActualTime "2025-01-16T09:00:00Z"^^xsd:dateTime ;
+    ould:hasPredecessor ex:ue_floor_ld_2025_01_12 ;
+    ould:hasUpdatableEntity ex:floor ;
+    ould:isUpdateChainElementOf ex:uc_floor .
+
+ex:ue_floor_online_2025_01_16 a time:Instant,
+        ould:Update ;
+    time:inXSDDateTime "2025-03-08T21:35:49Z"^^xsd:dateTime ;
+    prov:wasGeneratedBy ex:ua_floor_online_2025_01_16 ;
+    ocp:hasActualTime "2025-01-16T09:20:00Z"^^xsd:dateTime ;
+    ould:hasPredecessor ex:ue_floor_batch_2025_01_16 ;
+    ould:hasUpdatableEntity ex:floor ;
+    ould:isUpdateChainElementOf ex:uc_floor .
+
+ex:ue_slab_left_batch_2025_01_16 a time:Instant,
+        ould:Update ;
+    time:inXSDDateTime "2025-01-31T11:53:56Z"^^xsd:dateTime ;
+    prov:wasGeneratedBy ex:ua_slab_left_batch_2025_01_16 ;
+    ocp:hasActualTime "2025-01-16T09:05:00Z"^^xsd:dateTime ;
+    ould:hasPredecessor ex:ue_slab_left_ld_2025_01_15 ;
+    ould:hasUpdatableEntity ex:house_-_roof_-_slab_left ;
+    ould:isUpdateChainElementOf ex:uc_slab_left .
+
+ex:ue_slab_left_online_2025_01_16 a time:Instant,
+        ould:Update ;
+    time:inXSDDateTime "2025-02-14T11:53:56Z"^^xsd:dateTime ;
+    prov:wasGeneratedBy ex:ua_slab_left_online_2025_01_16 ;
+    ocp:hasActualTime "2025-01-16T09:25:00Z"^^xsd:dateTime ;
+    ould:hasPredecessor ex:ue_slab_left_batch_2025_01_16 ;
+    ould:hasUpdatableEntity ex:house_-_roof_-_slab_left ;
+    ould:isUpdateChainElementOf ex:uc_slab_left .
+
+ex:ue_slab_right_batch_2025_01_16 a time:Instant,
+        ould:Update ;
+    time:inXSDDateTime "2025-02-08T16:03:00Z"^^xsd:dateTime ;
+    prov:wasGeneratedBy ex:ua_slab_right_batch_2025_01_16 ;
+    ocp:hasActualTime "2025-01-16T09:10:00Z"^^xsd:dateTime ;
+    ould:hasPredecessor ex:ue_slab_right_ld_2025_01_08 ;
+    ould:hasUpdatableEntity ex:house_-_roof_-_slab_right ;
+    ould:isUpdateChainElementOf ex:uc_slab_right .
+
+ex:ue_slab_right_online_2025_01_16 a time:Instant,
+        ould:Update ;
+    time:inXSDDateTime "2025-02-22T16:03:00Z"^^xsd:dateTime ;
+    prov:wasGeneratedBy ex:ua_slab_right_online_2025_01_16 ;
+    ocp:hasActualTime "2025-01-16T09:30:00Z"^^xsd:dateTime ;
+    ould:hasPredecessor ex:ue_slab_right_batch_2025_01_16 ;
+    ould:hasUpdatableEntity ex:house_-_roof_-_slab_right ;
+    ould:isUpdateChainElementOf ex:uc_slab_right .
+
+ex:floor ould:hasLinkedData ex:floor_material_online .
+
+ex:house_-_roof_-_slab_left ould:hasLinkedData ex:slab_left_drawing_online .
+
+ex:house_-_roof_-_slab_right ould:hasLinkedData ex:slab_right_manufacturer_online .
+
+ex:uc_floor ould:hasUpdateChainElement ex:ue_floor_batch_2025_01_16,
+        ex:ue_floor_online_2025_01_16 .
+
+ex:uc_slab_left ould:hasUpdateChainElement ex:ue_slab_left_batch_2025_01_16,
+        ex:ue_slab_left_online_2025_01_16 .
+
+ex:uc_slab_right ould:hasUpdateChainElement ex:ue_slab_right_batch_2025_01_16,
+        ex:ue_slab_right_online_2025_01_16 .
+# ====================================================================================
+# OULD_OCCP_S11_IFCIDChange (carried over from previous series)
+# ====================================================================================
+
+ex:instant_EditBeforeSubmission_floor_2025_01_20 a time:Instant,
+        time:TemporalEntity,
+        occp:EditBeforeSubmissionToReview ;
+    ocp:belongsToPhase ex:phaseA_floor ;
+    ocp:hasActualTime "2025-01-20T09:00:00Z"^^xsd:dateTime .
+
+ex:ua_floor_ifcid_change_2025_01_20 a ould:UpdateActivity ;
+    prov:generated ex:ue_floor_ifcid_change_2025_01_20 ;
+    ould:hasNewHash "h_floor_v2_2" ;
+    ould:hasNewIFCModelID "39SkKlv44rz4E6Xqg4aUCv" ;
+    ould:hasPreviousHash "h_floor_v2_1" ;
+    ould:hasPreviousIFCModelID "3zR0BOEcLADRKln4HYporH" ;
+    ould:hasUpdatedEvent ex:instant_EditBeforeSubmission_floor_2025_01_20 .
+
+ex:ue_floor_ifcid_change_2025_01_20 a time:Instant,
+        ould:Update ;
+    time:inXSDDateTime "2025-03-22T21:35:49Z"^^xsd:dateTime ;
+    prov:wasGeneratedBy ex:ua_floor_ifcid_change_2025_01_20 ;
+    ocp:hasActualTime "2025-01-20T09:00:00Z"^^xsd:dateTime ;
+    ould:hasPredecessor ex:ue_floor_online_2025_01_16 ;
+    ould:hasUpdatableEntity ex:floor ;
+    ould:isUpdateChainElementOf ex:uc_floor .
+
+ex:floor ould:hasChronologyEntry ex:instant_EditBeforeSubmission_floor_2025_01_20 ;
+    ould:hasIFCModelID "39SkKlv44rz4E6Xqg4aUCv" .
+
+ex:uc_floor ould:hasUpdateChainElement ex:ue_floor_ifcid_change_2025_01_20 .
+# ====================================================================================
+# OULD_OCCP_S12_Inverses_DataLocation
+# Goal:
+#   - Final stage of the series for SHACL validation and SPARQL reference (inverses / hasDataLocation).
+#   - Demonstrates:
+#       * Final ABOX for SHACL validation (S12) and the query suite OULD_queries of _runner
+#   - Related:
+#       * SPARQL/series/S12_timeline_to_entities_and_updates.rq (CQ9)
+#       * CONSTRUCT 03, 04, 06, 07 and 08 (OULD_CMA_STEMS)
+#       * SHACL: non-deprecated target classes in OULD_SHACL-Shapes.ttl
+# ====================================================================================
+
+# New in this episode (subject): ex:instant_SubmissionToReview_floor_actual_2025_01_22
+
+ex:instant_SubmissionToReview_floor_actual_2025_01_22 a time:Instant,
+        time:TemporalEntity,
+        occp:SubmissionToReview ;
+    ocp:belongsToPhase ex:phaseA_floor ;
+    ocp:hasActualTime "2025-01-22T08:30:00Z"^^xsd:dateTime ;
+    ould:isChronologyEntryOf ex:floor ;
+    ould:isUpdated ex:ua_floor_submission_time_set_2025_01_22 .
+
+# New in this episode (subject): ex:ua_floor_submission_time_set_2025_01_22
+
+ex:ua_floor_submission_time_set_2025_01_22 a ould:UpdateActivity ;
+    prov:generated ex:ue_floor_submission_time_set_2025_01_22 ;
+    ould:hasUpdatedEvent ex:instant_SubmissionToReview_floor_actual_2025_01_22 .
+
+# New in this episode (subject): ex:ue_floor_submission_time_set_2025_01_22
+
+ex:ue_floor_submission_time_set_2025_01_22 a time:Instant,
+        ould:Update ;
+    time:inXSDDateTime "2025-07-09T15:26:35Z"^^xsd:dateTime ;
+    prov:wasGeneratedBy ex:ua_floor_submission_time_set_2025_01_22 ;
+    ocp:hasActualTime "2025-01-22T08:30:00Z"^^xsd:dateTime ;
+    ould:hasPredecessor ex:ue_floor_ifcid_change_2025_01_20 ;
+    ould:hasUpdatableEntity ex:floor ;
+    ould:isUpdateChainElementOf ex:uc_floor .

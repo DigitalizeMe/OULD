@@ -1,0 +1,75 @@
+@prefix ex:    <http://example.org/example#> .
+@prefix ould:  <https://w3id.org/cmod/ould#> .
+@prefix ocp:   <https://w3id.org/cmod/ocp#> .
+@prefix prov:  <http://www.w3.org/ns/prov#> .
+@prefix time:  <http://www.w3.org/2006/time#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+
+# OULD-S-05. Two updates of one entity share a direct predecessor and neither
+# precedes the other. The shape reports only the lexicographically smaller update.
+# ex:br_ok_next is a linear control and must stay silent.
+
+ex:br_entity a ould:UpdatableEntity ;
+    ould:hasUpdateChain ex:br_chain .
+
+ex:br_chain a ould:UpdateChain ;
+    ould:hasUpdateChainElement ex:br_root, ex:br_left, ex:br_right .
+
+ex:br_root a ould:Update ;
+    ould:hasUpdatableEntity ex:br_entity ;
+    ould:isUpdateChainElementOf ex:br_chain ;
+    prov:wasGeneratedBy ex:br_act_root ;
+    time:inXSDDateTime "2025-01-01T10:00:00Z"^^xsd:dateTime ;
+    ocp:hasActualTime "2024-12-01T10:00:00Z"^^xsd:dateTime .
+
+ex:br_left a ould:Update ;
+    ould:hasUpdatableEntity ex:br_entity ;
+    ould:isUpdateChainElementOf ex:br_chain ;
+    ould:hasPredecessor ex:br_root ;
+    prov:wasGeneratedBy ex:br_act_left ;
+    time:inXSDDateTime "2025-02-01T10:00:00Z"^^xsd:dateTime ;
+    ocp:hasActualTime "2025-01-15T10:00:00Z"^^xsd:dateTime .
+
+ex:br_right a ould:Update ;
+    ould:hasUpdatableEntity ex:br_entity ;
+    ould:isUpdateChainElementOf ex:br_chain ;
+    ould:hasPredecessor ex:br_root ;
+    prov:wasGeneratedBy ex:br_act_right ;
+    time:inXSDDateTime "2025-02-02T10:00:00Z"^^xsd:dateTime ;
+    ocp:hasActualTime "2025-01-16T10:00:00Z"^^xsd:dateTime .
+
+ex:br_act_root a ould:UpdateActivity ;
+    prov:generated ex:br_root .
+
+ex:br_act_left a ould:UpdateActivity ;
+    prov:generated ex:br_left .
+
+ex:br_act_right a ould:UpdateActivity ;
+    prov:generated ex:br_right .
+
+ex:br_ok_entity a ould:UpdatableEntity ;
+    ould:hasUpdateChain ex:br_ok_chain .
+
+ex:br_ok_chain a ould:UpdateChain ;
+    ould:hasUpdateChainElement ex:br_ok_root, ex:br_ok_next .
+
+ex:br_ok_root a ould:Update ;
+    ould:hasUpdatableEntity ex:br_ok_entity ;
+    ould:isUpdateChainElementOf ex:br_ok_chain ;
+    prov:wasGeneratedBy ex:br_ok_act_root ;
+    time:inXSDDateTime "2025-05-01T10:00:00Z"^^xsd:dateTime ;
+    ocp:hasActualTime "2025-04-01T10:00:00Z"^^xsd:dateTime .
+
+ex:br_ok_next a ould:Update ;
+    ould:hasUpdatableEntity ex:br_ok_entity ;
+    ould:isUpdateChainElementOf ex:br_ok_chain ;
+    ould:hasPredecessor ex:br_ok_root ;
+    prov:wasGeneratedBy ex:br_ok_act_next ;
+    time:inXSDDateTime "2025-05-02T10:00:00Z"^^xsd:dateTime ;
+    ocp:hasActualTime "2025-04-02T10:00:00Z"^^xsd:dateTime .
+
+ex:br_ok_act_root a ould:UpdateActivity ;
+    prov:generated ex:br_ok_root .
+
+ex:br_ok_act_next a ould:UpdateActivity ;
+    prov:generated ex:br_ok_next .

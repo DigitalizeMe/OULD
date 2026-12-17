@@ -1,0 +1,25 @@
+PREFIX ould: <https://w3id.org/cmod/ould#>
+
+# Lineage for leaf entities: path from root to the leaf (depth up to 3).
+# A leaf is an UpdatableEntity without children.
+# Path order is root > p2 > p1 > leaf. A node already used as ?root is not
+# repeated, so a leaf without a parent is only its own IRI.
+SELECT ?leaf ?root ?p1 ?p2 ?p3 ?path WHERE {
+  ?leaf a ould:UpdatableEntity .
+  FILTER NOT EXISTS { ?leaf ould:hasChild ?_c }
+
+  OPTIONAL { ?leaf ould:hasParent ?p1 .
+             OPTIONAL { ?p1 ould:hasParent ?p2 .
+                        OPTIONAL { ?p2 ould:hasParent ?p3 . } } }
+
+  BIND(COALESCE(?p3, ?p2, ?p1, ?leaf) AS ?root)
+
+  BIND(CONCAT(
+        STR(?root),
+        IF(BOUND(?p3), CONCAT(" > ", STR(?p2)), ""),
+        IF(BOUND(?p2), CONCAT(" > ", STR(?p1)), ""),
+        IF(BOUND(?p1), CONCAT(" > ", STR(?leaf)), "")
+      ) AS ?path)
+}
+ORDER BY ?root ?leaf
+

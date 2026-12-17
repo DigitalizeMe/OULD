@@ -1,0 +1,164 @@
+[
+  {
+    "entity": "http://example.org/example#floor",
+    "temporal": "http://example.org/example#instant_EditBeforeSubmission_floor_2025_01_20",
+    "activity": "http://example.org/example#ua_floor_ifcid_change_2025_01_20",
+    "update": "http://example.org/example#ue_floor_ifcid_change_2025_01_20"
+  },
+  {
+    "entity": "http://example.org/example#floor",
+    "temporal": "http://example.org/example#instant_EditBeforeSubmission_floor",
+    "activity": "http://example.org/example#ua_floor_ld_2025_01_08",
+    "update": "http://example.org/example#ue_floor_ld_2025_01_08"
+  },
+  {
+    "entity": "http://example.org/example#floor",
+    "temporal": "http://example.org/example#instant_EditBeforeSubmission_floor_replace",
+    "activity": "http://example.org/example#ua_floor_ld_replace_2025_01_12",
+    "update": "http://example.org/example#ue_floor_ld_2025_01_12"
+  },
+  {
+    "entity": "http://example.org/example#floor",
+    "temporal": "http://example.org/example#instant_SubmissionToReview_floor_actual_2025_01_22",
+    "activity": "http://example.org/example#ua_floor_submission_time_set_2025_01_22",
+    "update": "http://example.org/example#ue_floor_submission_time_set_2025_01_22"
+  },
+  {
+    "entity": "http://example.org/example#IFC_Site_parsed",
+    "temporal": "http://example.org/example#instant_BeginningOfPlanning_site",
+    "activity": "http://example.org/example#ua_site_container_init",
+    "update": "http://example.org/example#ue_site_container_init"
+  },
+  {
+    "entity": "http://example.org/example#house_-_roof_-_slab_left",
+    "temporal": "http://example.org/example#instant_EditBeforeSubmission_slab_left",
+    "activity": "http://example.org/example#ua_slab_left_ld_2025_01_08",
+    "update": "http://example.org/example#ue_slab_left_ld_2025_01_08"
+  },
+  {
+    "entity": "http://example.org/example#house_-_roof_-_slab_left",
+    "temporal": "http://example.org/example#instant_EditBeforeSubmission_slab_left_2025_01_09",
+    "activity": "http://example.org/example#ua_slab_left_ld_2025_01_09_alt",
+    "update": "http://example.org/example#ue_slab_left_ld_2025_01_09_alt"
+  },
+  {
+    "entity": "http://example.org/example#house_-_roof_-_slab_left",
+    "temporal": "http://example.org/example#instant_EditBeforeSubmission_slab_left_2025_01_15",
+    "activity": "http://example.org/example#ua_slab_left_ld_2025_01_15",
+    "update": "http://example.org/example#ue_slab_left_ld_2025_01_15"
+  },
+  {
+    "entity": "http://example.org/example#house_-_roof_-_slab_right",
+    "temporal": "http://example.org/example#instant_EditBeforeSubmission_slab_right",
+    "activity": "http://example.org/example#ua_slab_right_ld_2025_01_08",
+    "update": "http://example.org/example#ue_slab_right_ld_2025_01_08"
+  },
+  {
+    "entity": "http://example.org/example#IFC_Architecture_parsed",
+    "temporal": "http://example.org/example#instant_BeginningOfPlanning_model",
+    "activity": null,
+    "update": null
+  },
+  {
+    "entity": "http://example.org/example#IFC_Architecture_parsed",
+    "temporal": "http://example.org/example#instant_ReviewApproval_model_est",
+    "activity": null,
+    "update": null
+  },
+  {
+    "entity": "http://example.org/example#IFC_Site_parsed",
+    "temporal": "http://example.org/example#phaseA_site",
+    "activity": null,
+    "update": null
+  },
+  {
+    "entity": "http://example.org/example#IfcBuilding",
+    "temporal": "http://example.org/example#instant_BeginningOfPlanning_building",
+    "activity": null,
+    "update": null
+  },
+  {
+    "entity": "http://example.org/example#IfcBuilding",
+    "temporal": "http://example.org/example#instant_ReviewApproval_building_est",
+    "activity": null,
+    "update": null
+  },
+  {
+    "entity": "http://example.org/example#IfcBuilding",
+    "temporal": "http://example.org/example#phaseA_building",
+    "activity": null,
+    "update": null
+  },
+  {
+    "entity": "http://example.org/example#IfcSlab",
+    "temporal": "http://example.org/example#instant_BeginningOfPlanning_slab",
+    "activity": null,
+    "update": null
+  },
+  {
+    "entity": "http://example.org/example#IfcSlab",
+    "temporal": "http://example.org/example#instant_ReviewApproval_slab_est",
+    "activity": null,
+    "update": null
+  },
+  {
+    "entity": "http://example.org/example#IfcSlab",
+    "temporal": "http://example.org/example#phaseA_slab",
+    "activity": null,
+    "update": null
+  },
+  {
+    "entity": "http://example.org/example#floor",
+    "temporal": "http://example.org/example#instant_BeginningOfPlanning_floor",
+    "activity": null,
+    "update": null
+  },
+  {
+    "entity": "http://example.org/example#floor",
+    "temporal": "http://example.org/example#instant_ReviewApproval_floor_est",
+    "activity": null,
+    "update": null
+  },
+  {
+    "entity": "http://example.org/example#floor",
+    "temporal": "http://example.org/example#phaseA_floor",
+    "activity": null,
+    "update": null
+  },
+  {
+    "entity": "http://example.org/example#house_-_roof_-_slab_left",
+    "temporal": "http://example.org/example#instant_BeginningOfPlanning_slab_left",
+    "activity": null,
+    "update": null
+  },
+  {
+    "entity": "http://example.org/example#house_-_roof_-_slab_left",
+    "temporal": "http://example.org/example#instant_ReviewApproval_slab_left_est",
+    "activity": null,
+    "update": null
+  },
+  {
+    "entity": "http://example.org/example#house_-_roof_-_slab_left",
+    "temporal": "http://example.org/example#phaseA_slab_left",
+    "activity": null,
+    "update": null
+  },
+  {
+    "entity": "http://example.org/example#house_-_roof_-_slab_right",
+    "temporal": "http://example.org/example#instant_BeginningOfPlanning_slab_right",
+    "activity": null,
+    "update": null
+  },
+  {
+    "entity": "http://example.org/example#house_-_roof_-_slab_right",
+    "temporal": "http://example.org/example#instant_ReviewApproval_slab_right_est",
+    "activity": null,
+    "update": null
+  },
+  {
+    "entity": "http://example.org/example#house_-_roof_-_slab_right",
+    "temporal": "http://example.org/example#phaseA_slab_right",
+    "activity": null,
+    "update": null
+  }
+]

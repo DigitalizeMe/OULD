@@ -1,0 +1,4 @@
+@prefix ns1: <https://w3id.org/cmod/ould#> .
+
+<http://example.org/nachweis#U2> ns1:hasPredecessor <http://example.org/nachweis#U1> .
+

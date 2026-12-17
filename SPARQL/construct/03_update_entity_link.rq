@@ -1,0 +1,26 @@
+# OULD CONSTRUCT Query 6: hasUpdatableEntity
+# Closes a real gap that the demonstrators do not show, because ould:hasUpdatableEntity is already asserted by hand.
+# Infers: ould:hasUpdatableEntity when chain belongs to exactly one entity
+# Usage: Execute on graph with unique entity->chain->update (no hasUpdatableEntity on update)
+
+PREFIX ould: <https://w3id.org/cmod/ould#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+CONSTRUCT {
+  ?u ould:hasUpdatableEntity ?entity .
+}
+WHERE {
+  ?entity a/rdfs:subClassOf* ould:UpdatableEntity ;
+          ould:hasUpdateChain ?chain .
+  ?chain  a ould:UpdateChain ;
+          ould:hasUpdateChainElement ?u .
+  ?u a ould:Update .
+  FILTER NOT EXISTS {
+    ?u ould:hasUpdatableEntity ?anyEntity .
+  }
+  FILTER NOT EXISTS {
+    ?other a/rdfs:subClassOf* ould:UpdatableEntity ;
+            ould:hasUpdateChain ?chain .
+    FILTER(?other != ?entity)
+  }
+}

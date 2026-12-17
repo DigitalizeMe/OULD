@@ -1,0 +1,272 @@
+[
+  {
+    "root": "http://example.org/example#IFC_Architecture_parsed",
+    "node": "http://example.org/example#IfcBuilding",
+    "depth": "1",
+    "phase": "http://example.org/example#phaseA_building",
+    "beginInstant": "http://example.org/example#instant_BeginningOfPlanning_building",
+    "begin": "2025-01-03T10:00:00+00:00",
+    "endInstant": "http://example.org/example#instant_EstimatedEndOfPlanning_building",
+    "estimatedEnd": "2025-01-31T17:00:00+00:00"
+  },
+  {
+    "root": "http://example.org/example#IFC_Architecture_parsed",
+    "node": "http://example.org/example#IfcBuilding",
+    "depth": "1",
+    "phase": "http://example.org/example#phaseA_building",
+    "beginInstant": "http://example.org/example#instant_BeginningOfPlanning_building",
+    "begin": "2025-01-03T10:00:00+00:00",
+    "endInstant": "http://example.org/example#instant_ReviewApproval_building_est",
+    "estimatedEnd": "2025-01-18T00:00:00+00:00"
+  },
+  {
+    "root": "http://example.org/example#IFC_Architecture_parsed",
+    "node": "http://example.org/example#IfcSlab",
+    "depth": "1",
+    "phase": "http://example.org/example#phaseA_slab",
+    "beginInstant": "http://example.org/example#instant_BeginningOfPlanning_slab",
+    "begin": "2025-01-05T09:00:00+00:00",
+    "endInstant": "http://example.org/example#instant_EstimatedEndOfPlanning_slab",
+    "estimatedEnd": "2025-01-31T17:00:00+00:00"
+  },
+  {
+    "root": "http://example.org/example#IFC_Architecture_parsed",
+    "node": "http://example.org/example#IfcSlab",
+    "depth": "1",
+    "phase": "http://example.org/example#phaseA_slab",
+    "beginInstant": "http://example.org/example#instant_BeginningOfPlanning_slab",
+    "begin": "2025-01-05T09:00:00+00:00",
+    "endInstant": "http://example.org/example#instant_ReviewApproval_slab_est",
+    "estimatedEnd": "2025-01-13T00:00:00+00:00"
+  },
+  {
+    "root": "http://example.org/example#IFC_Architecture_parsed",
+    "node": "http://example.org/example#floor",
+    "depth": "2",
+    "phase": "http://example.org/example#phaseA_floor",
+    "beginInstant": "http://example.org/example#instant_BeginningOfPlanning_floor",
+    "begin": "2025-01-07T09:00:00+00:00",
+    "endInstant": "http://example.org/example#instant_EstimatedEndOfPlanning_floor",
+    "estimatedEnd": "2025-01-31T17:00:00+00:00"
+  },
+  {
+    "root": "http://example.org/example#IFC_Architecture_parsed",
+    "node": "http://example.org/example#floor",
+    "depth": "2",
+    "phase": "http://example.org/example#phaseA_floor",
+    "beginInstant": "http://example.org/example#instant_BeginningOfPlanning_floor",
+    "begin": "2025-01-07T09:00:00+00:00",
+    "endInstant": "http://example.org/example#instant_ReviewApproval_floor_est",
+    "estimatedEnd": "2025-01-10T00:00:00+00:00"
+  },
+  {
+    "root": "http://example.org/example#IFC_Architecture_parsed",
+    "node": "http://example.org/example#house_-_roof_-_slab_left",
+    "depth": "2",
+    "phase": "http://example.org/example#phaseA_slab_left",
+    "beginInstant": "http://example.org/example#instant_BeginningOfPlanning_slab_left",
+    "begin": "2025-01-07T09:05:00+00:00",
+    "endInstant": "http://example.org/example#instant_EstimatedEndOfPlanning_slab_left",
+    "estimatedEnd": "2025-01-31T17:00:00+00:00"
+  },
+  {
+    "root": "http://example.org/example#IFC_Architecture_parsed",
+    "node": "http://example.org/example#house_-_roof_-_slab_left",
+    "depth": "2",
+    "phase": "http://example.org/example#phaseA_slab_left",
+    "beginInstant": "http://example.org/example#instant_BeginningOfPlanning_slab_left",
+    "begin": "2025-01-07T09:05:00+00:00",
+    "endInstant": "http://example.org/example#instant_ReviewApproval_slab_left_est",
+    "estimatedEnd": "2025-01-12T00:00:00+00:00"
+  },
+  {
+    "root": "http://example.org/example#IFC_Architecture_parsed",
+    "node": "http://example.org/example#house_-_roof_-_slab_right",
+    "depth": "2",
+    "phase": "http://example.org/example#phaseA_slab_right",
+    "beginInstant": "http://example.org/example#instant_BeginningOfPlanning_slab_right",
+    "begin": "2025-01-07T09:10:00+00:00",
+    "endInstant": "http://example.org/example#instant_EstimatedEndOfPlanning_slab_right",
+    "estimatedEnd": "2025-01-31T17:00:00+00:00"
+  },
+  {
+    "root": "http://example.org/example#IFC_Architecture_parsed",
+    "node": "http://example.org/example#house_-_roof_-_slab_right",
+    "depth": "2",
+    "phase": "http://example.org/example#phaseA_slab_right",
+    "beginInstant": "http://example.org/example#instant_BeginningOfPlanning_slab_right",
+    "begin": "2025-01-07T09:10:00+00:00",
+    "endInstant": "http://example.org/example#instant_ReviewApproval_slab_right_est",
+    "estimatedEnd": "2025-01-12T00:00:00+00:00"
+  },
+  {
+    "root": "http://example.org/example#IFC_Architecture_parsed",
+    "node": "http://example.org/example#IfcBuilding",
+    "depth": "1",
+    "phase": "http://example.org/example#instant_BeginningOfPlanning_building",
+    "beginInstant": null,
+    "begin": null,
+    "endInstant": null,
+    "estimatedEnd": null
+  },
+  {
+    "root": "http://example.org/example#IFC_Architecture_parsed",
+    "node": "http://example.org/example#IfcBuilding",
+    "depth": "1",
+    "phase": "http://example.org/example#instant_ReviewApproval_building_est",
+    "beginInstant": null,
+    "begin": null,
+    "endInstant": null,
+    "estimatedEnd": null
+  },
+  {
+    "root": "http://example.org/example#IFC_Architecture_parsed",
+    "node": "http://example.org/example#IfcSlab",
+    "depth": "1",
+    "phase": "http://example.org/example#instant_BeginningOfPlanning_slab",
+    "beginInstant": null,
+    "begin": null,
+    "endInstant": null,
+    "estimatedEnd": null
+  },
+  {
+    "root": "http://example.org/example#IFC_Architecture_parsed",
+    "node": "http://example.org/example#IfcSlab",
+    "depth": "1",
+    "phase": "http://example.org/example#instant_ReviewApproval_slab_est",
+    "beginInstant": null,
+    "begin": null,
+    "endInstant": null,
+    "estimatedEnd": null
+  },
+  {
+    "root": "http://example.org/example#IFC_Architecture_parsed",
+    "node": "http://example.org/example#floor",
+    "depth": "2",
+    "phase": "http://example.org/example#instant_BeginningOfPlanning_floor",
+    "beginInstant": null,
+    "begin": null,
+    "endInstant": null,
+    "estimatedEnd": null
+  },
+  {
+    "root": "http://example.org/example#IFC_Architecture_parsed",
+    "node": "http://example.org/example#floor",
+    "depth": "2",
+    "phase": "http://example.org/example#instant_EditBeforeSubmission_floor",
+    "beginInstant": null,
+    "begin": null,
+    "endInstant": null,
+    "estimatedEnd": null
+  },
+  {
+    "root": "http://example.org/example#IFC_Architecture_parsed",
+    "node": "http://example.org/example#floor",
+    "depth": "2",
+    "phase": "http://example.org/example#instant_EditBeforeSubmission_floor_2025_01_20",
+    "beginInstant": null,
+    "begin": null,
+    "endInstant": null,
+    "estimatedEnd": null
+  },
+  {
+    "root": "http://example.org/example#IFC_Architecture_parsed",
+    "node": "http://example.org/example#floor",
+    "depth": "2",
+    "phase": "http://example.org/example#instant_EditBeforeSubmission_floor_replace",
+    "beginInstant": null,
+    "begin": null,
+    "endInstant": null,
+    "estimatedEnd": null
+  },
+  {
+    "root": "http://example.org/example#IFC_Architecture_parsed",
+    "node": "http://example.org/example#floor",
+    "depth": "2",
+    "phase": "http://example.org/example#instant_ReviewApproval_floor_est",
+    "beginInstant": null,
+    "begin": null,
+    "endInstant": null,
+    "estimatedEnd": null
+  },
+  {
+    "root": "http://example.org/example#IFC_Architecture_parsed",
+    "node": "http://example.org/example#house_-_roof_-_slab_left",
+    "depth": "2",
+    "phase": "http://example.org/example#instant_BeginningOfPlanning_slab_left",
+    "beginInstant": null,
+    "begin": null,
+    "endInstant": null,
+    "estimatedEnd": null
+  },
+  {
+    "root": "http://example.org/example#IFC_Architecture_parsed",
+    "node": "http://example.org/example#house_-_roof_-_slab_left",
+    "depth": "2",
+    "phase": "http://example.org/example#instant_EditBeforeSubmission_slab_left",
+    "beginInstant": null,
+    "begin": null,
+    "endInstant": null,
+    "estimatedEnd": null
+  },
+  {
+    "root": "http://example.org/example#IFC_Architecture_parsed",
+    "node": "http://example.org/example#house_-_roof_-_slab_left",
+    "depth": "2",
+    "phase": "http://example.org/example#instant_EditBeforeSubmission_slab_left_2025_01_09",
+    "beginInstant": null,
+    "begin": null,
+    "endInstant": null,
+    "estimatedEnd": null
+  },
+  {
+    "root": "http://example.org/example#IFC_Architecture_parsed",
+    "node": "http://example.org/example#house_-_roof_-_slab_left",
+    "depth": "2",
+    "phase": "http://example.org/example#instant_EditBeforeSubmission_slab_left_2025_01_15",
+    "beginInstant": null,
+    "begin": null,
+    "endInstant": null,
+    "estimatedEnd": null
+  },
+  {
+    "root": "http://example.org/example#IFC_Architecture_parsed",
+    "node": "http://example.org/example#house_-_roof_-_slab_left",
+    "depth": "2",
+    "phase": "http://example.org/example#instant_ReviewApproval_slab_left_est",
+    "beginInstant": null,
+    "begin": null,
+    "endInstant": null,
+    "estimatedEnd": null
+  },
+  {
+    "root": "http://example.org/example#IFC_Architecture_parsed",
+    "node": "http://example.org/example#house_-_roof_-_slab_right",
+    "depth": "2",
+    "phase": "http://example.org/example#instant_BeginningOfPlanning_slab_right",
+    "beginInstant": null,
+    "begin": null,
+    "endInstant": null,
+    "estimatedEnd": null
+  },
+  {
+    "root": "http://example.org/example#IFC_Architecture_parsed",
+    "node": "http://example.org/example#house_-_roof_-_slab_right",
+    "depth": "2",
+    "phase": "http://example.org/example#instant_EditBeforeSubmission_slab_right",
+    "beginInstant": null,
+    "begin": null,
+    "endInstant": null,
+    "estimatedEnd": null
+  },
+  {
+    "root": "http://example.org/example#IFC_Architecture_parsed",
+    "node": "http://example.org/example#house_-_roof_-_slab_right",
+    "depth": "2",
+    "phase": "http://example.org/example#instant_ReviewApproval_slab_right_est",
+    "beginInstant": null,
+    "begin": null,
+    "endInstant": null,
+    "estimatedEnd": null
+  }
+]

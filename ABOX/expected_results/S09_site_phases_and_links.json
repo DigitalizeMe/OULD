@@ -1,0 +1,10 @@
+[
+  {
+    "container": "http://example.org/example#IFC_Site_parsed",
+    "entry": "http://example.org/example#instant_BeginningOfPlanning_site"
+  },
+  {
+    "container": "http://example.org/example#IFC_Site_parsed",
+    "entry": "http://example.org/example#phaseA_site"
+  }
+]

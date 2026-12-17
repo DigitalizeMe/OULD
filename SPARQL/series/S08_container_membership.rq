@@ -1,0 +1,14 @@
+PREFIX ould: <https://w3id.org/cmod/ould#>
+
+# Uncontained entities: UpdatableEntities that are not in any Container.
+# Supports both forward (contains) and inverse (isContainedIn) modelling.
+SELECT ?entity WHERE {
+  ?entity a ould:UpdatableEntity .
+  FILTER NOT EXISTS {
+    ?container a ould:Container .
+    { ?container ould:contains ?entity }
+    UNION
+    { ?entity ould:isContainedIn ?container }
+  }
+}
+ORDER BY ?entity

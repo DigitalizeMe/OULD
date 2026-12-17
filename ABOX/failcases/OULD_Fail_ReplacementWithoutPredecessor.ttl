@@ -1,0 +1,42 @@
+@prefix ex:    <http://example.org/example#> .
+@prefix ould:  <https://w3id.org/cmod/ould#> .
+@prefix ocp:   <https://w3id.org/cmod/ocp#> .
+@prefix prov:  <http://www.w3.org/ns/prov#> .
+@prefix time:  <http://www.w3.org/2006/time#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+
+# OULD-S-04 negative. The replacement names a chain-end update of another entity
+# and generates the new update in a different chain, without ould:hasPredecessor.
+
+ex:s04_entity_a a ould:UpdatableEntity ;
+    ould:hasUpdateChain ex:s04_chain_a .
+
+ex:s04_chain_a a ould:UpdateChain ;
+    ould:hasUpdateChainElement ex:s04_old .
+
+ex:s04_old a ould:Update ;
+    ould:hasUpdatableEntity ex:s04_entity_a ;
+    ould:isUpdateChainElementOf ex:s04_chain_a ;
+    prov:wasGeneratedBy ex:s04_act_old ;
+    time:inXSDDateTime "2025-03-01T10:00:00Z"^^xsd:dateTime ;
+    ocp:hasActualTime "2025-02-01T10:00:00Z"^^xsd:dateTime .
+
+ex:s04_act_old a ould:UpdateActivity ;
+    prov:generated ex:s04_old .
+
+ex:s04_entity_b a ould:UpdatableEntity ;
+    ould:hasUpdateChain ex:s04_chain_b .
+
+ex:s04_chain_b a ould:UpdateChain ;
+    ould:hasUpdateChainElement ex:s04_new .
+
+ex:s04_new a ould:Update ;
+    ould:hasUpdatableEntity ex:s04_entity_b ;
+    ould:isUpdateChainElementOf ex:s04_chain_b ;
+    prov:wasGeneratedBy ex:s04_repl ;
+    time:inXSDDateTime "2025-03-02T10:00:00Z"^^xsd:dateTime ;
+    ocp:hasActualTime "2025-02-02T10:00:00Z"^^xsd:dateTime .
+
+ex:s04_repl a ould:UpdateReplacementActivity ;
+    prov:generated ex:s04_new ;
+    ould:replacesUpdate ex:s04_old .

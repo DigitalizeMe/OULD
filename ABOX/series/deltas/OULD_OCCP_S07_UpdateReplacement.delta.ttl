@@ -1,0 +1,87 @@
+@prefix ex: <http://example.org/example#> .
+@prefix occp: <https://w3id.org/cmod/occp#> .
+@prefix ocp: <https://w3id.org/cmod/ocp#> .
+@prefix ould: <https://w3id.org/cmod/ould#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+
+# ====================================================================================
+# OULD_OCCP_S07_UpdateReplacement
+# Goal:
+#   - UpdateReplacementActivity, replacesUpdate; second floor LD; slab_left v3 as a normal follow-up update (no merge).
+#   - Final offline path of slab_left drawing v3 (one hasOfflineData on v3).
+#   - hasAffectedLinkedData on the replacement activities for the new LD versions.
+# Demonstrates:
+#   * ould:UpdateReplacementActivity, ould:replacesUpdate, Hash-Deltas
+# Related:
+#   * SPARQL/series/S07_replacements_at_chain_end.rq (pairs + COUNT per activity)
+# ====================================================================================
+
+
+ex:floor ould:hasChronologyEntry ex:instant_EditBeforeSubmission_floor_replace ;
+    ould:hasLinkedData ex:floor_material_pdf_v2 .
+
+ex:house_-_roof_-_slab_left ould:hasChronologyEntry ex:instant_EditBeforeSubmission_slab_left_2025_01_15 ;
+    ould:hasLinkedData ex:slab_left_drawing_pdf_v3 .
+
+ex:ua_floor_ld_replace_2025_01_12 a ould:UpdateActivity,
+        ould:UpdateReplacementActivity ;
+    prov:generated ex:ue_floor_ld_2025_01_12 ;
+    ould:hasAffectedLinkedData ex:floor_material_pdf_v2 ;
+    ould:hasNewHash "hash_floor_mat_v2" ;
+    ould:hasPreviousHash "hash_floor_mat_v1" ;
+    ould:hasUpdatedEvent ex:instant_EditBeforeSubmission_floor_replace ;
+    ould:replacesUpdate ex:ue_floor_ld_2025_01_08 .
+
+ex:ua_slab_left_ld_2025_01_15 a ould:UpdateActivity ;
+    prov:generated ex:ue_slab_left_ld_2025_01_15 ;
+    ould:hasAffectedLinkedData ex:slab_left_drawing_pdf_v3 ;
+    ould:hasNewHash "hash_slab_left_v3" ;
+    ould:hasPreviousHash "hash_slab_left_v2a" ;
+    ould:hasUpdatedEvent ex:instant_EditBeforeSubmission_slab_left_2025_01_15 .
+
+ex:uc_floor ould:hasUpdateChainElement ex:ue_floor_ld_2025_01_12 .
+
+ex:uc_slab_left ould:hasUpdateChainElement ex:ue_slab_left_ld_2025_01_15 .
+
+ex:floor_material_pdf_v2 a ould:LinkedData ;
+    prov:generatedAtTime "2025-02-05T10:00:00Z"^^xsd:dateTime ;
+    ould:hasChronologyEntry ex:ue_floor_ld_2025_01_12 ;
+    ould:hasOfflineData "C:/linked/floor/Material_Info_v2.pdf" .
+
+ex:instant_EditBeforeSubmission_floor_replace a time:Instant,
+        time:TemporalEntity,
+        occp:EditBeforeSubmissionToReview ;
+    ocp:belongsToPhase ex:phaseA_floor ;
+    ocp:hasActualTime "2025-01-09T09:00:00Z"^^xsd:dateTime .
+
+ex:instant_EditBeforeSubmission_slab_left_2025_01_15 a time:Instant,
+        time:TemporalEntity,
+        occp:EditBeforeSubmissionToReview ;
+    ocp:belongsToPhase ex:phaseA_slab_left ;
+    ocp:hasActualTime "2025-01-11T09:00:00Z"^^xsd:dateTime .
+
+ex:slab_left_drawing_pdf_v3 a ould:LinkedData ;
+    prov:generatedAtTime "2025-01-24T10:00:00Z"^^xsd:dateTime ;
+    ould:hasChronologyEntry ex:ue_slab_left_ld_2025_01_15 ;
+    ould:hasOfflineData "C:/linked/slab_left/Drawing_v3.pdf" .
+
+ex:ue_floor_ld_2025_01_12 a time:Instant,
+        ould:Update ;
+    time:inXSDDateTime "2025-02-10T21:35:49Z"^^xsd:dateTime ;
+    prov:wasGeneratedBy ex:ua_floor_ld_replace_2025_01_12 ;
+    ocp:hasActualTime "2025-01-09T09:00:00Z"^^xsd:dateTime ;
+    ould:hasPredecessor ex:ue_floor_ld_2025_01_08 ;
+    ould:hasUpdatableEntity ex:floor ;
+    ould:isUpdateChainElementOf ex:uc_floor .
+
+ex:ue_slab_left_ld_2025_01_15 a time:Instant,
+        ould:Update ;
+    time:inXSDDateTime "2025-01-26T12:00:00Z"^^xsd:dateTime ;
+    prov:wasGeneratedBy ex:ua_slab_left_ld_2025_01_15 ;
+    ocp:hasActualTime "2025-01-11T09:00:00Z"^^xsd:dateTime ;
+    ould:hasPredecessor ex:ue_slab_left_ld_2025_01_09_alt ;
+    ould:hasUpdatableEntity ex:house_-_roof_-_slab_left ;
+    ould:isUpdateChainElementOf ex:uc_slab_left .

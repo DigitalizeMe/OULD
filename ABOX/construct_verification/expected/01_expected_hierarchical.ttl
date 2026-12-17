@@ -1,0 +1,13 @@
+@prefix ns1: <https://w3id.org/cmod/ould#> .
+
+<http://example.org/nachweis#Child> ns1:hasParent <http://example.org/nachweis#Parent> .
+
+<http://example.org/nachweis#Parent> ns1:hasChild <http://example.org/nachweis#Child> .
+
+<http://example.org/nachweis#Child2> ns1:hasParent <http://example.org/nachweis#Parent2> .
+
+<http://example.org/nachweis#Parent2> ns1:hasChild <http://example.org/nachweis#Child2> .
+
+<http://example.org/nachweis#Child3> ns1:hasParent <http://example.org/nachweis#Parent3> .
+
+<http://example.org/nachweis#Parent3> ns1:hasChild <http://example.org/nachweis#Child3> .

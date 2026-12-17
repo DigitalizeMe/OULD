@@ -1,0 +1,22 @@
+@prefix ex:    <http://example.org/example#> .
+@prefix ould: <https://w3id.org/cmod/ould#> .
+@prefix prov:  <http://www.w3.org/ns/prov#> .
+
+# INTENTIONAL FAILCASE: update without timestamp (no time:inXSDDateTime, no ocp:hasActualTime/EstimatedTime)
+# Expected: ould:UpdateEventShape — time:inXSDDateTime minCount 1 and SPARQL (at least one OCP timestamp)
+# Per NACHWEIS_CONSTRUCT.md and OULD_SHACL-Shapes.ttl
+
+ex:fail_entity a ould:UpdatableEntity ;
+    ould:hasUpdateChain ex:fail_chain .
+
+ex:fail_chain a ould:UpdateChain ;
+    ould:hasUpdateChainElement ex:fail_update .
+
+ex:fail_update a ould:Update ;
+    ould:hasUpdatableEntity ex:fail_entity ;
+    ould:isUpdateChainElementOf ex:fail_chain ;
+    prov:wasGeneratedBy ex:fail_activity .
+# NO time:inXSDDateTime, NO ocp:hasActualTime/hasEstimatedTime -> Violation
+
+ex:fail_activity a ould:UpdateActivity ;
+    prov:generated ex:fail_update .

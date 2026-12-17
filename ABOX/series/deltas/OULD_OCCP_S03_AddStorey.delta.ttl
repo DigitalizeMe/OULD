@@ -1,0 +1,74 @@
+@prefix ex: <http://example.org/example#> .
+@prefix occp: <https://w3id.org/cmod/occp#> .
+@prefix ocp: <https://w3id.org/cmod/ocp#> .
+@prefix ould: <https://w3id.org/cmod/ould#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+
+# ====================================================================================
+# OULD_OCCP_S03_AddStorey
+# Goal:
+#   - Introduce storey under building
+#   - continue update chains and lifecycle links.
+#   - Demonstrates:
+#       * Deeper hierarchy under IfcBuilding
+#       * Multiple UpdateChains and phase-related instants
+#   - Related:
+#       * SPARQL/series/S03_component_chain_and_phases.rq
+#       * CONSTRUCT 01_hierarchical
+# ====================================================================================
+
+
+ex:instant_EstimatedEndOfPlanning_slab a time:Instant ;
+    ocp:hasEstimatedTime "2025-01-31T17:00:00Z"^^xsd:dateTime .
+
+ex:ua_add_slab a ould:UpdateActivity ;
+    prov:generated ex:ue_slab_v1 .
+
+ex:ua_model_v3 a ould:UpdateActivity ;
+    prov:generated ex:ue_model_v3 ;
+    ould:hasNewHash "h_IFC_Architecture_v3" ;
+    ould:hasPreviousHash "h_IFC_Architecture_v2" .
+
+ex:uc_model ould:hasUpdateChainElement ex:ue_model_v3 .
+
+ex:IFC_Architecture_parsed ould:hasChild ex:IfcSlab ;
+    ould:hasHash "h_IFC_Architecture_v3" .
+
+ex:IfcSlab a ould:UpdatableEntity ;
+    ould:hasChronologyEntry ex:instant_BeginningOfPlanning_slab,
+        ex:phaseA_slab ;
+    ould:hasIFCModelID "2TOC4eJ5N1UAHfZZ5vp$om" ;
+    ould:hasParent ex:IFC_Architecture_parsed ;
+    ould:hasUpdateChain ex:uc_slab .
+
+ex:instant_BeginningOfPlanning_slab a occp:BeginningOfPlanning ;
+    ocp:hasActualTime "2025-01-05T09:00:00Z"^^xsd:dateTime ;
+    ocp:startsPhase ex:phaseA_slab .
+
+ex:phaseA_slab a occp:PhaseA_Planning ;
+    ocp:belongsToProcess ex:ConstructionLifecycle ;
+    ocp:hasActualBeginning ex:instant_BeginningOfPlanning_slab ;
+    ocp:hasEstimatedEnd ex:instant_EstimatedEndOfPlanning_slab .
+
+ex:uc_slab a ould:UpdateChain ;
+    ould:hasUpdateChainElement ex:ue_slab_v1 .
+
+ex:ue_model_v3 a time:Instant,
+        ould:Update ;
+    time:inXSDDateTime "2025-01-30T19:37:50Z"^^xsd:dateTime ;
+    prov:wasGeneratedBy ex:ua_model_v3 ;
+    ocp:hasActualTime "2025-01-05T09:00:00Z"^^xsd:dateTime ;
+    ould:hasPredecessor ex:ue_model_v2 ;
+    ould:hasUpdatableEntity ex:IFC_Architecture_parsed ;
+    ould:isUpdateChainElementOf ex:uc_model .
+
+ex:ue_slab_v1 a time:Instant,
+        ould:Update ;
+    time:inXSDDateTime "2025-01-10T10:08:24Z"^^xsd:dateTime ;
+    prov:wasGeneratedBy ex:ua_add_slab ;
+    ocp:hasActualTime "2025-01-05T09:00:00Z"^^xsd:dateTime ;
+    ould:hasUpdatableEntity ex:IfcSlab ;
+    ould:isUpdateChainElementOf ex:uc_slab .

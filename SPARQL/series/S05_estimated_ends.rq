@@ -1,0 +1,10 @@
+PREFIX ocp: <https://w3id.org/cmod/ocp#>
+PREFIX occp: <https://w3id.org/cmod/occp#>
+
+# List phases with estimated end dates.
+SELECT ?phase ?endInstant ?date WHERE {
+  ?phase ocp:hasEstimatedEnd ?endInstant .
+  ?endInstant ocp:hasEstimatedTime ?date .
+}
+
+

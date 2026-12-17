@@ -1,0 +1,192 @@
+@prefix ex: <http://example.org/example#> .
+@prefix occp: <https://w3id.org/cmod/occp#> .
+@prefix ocp: <https://w3id.org/cmod/ocp#> .
+@prefix ould: <https://w3id.org/cmod/ould#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+
+# ====================================================================================
+# OULD_OCCP_S05_EstimatedEnds
+# Goal:
+#   - OCCP/OCP: Phase B Review, estimated review ends, submission instants.
+#   - No ould:LinkedData individuals, no UpdateReplacementActivity / replacesUpdate.
+# Demonstrates:
+#   * occp:PhaseB_Review, occp:ReviewApproval, ocp:hasEstimatedEnd / ocp:hasEstimatedTime
+#   * occp:EditBeforeSubmissionToReview on entities (without LD updates)
+# Related:
+#   * SPARQL/series/S05_estimated_ends.rq
+# ====================================================================================
+
+
+ex:IFC_Architecture_parsed ould:hasChronologyEntry ex:instant_ReviewApproval_model_est .
+
+ex:IfcBuilding ould:hasChronologyEntry ex:instant_ReviewApproval_building_est .
+
+ex:IfcSlab ould:hasChronologyEntry ex:instant_ReviewApproval_slab_est .
+
+ex:floor ould:hasChronologyEntry ex:instant_EditBeforeSubmission_floor,
+        ex:instant_ReviewApproval_floor_est .
+
+ex:house_-_roof_-_slab_left ould:hasChronologyEntry ex:instant_EditBeforeSubmission_slab_left,
+        ex:instant_ReviewApproval_slab_left_est .
+
+ex:house_-_roof_-_slab_right ould:hasChronologyEntry ex:instant_EditBeforeSubmission_slab_right,
+        ex:instant_ReviewApproval_slab_right_est .
+
+ex:phaseA_building ocp:hasEstimatedEnd ex:instant_ReviewApproval_building_est .
+
+ex:phaseA_model ocp:hasEstimatedEnd ex:instant_ReviewApproval_model_est .
+
+ex:phaseA_slab ocp:hasEstimatedEnd ex:instant_ReviewApproval_slab_est .
+
+ex:instant_EditBeforeSubmission_floor a time:Instant,
+        time:TemporalEntity,
+        occp:EditBeforeSubmissionToReview ;
+    ocp:belongsToPhase ex:phaseA_floor ;
+    ocp:hasActualTime "2025-01-08T09:30:00Z"^^xsd:dateTime .
+
+ex:instant_EditBeforeSubmission_slab_left a time:Instant,
+        time:TemporalEntity,
+        occp:EditBeforeSubmissionToReview ;
+    ocp:belongsToPhase ex:phaseA_slab_left ;
+    ocp:hasActualTime "2025-01-08T10:00:00Z"^^xsd:dateTime .
+
+ex:instant_EditBeforeSubmission_slab_right a time:Instant,
+        time:TemporalEntity,
+        occp:EditBeforeSubmissionToReview ;
+    ocp:belongsToPhase ex:phaseA_slab_right ;
+    ocp:hasActualTime "2025-01-08T10:30:00Z"^^xsd:dateTime .
+
+ex:instant_ReviewStart_building_est a occp:ReviewStart ;
+    ocp:belongsToPhase ex:phaseB_building_review ;
+    ocp:hasEstimatedTime "2025-01-17T00:00:00Z"^^xsd:dateTime ;
+    ocp:startsCycle ex:cycleA_building_review ;
+    ocp:startsPhase ex:phaseB_building_review .
+
+ex:instant_ReviewStart_floor_est a occp:ReviewStart ;
+    ocp:belongsToPhase ex:phaseB_floor_review ;
+    ocp:hasEstimatedTime "2025-01-09T00:00:00Z"^^xsd:dateTime ;
+    ocp:startsCycle ex:cycleA_floor_review ;
+    ocp:startsPhase ex:phaseB_floor_review .
+
+ex:instant_ReviewStart_model_est a occp:ReviewStart ;
+    ocp:belongsToPhase ex:phaseB_model_review ;
+    ocp:hasEstimatedTime "2025-01-19T00:00:00Z"^^xsd:dateTime ;
+    ocp:startsCycle ex:cycleA_model_review ;
+    ocp:startsPhase ex:phaseB_model_review .
+
+ex:instant_ReviewStart_slab_est a occp:ReviewStart ;
+    ocp:belongsToPhase ex:phaseB_slab_review ;
+    ocp:hasEstimatedTime "2025-01-12T00:00:00Z"^^xsd:dateTime ;
+    ocp:startsCycle ex:cycleA_slab_review ;
+    ocp:startsPhase ex:phaseB_slab_review .
+
+ex:instant_ReviewStart_slab_left_est a occp:ReviewStart ;
+    ocp:belongsToPhase ex:phaseB_slab_left_review ;
+    ocp:hasEstimatedTime "2025-01-11T00:00:00Z"^^xsd:dateTime ;
+    ocp:startsCycle ex:cycleA_slab_left_review ;
+    ocp:startsPhase ex:phaseB_slab_left_review .
+
+ex:instant_ReviewStart_slab_right_est a occp:ReviewStart ;
+    ocp:belongsToPhase ex:phaseB_slab_right_review ;
+    ocp:hasEstimatedTime "2025-01-11T00:00:00Z"^^xsd:dateTime ;
+    ocp:startsCycle ex:cycleA_slab_right_review ;
+    ocp:startsPhase ex:phaseB_slab_right_review .
+
+ex:phaseA_floor ocp:hasEstimatedEnd ex:instant_ReviewApproval_floor_est .
+
+ex:phaseA_slab_left ocp:hasEstimatedEnd ex:instant_ReviewApproval_slab_left_est .
+
+ex:phaseA_slab_right ocp:hasEstimatedEnd ex:instant_ReviewApproval_slab_right_est .
+
+ex:cycleA_building_review a occp:CycleA_PlanningReview ;
+    ocp:belongsToProcess ex:ConstructionLifecycle ;
+    ocp:hasCycleNumber 9 ;
+    ocp:hasEstimatedBeginning ex:instant_ReviewStart_building_est ;
+    ocp:hasEstimatedEnd ex:instant_ReviewApproval_building_est .
+
+ex:cycleA_floor_review a occp:CycleA_PlanningReview ;
+    ocp:belongsToProcess ex:ConstructionLifecycle ;
+    ocp:hasCycleNumber 1 ;
+    ocp:hasEstimatedBeginning ex:instant_ReviewStart_floor_est ;
+    ocp:hasEstimatedEnd ex:instant_ReviewApproval_floor_est .
+
+ex:cycleA_model_review a occp:CycleA_PlanningReview ;
+    ocp:belongsToProcess ex:ConstructionLifecycle ;
+    ocp:hasCycleNumber 11 ;
+    ocp:hasEstimatedBeginning ex:instant_ReviewStart_model_est ;
+    ocp:hasEstimatedEnd ex:instant_ReviewApproval_model_est .
+
+ex:cycleA_slab_left_review a occp:CycleA_PlanningReview ;
+    ocp:belongsToProcess ex:ConstructionLifecycle ;
+    ocp:hasCycleNumber 3 ;
+    ocp:hasEstimatedBeginning ex:instant_ReviewStart_slab_left_est ;
+    ocp:hasEstimatedEnd ex:instant_ReviewApproval_slab_left_est .
+
+ex:cycleA_slab_review a occp:CycleA_PlanningReview ;
+    ocp:belongsToProcess ex:ConstructionLifecycle ;
+    ocp:hasCycleNumber 7 ;
+    ocp:hasEstimatedBeginning ex:instant_ReviewStart_slab_est ;
+    ocp:hasEstimatedEnd ex:instant_ReviewApproval_slab_est .
+
+ex:cycleA_slab_right_review a occp:CycleA_PlanningReview ;
+    ocp:belongsToProcess ex:ConstructionLifecycle ;
+    ocp:hasCycleNumber 5 ;
+    ocp:hasEstimatedBeginning ex:instant_ReviewStart_slab_right_est ;
+    ocp:hasEstimatedEnd ex:instant_ReviewApproval_slab_right_est .
+
+ex:instant_ReviewApproval_building_est a occp:ReviewApproval ;
+    ocp:belongsToPhase ex:phaseB_building_review ;
+    ocp:endsCycle ex:cycleA_building_review ;
+    ocp:endsPhase ex:phaseB_building_review ;
+    ocp:hasEstimatedTime "2025-01-18T00:00:00Z"^^xsd:dateTime .
+
+ex:instant_ReviewApproval_floor_est a occp:ReviewApproval ;
+    ocp:belongsToPhase ex:phaseB_floor_review ;
+    ocp:endsCycle ex:cycleA_floor_review ;
+    ocp:endsPhase ex:phaseB_floor_review ;
+    ocp:hasEstimatedTime "2025-01-10T00:00:00Z"^^xsd:dateTime .
+
+ex:instant_ReviewApproval_model_est a occp:ReviewApproval ;
+    ocp:belongsToPhase ex:phaseB_model_review ;
+    ocp:endsCycle ex:cycleA_model_review ;
+    ocp:endsPhase ex:phaseB_model_review ;
+    ocp:hasEstimatedTime "2025-01-20T00:00:00Z"^^xsd:dateTime .
+
+ex:instant_ReviewApproval_slab_est a occp:ReviewApproval ;
+    ocp:belongsToPhase ex:phaseB_slab_review ;
+    ocp:endsCycle ex:cycleA_slab_review ;
+    ocp:endsPhase ex:phaseB_slab_review ;
+    ocp:hasEstimatedTime "2025-01-13T00:00:00Z"^^xsd:dateTime .
+
+ex:instant_ReviewApproval_slab_left_est a occp:ReviewApproval ;
+    ocp:belongsToPhase ex:phaseB_slab_left_review ;
+    ocp:endsCycle ex:cycleA_slab_left_review ;
+    ocp:endsPhase ex:phaseB_slab_left_review ;
+    ocp:hasEstimatedTime "2025-01-12T00:00:00Z"^^xsd:dateTime .
+
+ex:instant_ReviewApproval_slab_right_est a occp:ReviewApproval ;
+    ocp:belongsToPhase ex:phaseB_slab_right_review ;
+    ocp:endsCycle ex:cycleA_slab_right_review ;
+    ocp:endsPhase ex:phaseB_slab_right_review ;
+    ocp:hasEstimatedTime "2025-01-12T00:00:00Z"^^xsd:dateTime .
+
+ex:phaseB_building_review a occp:PhaseB_Review ;
+    ocp:belongsToProcess ex:ConstructionLifecycle .
+
+ex:phaseB_floor_review a occp:PhaseB_Review ;
+    ocp:belongsToProcess ex:ConstructionLifecycle .
+
+ex:phaseB_model_review a occp:PhaseB_Review ;
+    ocp:belongsToProcess ex:ConstructionLifecycle .
+
+ex:phaseB_slab_left_review a occp:PhaseB_Review ;
+    ocp:belongsToProcess ex:ConstructionLifecycle .
+
+ex:phaseB_slab_review a occp:PhaseB_Review ;
+    ocp:belongsToProcess ex:ConstructionLifecycle .
+
+ex:phaseB_slab_right_review a occp:PhaseB_Review ;
+    ocp:belongsToProcess ex:ConstructionLifecycle .

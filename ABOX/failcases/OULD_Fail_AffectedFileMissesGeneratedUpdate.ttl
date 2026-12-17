@@ -1,0 +1,93 @@
+@prefix ex:    <http://example.org/example#> .
+@prefix ould:  <https://w3id.org/cmod/ould#> .
+@prefix ocp:   <https://w3id.org/cmod/ocp#> .
+@prefix prov:  <http://www.w3.org/ns/prov#> .
+@prefix time:  <http://www.w3.org/2006/time#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+
+# OULD-S-03 negative. The activity generates exactly one update. The affected file's
+# chronology entry is not that update. Violation only in that case.
+# ex:s03_ok_act generates one update and the file points at that update. It must stay silent.
+# Each further update has its own activity, because an UpdateActivity generates exactly one Update.
+
+ex:s03_model a ould:UpdatableEntity ;
+    ould:hasUpdateChain ex:s03_chain ;
+    ould:hasLinkedData ex:s03_ld .
+
+ex:s03_chain a ould:UpdateChain ;
+    ould:hasUpdateChainElement ex:s03_u1, ex:s03_u2 .
+
+ex:s03_u1 a ould:Update ;
+    ould:hasUpdatableEntity ex:s03_model ;
+    ould:isUpdateChainElementOf ex:s03_chain ;
+    prov:wasGeneratedBy ex:s03_act ;
+    time:inXSDDateTime "2025-03-01T10:00:00Z"^^xsd:dateTime ;
+    ocp:hasActualTime "2025-02-01T10:00:00Z"^^xsd:dateTime .
+
+ex:s03_u2 a ould:Update ;
+    ould:hasUpdatableEntity ex:s03_model ;
+    ould:isUpdateChainElementOf ex:s03_chain ;
+    ould:hasPredecessor ex:s03_u1 ;
+    prov:wasGeneratedBy ex:s03_act2 ;
+    time:inXSDDateTime "2025-03-02T10:00:00Z"^^xsd:dateTime ;
+    ocp:hasActualTime "2025-02-02T10:00:00Z"^^xsd:dateTime .
+
+ex:s03_act a ould:UpdateActivity ;
+    prov:generated ex:s03_u1 ;
+    ould:hasAffectedLinkedData ex:s03_ld .
+
+ex:s03_act2 a ould:UpdateActivity ;
+    prov:generated ex:s03_u2 .
+
+ex:s03_ld a ould:LinkedData ;
+    ould:hasOfflineData "s03/miss.ifc" ;
+    ould:hasUpdateChain ex:s03_ld_chain ;
+    ould:hasChronologyEntry ex:s03_u_other ;
+    prov:generatedAtTime "2025-01-15T10:00:00Z"^^xsd:dateTime .
+
+ex:s03_ld_chain a ould:UpdateChain ;
+    ould:hasUpdateChainElement ex:s03_u_other .
+
+ex:s03_u_other a ould:Update ;
+    ould:hasUpdatableEntity ex:s03_ld ;
+    ould:isUpdateChainElementOf ex:s03_ld_chain ;
+    prov:wasGeneratedBy ex:s03_act_other ;
+    time:inXSDDateTime "2025-03-03T10:00:00Z"^^xsd:dateTime ;
+    ocp:hasActualTime "2025-01-15T10:00:00Z"^^xsd:dateTime .
+
+ex:s03_act_other a ould:UpdateActivity ;
+    prov:generated ex:s03_u_other .
+
+ex:s03_ok_entity a ould:UpdatableEntity ;
+    ould:hasUpdateChain ex:s03_ok_chain ;
+    ould:hasLinkedData ex:s03_ok_ld .
+
+ex:s03_ok_chain a ould:UpdateChain ;
+    ould:hasUpdateChainElement ex:s03_ok_u1, ex:s03_ok_u2 .
+
+ex:s03_ok_u1 a ould:Update ;
+    ould:hasUpdatableEntity ex:s03_ok_entity ;
+    ould:isUpdateChainElementOf ex:s03_ok_chain ;
+    prov:wasGeneratedBy ex:s03_ok_act ;
+    time:inXSDDateTime "2025-04-01T10:00:00Z"^^xsd:dateTime ;
+    ocp:hasActualTime "2025-03-01T10:00:00Z"^^xsd:dateTime .
+
+ex:s03_ok_u2 a ould:Update ;
+    ould:hasUpdatableEntity ex:s03_ok_entity ;
+    ould:isUpdateChainElementOf ex:s03_ok_chain ;
+    ould:hasPredecessor ex:s03_ok_u1 ;
+    prov:wasGeneratedBy ex:s03_ok_act2 ;
+    time:inXSDDateTime "2025-04-02T10:00:00Z"^^xsd:dateTime ;
+    ocp:hasActualTime "2025-03-02T10:00:00Z"^^xsd:dateTime .
+
+ex:s03_ok_ld a ould:LinkedData ;
+    ould:hasOfflineData "s03/ok.ifc" ;
+    ould:hasChronologyEntry ex:s03_ok_u1 ;
+    prov:generatedAtTime "2025-03-01T09:00:00Z"^^xsd:dateTime .
+
+ex:s03_ok_act a ould:UpdateActivity ;
+    prov:generated ex:s03_ok_u1 ;
+    ould:hasAffectedLinkedData ex:s03_ok_ld .
+
+ex:s03_ok_act2 a ould:UpdateActivity ;
+    prov:generated ex:s03_ok_u2 .

@@ -1,0 +1,43 @@
+@prefix ex:    <http://example.org/example#> .
+@prefix ould:  <https://w3id.org/cmod/ould#> .
+@prefix ocp:   <https://w3id.org/cmod/ocp#> .
+@prefix prov:  <http://www.w3.org/ns/prov#> .
+@prefix time:  <http://www.w3.org/2006/time#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+
+# OULD-S-03 positive. One activity generates exactly one update. The affected file
+# points at that update. The next update has its own activity. The graph must stay conformant.
+
+ex:s03p_model a ould:UpdatableEntity ;
+    ould:hasUpdateChain ex:s03p_chain ;
+    ould:hasLinkedData ex:s03p_ld .
+
+ex:s03p_chain a ould:UpdateChain ;
+    ould:hasUpdateChainElement ex:s03p_u1, ex:s03p_u2 .
+
+ex:s03p_u1 a ould:Update ;
+    ould:hasUpdatableEntity ex:s03p_model ;
+    ould:isUpdateChainElementOf ex:s03p_chain ;
+    prov:wasGeneratedBy ex:s03p_act ;
+    time:inXSDDateTime "2025-04-01T10:00:00Z"^^xsd:dateTime ;
+    ocp:hasActualTime "2025-03-01T10:00:00Z"^^xsd:dateTime .
+
+ex:s03p_u2 a ould:Update ;
+    ould:hasUpdatableEntity ex:s03p_model ;
+    ould:isUpdateChainElementOf ex:s03p_chain ;
+    ould:hasPredecessor ex:s03p_u1 ;
+    prov:wasGeneratedBy ex:s03p_act2 ;
+    time:inXSDDateTime "2025-04-02T10:00:00Z"^^xsd:dateTime ;
+    ocp:hasActualTime "2025-03-02T10:00:00Z"^^xsd:dateTime .
+
+ex:s03p_ld a ould:LinkedData ;
+    ould:hasOfflineData "s03/one-of-two.ifc" ;
+    ould:hasChronologyEntry ex:s03p_u1 ;
+    prov:generatedAtTime "2025-03-01T09:00:00Z"^^xsd:dateTime .
+
+ex:s03p_act a ould:UpdateActivity ;
+    prov:generated ex:s03p_u1 ;
+    ould:hasAffectedLinkedData ex:s03p_ld .
+
+ex:s03p_act2 a ould:UpdateActivity ;
+    prov:generated ex:s03p_u2 .

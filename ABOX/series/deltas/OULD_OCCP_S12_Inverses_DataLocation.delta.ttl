@@ -1,0 +1,46 @@
+@prefix ex: <http://example.org/example#> .
+@prefix occp: <https://w3id.org/cmod/occp#> .
+@prefix ocp: <https://w3id.org/cmod/ocp#> .
+@prefix ould: <https://w3id.org/cmod/ould#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+
+# ====================================================================================
+# OULD_OCCP_S12_Inverses_DataLocation
+# Goal:
+#   - Final stage of the series for SHACL validation and SPARQL reference (inverses / hasDataLocation).
+#   - Demonstrates:
+#       * Final ABOX for SHACL validation (S12) and the query suite OULD_queries of _runner
+#   - Related:
+#       * SPARQL/series/S12_timeline_to_entities_and_updates.rq (CQ9)
+#       * CONSTRUCT 03, 04, 06, 07 and 08 (OULD_CMA_STEMS)
+#       * SHACL: non-deprecated target classes in OULD_SHACL-Shapes.ttl
+# ====================================================================================
+
+
+ex:ua_floor_batch_2025_01_16 ould:hasPreviousHash "hash_floor_mat_v2" .
+
+ex:ua_slab_left_batch_2025_01_16 ould:hasPreviousHash "hash_slab_left_v3" .
+
+ex:instant_SubmissionToReview_floor_actual_2025_01_22 a time:Instant,
+        time:TemporalEntity,
+        occp:SubmissionToReview ;
+    ocp:belongsToPhase ex:phaseA_floor ;
+    ocp:hasActualTime "2025-01-22T08:30:00Z"^^xsd:dateTime ;
+    ould:isChronologyEntryOf ex:floor ;
+    ould:isUpdated ex:ua_floor_submission_time_set_2025_01_22 .
+
+ex:ue_floor_submission_time_set_2025_01_22 a time:Instant,
+        ould:Update ;
+    time:inXSDDateTime "2025-07-09T15:26:35Z"^^xsd:dateTime ;
+    prov:wasGeneratedBy ex:ua_floor_submission_time_set_2025_01_22 ;
+    ocp:hasActualTime "2025-01-22T08:30:00Z"^^xsd:dateTime ;
+    ould:hasPredecessor ex:ue_floor_ifcid_change_2025_01_20 ;
+    ould:hasUpdatableEntity ex:floor ;
+    ould:isUpdateChainElementOf ex:uc_floor .
+
+ex:ua_floor_submission_time_set_2025_01_22 a ould:UpdateActivity ;
+    prov:generated ex:ue_floor_submission_time_set_2025_01_22 ;
+    ould:hasUpdatedEvent ex:instant_SubmissionToReview_floor_actual_2025_01_22 .

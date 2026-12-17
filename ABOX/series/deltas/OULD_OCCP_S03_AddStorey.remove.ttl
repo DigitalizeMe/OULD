@@ -1,0 +1,13 @@
+@prefix ex: <http://example.org/example#> .
+@prefix occp: <https://w3id.org/cmod/occp#> .
+@prefix ocp: <https://w3id.org/cmod/ocp#> .
+@prefix ould: <https://w3id.org/cmod/ould#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+
+# Tripel, die in OULD_OCCP_S03_AddStorey gegenueber der Basis entfallen (1).
+
+
+ex:IFC_Architecture_parsed ould:hasHash "h_IFC_Architecture_v1" .

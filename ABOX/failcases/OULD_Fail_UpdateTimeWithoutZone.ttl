@@ -1,0 +1,45 @@
+@prefix ex:    <http://example.org/example#> .
+@prefix ould:  <https://w3id.org/cmod/ould#> .
+@prefix ocp:   <https://w3id.org/cmod/ocp#> .
+@prefix prov:  <http://www.w3.org/ns/prov#> .
+@prefix time:  <http://www.w3.org/2006/time#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+
+# Specimen kept from the former time-zone failcase. Triples are unchanged.
+# ex:fail_tz_u1 has time:inXSDDateTime without a zone.
+# osh:TimeFormatShape replaced osh:TimeZoneShape and ould:TimeZoneShape.
+# It targets time:inXSDDateTime and reports a missing zone as a Violation.
+# The OULD suite loads that OCP shape, so this file is not conformant.
+# Control: ex:fail_tz_u0 in its own chain has all times with Z and must not be reported by the time shape.
+
+ex:fail_tz_entity0 a ould:UpdatableEntity ;
+    ould:hasUpdateChain ex:fail_tz_chain0 .
+
+ex:fail_tz_chain0 a ould:UpdateChain ;
+    ould:hasUpdateChainElement ex:fail_tz_u0 .
+
+ex:fail_tz_u0 a ould:Update ;
+    ould:hasUpdatableEntity ex:fail_tz_entity0 ;
+    ould:isUpdateChainElementOf ex:fail_tz_chain0 ;
+    prov:wasGeneratedBy ex:fail_tz_a0 ;
+    time:inXSDDateTime "2025-02-01T10:00:00Z"^^xsd:dateTime ;
+    ocp:hasActualTime "2025-01-10T08:00:00Z"^^xsd:dateTime .
+
+ex:fail_tz_a0 a ould:UpdateActivity ;
+    prov:generated ex:fail_tz_u0 .
+
+ex:fail_tz_entity1 a ould:UpdatableEntity ;
+    ould:hasUpdateChain ex:fail_tz_chain1 .
+
+ex:fail_tz_chain1 a ould:UpdateChain ;
+    ould:hasUpdateChainElement ex:fail_tz_u1 .
+
+ex:fail_tz_u1 a ould:Update ;
+    ould:hasUpdatableEntity ex:fail_tz_entity1 ;
+    ould:isUpdateChainElementOf ex:fail_tz_chain1 ;
+    prov:wasGeneratedBy ex:fail_tz_a1 ;
+    time:inXSDDateTime "2025-03-01T10:00:00"^^xsd:dateTime ;
+    ocp:hasActualTime "2025-02-20T08:00:00Z"^^xsd:dateTime .
+
+ex:fail_tz_a1 a ould:UpdateActivity ;
+    prov:generated ex:fail_tz_u1 .

@@ -1,0 +1,11 @@
+@prefix ould: <https://w3id.org/cmod/ould#> .
+@prefix : <http://example.org/nachweis#> .
+
+:Parent a ould:UpdatableEntity ; ould:hasChild :Child .
+:Child a ould:UpdatableEntity ; ould:hasParent :Parent .
+
+# Only one direction in the data. 03 adds the respective other (E1).
+:Parent2 a ould:UpdatableEntity ; ould:hasChild :Child2 .
+:Child2 a ould:UpdatableEntity .
+:Parent3 a ould:UpdatableEntity .
+:Child3 a ould:UpdatableEntity ; ould:hasParent :Parent3 .

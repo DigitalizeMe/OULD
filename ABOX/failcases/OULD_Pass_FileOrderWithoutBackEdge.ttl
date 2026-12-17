@@ -1,0 +1,48 @@
+@prefix ex:    <http://example.org/example#> .
+@prefix ould:  <https://w3id.org/cmod/ould#> .
+@prefix ocp:   <https://w3id.org/cmod/ocp#> .
+@prefix prov:  <http://www.w3.org/ns/prov#> .
+@prefix time:  <http://www.w3.org/2006/time#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+
+# OULD-S-08 positive. File times follow the chain. File order is not checked.
+# Neither activity asserts ould:hasAffectedLinkedData. The graph must stay conformant.
+
+ex:s08p_entity a ould:UpdatableEntity ;
+    ould:hasUpdateChain ex:s08p_chain ;
+    ould:hasLinkedData ex:s08p_ld1, ex:s08p_ld2 .
+
+ex:s08p_chain a ould:UpdateChain ;
+    ould:hasUpdateChainElement ex:s08p_u1, ex:s08p_u2 .
+
+ex:s08p_u1 a ould:Update ;
+    ould:hasUpdatableEntity ex:s08p_entity ;
+    ould:isUpdateChainElementOf ex:s08p_chain ;
+    ould:hasSuccessor ex:s08p_u2 ;
+    prov:wasGeneratedBy ex:s08p_act1 ;
+    time:inXSDDateTime "2025-03-01T10:00:00Z"^^xsd:dateTime ;
+    ocp:hasActualTime "2025-02-01T10:00:00Z"^^xsd:dateTime .
+
+ex:s08p_u2 a ould:Update ;
+    ould:hasUpdatableEntity ex:s08p_entity ;
+    ould:isUpdateChainElementOf ex:s08p_chain ;
+    ould:hasPredecessor ex:s08p_u1 ;
+    prov:wasGeneratedBy ex:s08p_act2 ;
+    time:inXSDDateTime "2025-03-02T10:00:00Z"^^xsd:dateTime ;
+    ocp:hasActualTime "2025-02-02T10:00:00Z"^^xsd:dateTime .
+
+ex:s08p_act1 a ould:UpdateActivity ;
+    prov:generated ex:s08p_u1 .
+
+ex:s08p_act2 a ould:UpdateActivity ;
+    prov:generated ex:s08p_u2 .
+
+ex:s08p_ld1 a ould:LinkedData ;
+    ould:hasOfflineData "s08/ordered-early.ifc" ;
+    ould:hasChronologyEntry ex:s08p_u1 ;
+    prov:generatedAtTime "2025-01-15T10:00:00Z"^^xsd:dateTime .
+
+ex:s08p_ld2 a ould:LinkedData ;
+    ould:hasOfflineData "s08/ordered-late.ifc" ;
+    ould:hasChronologyEntry ex:s08p_u2 ;
+    prov:generatedAtTime "2025-02-01T10:00:00Z"^^xsd:dateTime .

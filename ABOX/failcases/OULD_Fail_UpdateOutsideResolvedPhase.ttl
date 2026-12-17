@@ -1,0 +1,56 @@
+@prefix ex:    <http://example.org/example#> .
+@prefix amo:   <https://w3id.org/cmod/amo#> .
+@prefix ould:  <https://w3id.org/cmod/ould#> .
+@prefix ocp:   <https://w3id.org/cmod/ocp#> .
+@prefix prov:  <http://www.w3.org/ns/prov#> .
+@prefix time:  <http://www.w3.org/2006/time#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+
+# ex:OutU is before the phase beginning resolved from ocp:hasActualTime.
+# The same beginning instant carries an earlier time:inXSDDateTime, which is not the bound.
+# ex:InU is inside the OCP interval and before the decoy time:inXSDDateTime on its beginning.
+
+ex:area a amo:Area ; amo:hasAnchor ex:anchor ; amo:hasCRSCode "EPSG:25832" .
+ex:anchor a amo:Anchor ; amo:isAnchorOf ex:area ; amo:hasCRSCode "EPSG:25832" ;
+    amo:refersToIfcElement "3zR0BOEcLADRKln4HYporH" .
+
+ex:entity a ould:UpdatableEntity ; ould:hasUpdateChain ex:chainOut, ex:chainIn ;
+    amo:hasSpatialScope ex:anchor .
+
+ex:P a ocp:Process ; ocp:hasProcessID "update-phase" ;
+    ocp:containsPhase ex:PhOut, ex:PhIn ;
+    ocp:hasActualBeginning ex:PBegin ; ocp:hasActualEnd ex:PEnd .
+ex:PBegin a time:Instant ; ocp:hasActualTime "2019-01-01T00:00:00Z"^^xsd:dateTime .
+ex:PEnd a time:Instant ; ocp:hasActualTime "2028-01-01T00:00:00Z"^^xsd:dateTime .
+
+ex:PhOut a ocp:Phase ; ocp:belongsToProcess ex:P ;
+    ocp:hasActualBeginning ex:OutBegin ; ocp:hasActualEnd ex:PEnd .
+ex:OutBegin a time:Instant ;
+    ocp:hasActualTime "2025-06-01T00:00:00Z"^^xsd:dateTime ;
+    time:inXSDDateTime "2020-01-01T00:00:00Z"^^xsd:dateTime .
+
+ex:PhIn a ocp:Phase ; ocp:belongsToProcess ex:P ;
+    ocp:hasActualBeginning ex:InBegin ; ocp:hasActualEnd ex:PEnd .
+ex:InBegin a time:Instant ;
+    ocp:hasActualTime "2020-01-01T00:00:00Z"^^xsd:dateTime ;
+    time:inXSDDateTime "2026-01-01T00:00:00Z"^^xsd:dateTime .
+
+ex:chainOut a ould:UpdateChain ; ould:hasUpdateChainElement ex:OutU .
+ex:OutU a ould:Update ;
+    ould:hasUpdatableEntity ex:entity ;
+    ould:isUpdateChainElementOf ex:chainOut ;
+    prov:wasGeneratedBy ex:OutAct ;
+    ocp:belongsToPhase ex:PhOut ;
+    time:inXSDDateTime "2025-12-01T10:00:00Z"^^xsd:dateTime ;
+    ocp:hasActualTime "2025-01-01T10:00:00Z"^^xsd:dateTime .
+ex:OutAct a ould:UpdateActivity ; prov:generated ex:OutU .
+
+ex:chainIn a ould:UpdateChain ; ould:hasUpdateChainElement ex:InU .
+ex:InU a ould:Update ;
+    ould:hasUpdatableEntity ex:entity ;
+    ould:isUpdateChainElementOf ex:chainIn ;
+    prov:wasGeneratedBy ex:InAct ;
+    ocp:belongsToPhase ex:PhIn ;
+    time:inXSDDateTime "2025-12-01T10:00:00Z"^^xsd:dateTime ;
+    ocp:hasActualTime "2024-01-01T10:00:00Z"^^xsd:dateTime .
+ex:InAct a ould:UpdateActivity ; prov:generated ex:InU .

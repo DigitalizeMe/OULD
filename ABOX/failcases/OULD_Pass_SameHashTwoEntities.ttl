@@ -1,0 +1,56 @@
+@prefix ex:    <http://example.org/example#> .
+@prefix amo:   <https://w3id.org/cmod/amo#> .
+@prefix ould:  <https://w3id.org/cmod/ould#> .
+@prefix ocp:   <https://w3id.org/cmod/ocp#> .
+@prefix prov:  <http://www.w3.org/ns/prov#> .
+@prefix time:  <http://www.w3.org/2006/time#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+
+# The same current hash on two entities is allowed. There is no uniqueness check across entities.
+
+ex:same_area a amo:Area ;
+    amo:hasAnchor ex:same_anchor ;
+    amo:hasCRSCode "EPSG:25832" .
+
+ex:same_anchor a amo:Anchor ;
+    amo:isAnchorOf ex:same_area ;
+    amo:hasCRSCode "EPSG:25832" ;
+    amo:refersToIfcElement "3zR0BOEcLADRKln4HYporH" .
+
+ex:same_a a ould:UpdatableEntity ;
+    ould:hasHash "h_shared" ;
+    ould:hasUpdateChain ex:same_chain_a ;
+    amo:hasSpatialScope ex:same_anchor .
+
+ex:same_b a ould:UpdatableEntity ;
+    ould:hasHash "h_shared" ;
+    ould:hasUpdateChain ex:same_chain_b ;
+    amo:hasSpatialScope ex:same_anchor .
+
+ex:same_chain_a a ould:UpdateChain ;
+    ould:hasUpdateChainElement ex:same_ua .
+
+ex:same_chain_b a ould:UpdateChain ;
+    ould:hasUpdateChainElement ex:same_ub .
+
+ex:same_ua a ould:Update ;
+    ould:hasUpdatableEntity ex:same_a ;
+    ould:isUpdateChainElementOf ex:same_chain_a ;
+    prov:wasGeneratedBy ex:same_act_a ;
+    time:inXSDDateTime "2025-03-01T10:00:00Z"^^xsd:dateTime ;
+    ocp:hasActualTime "2025-02-01T10:00:00Z"^^xsd:dateTime .
+
+ex:same_act_a a ould:UpdateActivity ;
+    prov:generated ex:same_ua ;
+    ould:hasNewHash "h_shared" .
+
+ex:same_ub a ould:Update ;
+    ould:hasUpdatableEntity ex:same_b ;
+    ould:isUpdateChainElementOf ex:same_chain_b ;
+    prov:wasGeneratedBy ex:same_act_b ;
+    time:inXSDDateTime "2025-03-02T10:00:00Z"^^xsd:dateTime ;
+    ocp:hasActualTime "2025-02-02T10:00:00Z"^^xsd:dateTime .
+
+ex:same_act_b a ould:UpdateActivity ;
+    prov:generated ex:same_ub ;
+    ould:hasNewHash "h_shared" .

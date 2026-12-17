@@ -1,0 +1,16 @@
+# OULD CONSTRUCT Query 3: hasChild / hasParent
+# Infers: ould:hasChild, ould:hasParent (bidirectional). Either direction in the data is enough, the other one is completed.
+# Closes the missing inverse in raw graphs. The gap is present in demonstrator raw graphs.
+# Usage: Execute on graph with UpdatableEntity in parent-child relationship
+
+PREFIX ould: <https://w3id.org/cmod/ould#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+CONSTRUCT {
+    ?parent ould:hasChild ?child .
+    ?child ould:hasParent ?parent .
+}
+WHERE {
+    ?parent a/rdfs:subClassOf* ould:UpdatableEntity .
+    ?child a/rdfs:subClassOf* ould:UpdatableEntity .
+    { ?parent ould:hasChild ?child . } UNION { ?child ould:hasParent ?parent . }
+}

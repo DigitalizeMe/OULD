@@ -1,0 +1,1471 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<link rel="stylesheet" href="resources/primer.css" media="screen"/>
+<link rel="stylesheet" href="resources/rec.css" media="screen"/>
+<link rel="stylesheet" href="resources/extra.css" media="screen"/>
+<link rel="stylesheet" href="resources/owl.css" media="screen"/>
+<link rel="stylesheet" href="resources/dark.css" media="(prefers-color-scheme: dark)"/>
+<link rel="stylesheet" href="resources/light.css" media="(prefers-color-scheme: light)"/>
+<link rel="stylesheet" href="resources/slider.css" media="screen"/>
+<meta name="color-scheme" content="dark light">
+<script type="module" src="resources/dark-mode-toggle.mjs"></script><div class="darkmode">
+	<dark-mode-toggle class="slider"></dark-mode-toggle>
+</div>
+ <title>OULD – Ontology for Updates and Linked Data</title>
+
+<!-- SCHEMA.ORG METADATA -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","url":"https://w3id.org/cmod/ould#","image":"http://vowl.visualdataweb.org/webvowl/#iri=https://w3id.org/cmod/ould#","name":"OULD – Ontology for Updates and Linked Data", "headline":"The Ontology for Updates and Linked Data (OULD) models change events (updates), their activities (delta carriers), and the connection to versionable data objects (linked data).", "datePublished":"2026-10-01", "dateModified":"2026-10-01", "version":"1.0", "license":"https://creativecommons.org/licenses/by/4.0/", "author":[{"@type":"Person","name":"Albrecht Vaatz","url":"https://orcid.org/0009-0008-9255-2107"}]}</script>
+
+<script src="resources/jquery.js"></script> 
+<script src="https://cdn.jsdelivr.net/npm/marked@18.0.1/lib/marked.umd.min.js"></script> 
+<script type="module">import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11.14.0/+esm';mermaid.initialize({startOnLoad:false});window.mermaid=mermaid;</script> 
+    <script> 
+function scrollToHash() {
+  var h = location.hash;
+  if (!h || h.length < 2) return;
+  var id;
+  try { id = decodeURIComponent(h.slice(1)); } catch (e) { id = h.slice(1); }
+  var el = document.getElementById(id);
+  if (el) el.scrollIntoView();
+}
+function loadHash() {
+  jQuery(".markdown").each(function(el){jQuery(this).after(marked.parse(jQuery(this).text())).remove()});
+  if (typeof window.mermaid !== 'undefined') { window.mermaid.run({ querySelector: 'pre code.language-mermaid' }); }
+  loadTOC();
+  scrollToHash();
+  if (document.readyState === 'complete') { setTimeout(scrollToHash, 300); }
+  else { window.addEventListener('load', function(){ setTimeout(scrollToHash, 300); }); }
+}
+function loadTOC(){
+	//process toc dynamically
+	  var t='<h2>Table of contents</h2><ul>';i = 1;j=0;
+	  jQuery(".list").each(function(){
+		if(jQuery(this).is('h2')){
+			if(j>0){
+				t+='</ul>';
+				j=0;
+			}
+			t+= '<li>'+i+'. <a href=#'+ jQuery(this).attr('id')+'>'+ jQuery(this).ignore("span").text()+'</a></li>';
+			i++;
+		}
+		if(jQuery(this).is('h3')){
+			if(j==0){
+				t+='<ul>';
+			}
+			j++;
+			t+= '<li>'+(i-1)+'.'+j+'. '+'<a href=#'+ jQuery(this).attr('id')+'>'+ jQuery(this).ignore("span").text()+'</a></li>';
+		}
+	  });
+	  t+='</ul>';
+	  $("#toc").html(t); 
+}
+$(function(){
+    loadHash();
+}); $.fn.ignore = function(sel){
+        return this.clone().find(sel||">*").remove().end();
+ }; 
+   </script> 
+  </head> 
+
+<body>
+<div class="container">
+<div class="head">
+<div style="float:right">language <a href="index-en.html"><b>en</b></a> · <a href="index-de.html">de</a> · <a href="index.html">start</a> </div>
+<h1>OULD – Ontology for Updates and Linked Data</h1>
+<h2>Release: 2026-10-01</h2>
+
+<dl>
+<dt>Modified on: 2026-10-01</dt>
+<dt>This version:</dt>
+<dd><a href="https://w3id.org/cmod/ould/1.0">https://w3id.org/cmod/ould/1.0</a></dd>
+<dt>Latest version:</dt>
+<dd><a href="https://w3id.org/cmod/ould">https://w3id.org/cmod/ould</a></dd>
+<dt>Revision:</dt>
+<dd>1.0</dd>
+<dt>Issued on:</dt>
+<dd>2026-10-01</dd>
+<dt>Authors:</dt>
+<dd><a href="https://orcid.org/0009-0008-9255-2107">Albrecht Vaatz</a><a href="mailto:albrecht.vaatz@mailbox.tu-dresden.de">&#9993;</a></dd>
+
+<dt>Imported Ontologies:</dt>
+<dd><a href="http://www.w3.org/2006/time#">time</a></dd><dd><a href="http://www.w3.org/ns/prov-o#">prov-o</a></dd><dd><a href="http://purl.org/dc/terms/">dcterms</a></dd>
+
+<dt>See also:</dt>
+<dd><a href="https://w3id.org/cmod/">https://w3id.org/cmod/</a></dd>
+
+<dt>Download serialization:</dt><dd><span><a href="ontology.jsonld" target="_blank"><img src="https://img.shields.io/badge/Format-JSON_LD-blue.svg" alt="JSON-LD" /></a> </span><span><a href="ontology.owl" target="_blank"><img src="https://img.shields.io/badge/Format-RDF/XML-blue.svg" alt="RDF/XML" /></a> </span><span><a href="ontology.nt" target="_blank"><img src="https://img.shields.io/badge/Format-N_Triples-blue.svg" alt="N-Triples" /></a> </span><span><a href="ontology.ttl" target="_blank"><img src="https://img.shields.io/badge/Format-TTL-blue.svg" alt="TTL" /></a> </span></dd><dt>License:</dt><dd><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank"><img src="https://img.shields.io/badge/License-Creative%20Commons%20Attribution%204.0%20International-blue.svg" alt="https://creativecommons.org/licenses/by/4.0/" /></a>
+<a href="https://creativecommons.org/licenses/by/4.0/" rel="license" target="_blank">
+<img src="https://licensebuttons.net/l/by/4.0/88x31.png" style="border-width:0" alt="License" />
+</a>
+<br/></dd><dt>Visualization:</dt><dd><a href="webvowl/index.html#" target="_blank"><img src="https://img.shields.io/badge/Visualize_with-WebVowl-blue.svg" alt="Visualize with WebVowl" /></a></dd>
+<!-- <dt>Evaluation:</dt><dd><a href="OOPSevaluation/oopsEval.html#" target="_blank"><img src="https://img.shields.io/badge/Evaluate_with-OOPS! (OntOlogy Pitfall Scanner!)-blue.svg" alt="Evaluate with OOPS!" /></a></dd> --><dt>Cite as:</dt>
+<dd>Albrecht Vaatz. OULD – Ontology for Updates and Linked Data. Revision: 1.0. Retrieved from: https://w3id.org/cmod/ould/1.0</dd>
+</dl>
+
+<a href="provenance/provenance-en.html" target="_blank">Provenance of this page</a>
+<p>Imported Dublin Core Terms are not listed as native OULD terms.</p>
+<div class="doc-links" style="margin:1em 0;padding:0.75em 1em;border:1px solid #ccc;background:#f9f9f9;max-width:42em">
+<p style="margin:0 0 0.5em 0;font-weight:bold">More</p>
+<ul style="margin:0;padding-left:1.2em">
+<li><a href="shapes/">SHACL shapes (HTML)</a></li>
+<li><a href="../Documentation/EN/">Markdown documentation (English)</a></li>
+<li><a href="../Documentation/DE/">Markdown documentation (German)</a></li>
+<li><a href="../CITATION.cff">CITATION.cff</a></li>
+<li><a href="https://w3id.org/cmod/">cMod suite</a></li>
+</ul>
+</div>
+<hr/>
+</div>
+<div class="status">
+<div>
+<span>Ontology Specification Published</span>
+</div>
+</div>     <div id="abstract"><h2>Abstract</h2><span class="markdown">
+The Ontology for Updates and Linked Data (OULD) models change events (updates), their activities (delta carriers), and the connection to versionable data objects (linked data).</span>
+</div>
+<div id="toc"></div> 
+
+<!--INTRODUCTION SECTION-->
+    <div id="introduction"><h2 id="intro" class="list">Introduction <span class="backlink"> back to <a href="#toc">ToC</a></span></h2>
+<span class="markdown">OULD models change events, their generating activities, and versionable linked-data objects. It integrates OWL-Time and PROV-O and is interoperable with OCP and OCCP in the cMod suite. An ould:Update is both a time:Instant and a prov:Entity. An ould:UpdateActivity produces updates and carries deltas. ould:UpdateChain groups updates of an ould:UpdatableEntity. ould:hasChronologyEntry links updatable entities to OCP/OCCP temporal entities so domain-level lifecycles connect to technical update chains. The companion SHACL graph is https://w3id.org/cmod/ould/shapes and loads separately. Constraint names use the ould: prefix.</span>
+<div id="namespacedeclarations">
+<h3 id="ns" class="list">Namespace declarations</h3>
+<div id="ns" align="center">
+<table>
+<caption> <a href="#ns"> Table 1</a>: Namespaces used in the document </caption>
+<tbody>
+<tr><td><b>cmod</b></td><td>&lt;https://w3id.org/cmod/&gt;</td></tr>
+<tr><td><b>dc</b></td><td>&lt;http://purl.org/dc/elements/1.1/&gt;</td></tr>
+<tr><td><b>dcam</b></td><td>&lt;http://purl.org/dc/dcam/&gt;</td></tr>
+<tr><td><b>dct</b></td><td>&lt;http://purl.org/dc/terms/&gt;</td></tr>
+<tr><td><b>foaf</b></td><td>&lt;http://xmlns.com/foaf/0.1/&gt;</td></tr>
+<tr><td><b>ould</b></td><td>&lt;https://w3id.org/cmod/ould#&gt;</td></tr>
+<tr><td><b>owl</b></td><td>&lt;http://www.w3.org/2002/07/owl#&gt;</td></tr>
+<tr><td><b>prov</b></td><td>&lt;http://www.w3.org/ns/prov#&gt;</td></tr>
+<tr><td><b>rdf</b></td><td>&lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt;</td></tr>
+<tr><td><b>rdfs</b></td><td>&lt;http://www.w3.org/2000/01/rdf-schema#&gt;</td></tr>
+<tr><td><b>time</b></td><td>&lt;http://www.w3.org/2006/time#&gt;</td></tr>
+<tr><td><b>vann</b></td><td>&lt;http://purl.org/vocab/vann/&gt;</td></tr>
+<tr><td><b>xml</b></td><td>&lt;http://www.w3.org/XML/1998/namespace&gt;</td></tr>
+<tr><td><b>xsd</b></td><td>&lt;http://www.w3.org/2001/XMLSchema#&gt;</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+
+<!--OVERVIEW SECTION-->
+    <div id="overview"><h2 id="overv" class="list">OULD – Ontology for Updates and Linked Data: Overview <span class="backlink"> back to <a href="#toc">ToC</a></span></h2>
+<span class="markdown">
+This ontology has the following classes and properties.</span>
+<h4>Classes</h4>
+<ul xmlns=""
+    xmlns:widoco="https://w3id.org/widoco/vocab#"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    class="hlist">
+   
+   <li>
+      <a href="#Container" title="https://w3id.org/cmod/ould#Container">Container</a>
+   </li>
+
+   <li>
+      <a href="#LinkedData" title="https://w3id.org/cmod/ould#LinkedData">Linked Data</a>
+   </li>
+
+   <li>
+      <a href="#UpdatableEntity" title="https://w3id.org/cmod/ould#UpdatableEntity">Updatable Entity</a>
+   </li>
+   <li>
+      <a href="#Update" title="https://w3id.org/cmod/ould#Update">Update</a>
+   </li>
+   <li>
+      <a href="#UpdateActivity" title="https://w3id.org/cmod/ould#UpdateActivity">Update Activity</a>
+   </li>
+   <li>
+      <a href="#UpdateChain" title="https://w3id.org/cmod/ould#UpdateChain">Update Chain</a>
+   </li>
+   <li>
+      <a href="#UpdateReplacementActivity"
+         title="https://w3id.org/cmod/ould#UpdateReplacementActivity">Update Replacement Activity</a>
+   </li>
+</ul>
+<h4>Object Properties</h4><ul xmlns=""
+    xmlns:widoco="https://w3id.org/widoco/vocab#"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    class="hlist">
+   <li>
+      <a href="#contains" title="https://w3id.org/cmod/ould#contains">contains</a>
+   </li>
+   <li>
+      <a href="#hasAffectedLinkedData" title="https://w3id.org/cmod/ould#hasAffectedLinkedData">has affected linked data</a>
+   </li>
+   <li>
+      <a href="#hasChild" title="https://w3id.org/cmod/ould#hasChild">has child</a>
+   </li>
+   <li>
+      <a href="#hasChronologyEntry" title="https://w3id.org/cmod/ould#hasChronologyEntry">has chronology entry</a>
+   </li>
+   <li>
+      <a href="#hasLinkedData" title="https://w3id.org/cmod/ould#hasLinkedData">has linked data</a>
+   </li>
+   <li>
+      <a href="#hasParent" title="https://w3id.org/cmod/ould#hasParent">has parent</a>
+   </li>
+   <li>
+      <a href="#hasPredecessor" title="https://w3id.org/cmod/ould#hasPredecessor">has predecessor</a>
+   </li>
+   <li>
+      <a href="#hasPredecessorTransitive"
+         title="https://w3id.org/cmod/ould#hasPredecessorTransitive">has predecessor (transitive)</a>
+   </li>
+   <li>
+      <a href="#hasSuccessor" title="https://w3id.org/cmod/ould#hasSuccessor">has successor</a>
+   </li>
+   <li>
+      <a href="#hasSuccessorTransitive"
+         title="https://w3id.org/cmod/ould#hasSuccessorTransitive">has successor (transitive)</a>
+   </li>
+   <li>
+      <a href="#hasUpdatableEntity" title="https://w3id.org/cmod/ould#hasUpdatableEntity">has updatable entity</a>
+   </li>
+   <li>
+      <a href="#hasUpdate" title="https://w3id.org/cmod/ould#hasUpdate">has update</a>
+   </li>
+   <li>
+      <a href="#hasUpdateChain" title="https://w3id.org/cmod/ould#hasUpdateChain">has update chain</a>
+   </li>
+   <li>
+      <a href="#hasUpdateChainElement" title="https://w3id.org/cmod/ould#hasUpdateChainElement">has update chain element</a>
+   </li>
+   <li>
+      <a href="#hasUpdatedEvent" title="https://w3id.org/cmod/ould#hasUpdatedEvent">has updated event</a>
+   </li>
+   <li>
+      <a href="#isAffectedLinkedDataOf"
+         title="https://w3id.org/cmod/ould#isAffectedLinkedDataOf">is affected linked data of</a>
+   </li>
+   <li>
+      <a href="#isChronologyEntryOf" title="https://w3id.org/cmod/ould#isChronologyEntryOf">is chronology entry of</a>
+   </li>
+   <li>
+      <a href="#isContainedIn" title="https://w3id.org/cmod/ould#isContainedIn">is contained in</a>
+   </li>
+   <li>
+      <a href="#isUpdateChainElementOf"
+         title="https://w3id.org/cmod/ould#isUpdateChainElementOf">is update chain element of</a>
+   </li>
+   <li>
+      <a href="#isUpdated" title="https://w3id.org/cmod/ould#isUpdated">is updated</a>
+   </li>
+   <li>
+      <a href="#replacesUpdate" title="https://w3id.org/cmod/ould#replacesUpdate">replaces update</a>
+   </li>
+</ul>
+<h4>Data Properties</h4><ul xmlns=""
+    xmlns:widoco="https://w3id.org/widoco/vocab#"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    class="hlist">
+
+   <li>
+      <a href="#entryTime" title="https://w3id.org/cmod/ould#entryTime">entry time</a>
+   </li>
+   <li>
+      <a href="#hasDataLocation" title="https://w3id.org/cmod/ould#hasDataLocation">has data location</a>
+   </li>
+   <li>
+      <a href="#hasHash" title="https://w3id.org/cmod/ould#hasHash">has hash</a>
+   </li>
+   <li>
+      <a href="#hasIFCModelID" title="https://w3id.org/cmod/ould#hasIFCModelID">has IFC GlobalId</a>
+   </li>
+   <li>
+      <a href="#hasNewDataLocation" title="https://w3id.org/cmod/ould#hasNewDataLocation">has new data location</a>
+   </li>
+   <li>
+      <a href="#hasNewIFCModelID" title="https://w3id.org/cmod/ould#hasNewIFCModelID">has new GlobalId</a>
+   </li>
+   <li>
+      <a href="#hasNewHash" title="https://w3id.org/cmod/ould#hasNewHash">has new hash</a>
+   </li>
+   <li>
+      <a href="#hasNewOfflineData" title="https://w3id.org/cmod/ould#hasNewOfflineData">has new offline data</a>
+   </li>
+   <li>
+      <a href="#hasNewOnlineData" title="https://w3id.org/cmod/ould#hasNewOnlineData">has new online data</a>
+   </li>
+   <li>
+      <a href="#hasOfflineData" title="https://w3id.org/cmod/ould#hasOfflineData">has offline data</a>
+   </li>
+   <li>
+      <a href="#hasOnlineData" title="https://w3id.org/cmod/ould#hasOnlineData">has online data</a>
+   </li>
+   <li>
+      <a href="#hasPreviousDataLocation"
+         title="https://w3id.org/cmod/ould#hasPreviousDataLocation">has previous data location</a>
+   </li>
+   <li>
+      <a href="#hasPreviousIFCModelID"
+         title="https://w3id.org/cmod/ould#hasPreviousIFCModelID">has previous GlobalId</a>
+   </li>
+   <li>
+      <a href="#hasPreviousHash" title="https://w3id.org/cmod/ould#hasPreviousHash">has previous hash</a>
+   </li>
+   <li>
+      <a href="#hasPreviousOfflineData"
+         title="https://w3id.org/cmod/ould#hasPreviousOfflineData">has previous offline data</a>
+   </li>
+   <li>
+      <a href="#hasPreviousOnlineData"
+         title="https://w3id.org/cmod/ould#hasPreviousOnlineData">has previous online data</a>
+   </li>
+
+</ul>
+<h4>Named Individuals</h4><ul xmlns=""
+    xmlns:widoco="https://w3id.org/widoco/vocab#"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    class="hlist">
+
+   <li>
+      <a href="#https://w3id.org/cmod/ould" title="https://w3id.org/cmod/ould">
+         <span>OULD – Ontology for Updates and Linked Data</span>
+      </a>
+   </li>
+
+</ul>
+<iframe src="webvowl/index.html"></iframe> 
+</div>
+
+<!--DESCRIPTION SECTION-->
+    <div id="description"><h2 id="desc" class="list">OULD – Ontology for Updates and Linked Data: Description <span class="backlink"> back to <a href="#toc">ToC</a></span></h2>
+
+<span class="markdown">The Ontology for Updates and Linked Data (OULD) models change events (updates), their activities (delta carriers), and the connection to versionable data objects (linked data). It integrates OWL-Time (time instants/intervals) and PROV-O (provenance) and is interoperable with OCP (chronological processes) and OCCP (domain-specific process classes). Core classes are ould:UpdatableEntity, ould:LinkedData, ould:Update, ould:UpdateActivity, ould:UpdateReplacementActivity, ould:UpdateChain, and ould:Container. An ould:Update is both a time:Instant and a prov:Entity. An ould:UpdateActivity produces updates and carries deltas (hash / IFC ID changes). ould:UpdateChain groups updates of an ould:UpdatableEntity. Integrity is the hash chain. Versioning stays with Git. The companion SHACL graph is https://w3id.org/cmod/ould/shapes and loads separately from this vocabulary. Constraint node shapes use names in the term namespace with the ould: prefix for example ould:UpdateEventShape.</span></div>
+
+<!--CROSSREF SECTION-->
+   <div id="crossref"><h2 id="crossreference" class="list">Cross-reference for OULD – Ontology for Updates and Linked Data classes, object properties and data properties <span class="backlink"> back to <a href="#toc">ToC</a></span></h2>
+This section provides details for each class and property defined by OULD – Ontology for Updates and Linked Data.
+<div xmlns="" xmlns:widoco="https://w3id.org/widoco/vocab#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="classes">
+ <h3 id="classes-headline" class="list">Classes</h3>
+ <ul class="hlist">
+  
+  <li><a href="#Container" title="https://w3id.org/cmod/ould#Container">Container</a></li>
+
+  <li><a href="#LinkedData" title="https://w3id.org/cmod/ould#LinkedData">Linked Data</a></li>
+
+  <li><a href="#UpdatableEntity" title="https://w3id.org/cmod/ould#UpdatableEntity">Updatable Entity</a></li>
+  <li><a href="#Update" title="https://w3id.org/cmod/ould#Update">Update</a></li>
+  <li><a href="#UpdateActivity" title="https://w3id.org/cmod/ould#UpdateActivity">Update Activity</a></li>
+  <li><a href="#UpdateChain" title="https://w3id.org/cmod/ould#UpdateChain">Update Chain</a></li>
+  <li><a href="#UpdateReplacementActivity" title="https://w3id.org/cmod/ould#UpdateReplacementActivity">Update Replacement Activity</a></li>
+ </ul>
+ 
+ <div class="entity" id="Container">
+  <h3>Container<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/cmod/ould#Container</p>
+  <div class="comment">
+   <span class="markdown">Container that groups UpdatableEntities; also a prov:Collection so hadMember applies. SHACL constraint for conformant usage: ould:contains must point to ould:UpdatableEntity individuals.</span>
+  </div>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="http://www.w3.org/ns/prov#Collection" target="_blank" title="http://www.w3.org/ns/prov#Collection">Collection</a> <sup class="type-c" title="class">c</sup>, <a href="#UpdatableEntity" title="https://w3id.org/cmod/ould#UpdatableEntity">Updatable Entity</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is in domain of</dt>
+   <dd>
+    <a href="#contains" title="https://w3id.org/cmod/ould#contains">contains</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+   <dt>is in range of</dt>
+   <dd>
+    <a href="#isContainedIn" title="https://w3id.org/cmod/ould#isContainedIn">is contained in</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+  </dl>
+ </div>
+
+ <div class="entity" id="LinkedData">
+  <h3>Linked Data<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/cmod/ould#LinkedData</p>
+  <div class="comment">
+   <span class="markdown">Concrete, external, and historically distinguishable dataset/document/file linked to a model element (also versionable). SHACL constraints for conformant usage: (1) Must provide at least one location: either ould:hasOnlineData (xsd:anyURI) or ould:hasOfflineData (xsd:string). (2) If both are present, ould:hasOnlineData must be an anyURI and ould:hasOfflineData must be a string (e.g., file path). (3) Must assert exactly one ould:hasChronologyEntry to the ould:Update that introduces this snapshot. (4) SHACL recommends asserting prov:generatedAtTime to anchor the referenced file snapshot in file chronology (reported as sh:Warning if absent). Violations when prov:generatedAtTime is present: (5) It must not be later than the introducing Update's time:inXSDDateTime. (6) Warning: a LinkedData individual with prov:wasDerivedFrom must not have an earlier prov:generatedAtTime than the source (ould:DerivedFileBeforeSourceShape). File order along the update chain is not required, forward or backward. Older files may be added later.</span>
+  </div>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="#UpdatableEntity" title="https://w3id.org/cmod/ould#UpdatableEntity">Updatable Entity</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is in domain of</dt>
+   <dd>
+    <a href="#hasDataLocation" title="https://w3id.org/cmod/ould#hasDataLocation">has data location</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#hasOfflineData" title="https://w3id.org/cmod/ould#hasOfflineData">has offline data</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#hasOnlineData" title="https://w3id.org/cmod/ould#hasOnlineData">has online data</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#isAffectedLinkedDataOf" title="https://w3id.org/cmod/ould#isAffectedLinkedDataOf">is affected linked data of</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+   <dt>is in range of</dt>
+   <dd>
+    <a href="#hasAffectedLinkedData" title="https://w3id.org/cmod/ould#hasAffectedLinkedData">has affected linked data</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasLinkedData" title="https://w3id.org/cmod/ould#hasLinkedData">has linked data</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+  </dl>
+ </div>
+
+ <div class="entity" id="UpdatableEntity">
+  <h3>Updatable Entity<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/cmod/ould#UpdatableEntity</p>
+  <div class="comment">
+   <span class="markdown">Any entity whose state can change over time (e.g., IFC model/component, linked data file). Represents the logical thing; the current state is stored here. SHACL constraints for conformant usage: (1) Optional current state fields: at most one ould:hasHash and at most one ould:hasIFCModelID, each a string if present. Older values stay on the update activity. (2) ould:hasUpdateChain must point to an ould:UpdateChain. (3) ould:hasUpdate, if asserted, must point to an ould:Update event. (4) ould:hasLinkedData, if asserted, must point to an ould:LinkedData individual.</span>
+  </div>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="http://www.w3.org/ns/prov#Entity" target="_blank" title="http://www.w3.org/ns/prov#Entity">Entity</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>has sub-classes</dt>
+   <dd>
+    <a href="#Container" title="https://w3id.org/cmod/ould#Container">Container</a> <sup class="type-c" title="class">c</sup>, <a href="#LinkedData" title="https://w3id.org/cmod/ould#LinkedData">Linked Data</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is in domain of</dt>
+   <dd>
+    <a href="#hasIFCModelID" title="https://w3id.org/cmod/ould#hasIFCModelID">has IFC GlobalId</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#hasChild" title="https://w3id.org/cmod/ould#hasChild">has child</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasChronologyEntry" title="https://w3id.org/cmod/ould#hasChronologyEntry">has chronology entry</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasHash" title="https://w3id.org/cmod/ould#hasHash">has hash</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#hasLinkedData" title="https://w3id.org/cmod/ould#hasLinkedData">has linked data</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasParent" title="https://w3id.org/cmod/ould#hasParent">has parent</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasUpdate" title="https://w3id.org/cmod/ould#hasUpdate">has update</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasUpdateChain" title="https://w3id.org/cmod/ould#hasUpdateChain">has update chain</a> <sup class="type-op" title="object property">op</sup>, <a href="#isContainedIn" title="https://w3id.org/cmod/ould#isContainedIn">is contained in</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+   <dt>is in range of</dt>
+   <dd>
+    <a href="#contains" title="https://w3id.org/cmod/ould#contains">contains</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasChild" title="https://w3id.org/cmod/ould#hasChild">has child</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasParent" title="https://w3id.org/cmod/ould#hasParent">has parent</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasUpdatableEntity" title="https://w3id.org/cmod/ould#hasUpdatableEntity">has updatable entity</a> <sup class="type-op" title="object property">op</sup>, <a href="#isChronologyEntryOf" title="https://w3id.org/cmod/ould#isChronologyEntryOf">is chronology entry of</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+   <dt>is disjoint with</dt>
+   <dd>
+    <a href="#UpdateChain" title="https://w3id.org/cmod/ould#UpdateChain">Update Chain</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="Update">
+  <h3>Update<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/cmod/ould#Update</p>
+  <div class="comment">
+   <span class="markdown">Atomic update record as a single node: a PROV entity whose OWL definition subclasses time:Instant. Carries the timestamp; is generated by an UpdateActivity. (1) An ould:Update is a subclass of time:Instant, so a reasoner infers rdf:type time:Instant. (2) Without OWL reasoning, explicitly assert rdf:type time:Instant when TIME-related interoperability or validation matters; SHACL does not require that triple. SHACL constraints for conformant usage - Violations: (3) Exactly one time:inXSDDateTime of type xsd:dateTime with explicit time zone, written in UTC with a trailing Z. The general time format shape in OCP covers time:inXSDDateTime, ocp:hasActualTime, ocp:hasEstimatedTime and prov:generatedAtTime, so OULD does not repeat that check. ould:entryTime, when present, is checked by ould:EntryAndActivityTimeFormatShape. cMod uses time:inXSDDateTime with zoned xsd:dateTime instead of time:inXSDDateTimeStamp, because SPARQL 1.1 compares and sorts only xsd:dateTime values reliably (see ocp:hasActualTime). (4) At least one building-chronology timestamp: ocp:hasActualTime or ocp:hasEstimatedTime. (5) Exactly one prov:wasGeneratedBy to an ould:UpdateActivity. (6) Exactly one ould:isUpdateChainElementOf to an ould:UpdateChain. (7) Exactly one ould:hasUpdatableEntity to an ould:UpdatableEntity. (8) If ould:hasPredecessor is asserted, it must be an ould:Update, must not overlap ould:hasSuccessor, each predecessor must have an earlier time:inXSDDateTime than this Update, and an Update must not be its own predecessor (closed chain). (9) If ould:hasSuccessor is asserted, it must be an ould:Update. (10) A closed chain along ould:hasSuccessor, including a self-loop and any longer closed chain, is a Violation. Warnings: (11) A predecessor Update should belong to the same UpdateChain as this Update. (12) A predecessor Update should reference the same UpdatableEntity as this Update. For a new linked-data file snapshot, the ould:LinkedData individual must assert ould:hasChronologyEntry pointing to this Update; the generating ould:UpdateActivity uses ould:hasAffectedLinkedData and location/hash deltas as described under ould:UpdateActivity.</span>
+  </div>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="http://www.w3.org/ns/prov#Entity" target="_blank" title="http://www.w3.org/ns/prov#Entity">Entity</a> <sup class="type-c" title="class">c</sup>, <a href="http://www.w3.org/2006/time#Instant" target="_blank" title="http://www.w3.org/2006/time#Instant">Time instant</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is in domain of</dt>
+   <dd>
+    <a href="#entryTime" title="https://w3id.org/cmod/ould#entryTime">entry time</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#hasPredecessor" title="https://w3id.org/cmod/ould#hasPredecessor">has predecessor</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasPredecessorTransitive" title="https://w3id.org/cmod/ould#hasPredecessorTransitive">has predecessor (transitive)</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasSuccessor" title="https://w3id.org/cmod/ould#hasSuccessor">has successor</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasSuccessorTransitive" title="https://w3id.org/cmod/ould#hasSuccessorTransitive">has successor (transitive)</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasUpdatableEntity" title="https://w3id.org/cmod/ould#hasUpdatableEntity">has updatable entity</a> <sup class="type-op" title="object property">op</sup>, <a href="#isUpdateChainElementOf" title="https://w3id.org/cmod/ould#isUpdateChainElementOf">is update chain element of</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+   <dt>is in range of</dt>
+   <dd>
+    <a href="#hasPredecessor" title="https://w3id.org/cmod/ould#hasPredecessor">has predecessor</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasPredecessorTransitive" title="https://w3id.org/cmod/ould#hasPredecessorTransitive">has predecessor (transitive)</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasSuccessor" title="https://w3id.org/cmod/ould#hasSuccessor">has successor</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasSuccessorTransitive" title="https://w3id.org/cmod/ould#hasSuccessorTransitive">has successor (transitive)</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasUpdate" title="https://w3id.org/cmod/ould#hasUpdate">has update</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasUpdateChainElement" title="https://w3id.org/cmod/ould#hasUpdateChainElement">has update chain element</a> <sup class="type-op" title="object property">op</sup>, <a href="#replacesUpdate" title="https://w3id.org/cmod/ould#replacesUpdate">replaces update</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="UpdateActivity">
+  <h3>Update Activity<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/cmod/ould#UpdateActivity</p>
+  <div class="comment">
+   <span class="markdown">Process that performs the change. Holds delta information (previous/new hash/ID, location, etc.) and generates the Update event. SHACL constraints for conformant usage: (1) Must generate exactly one ould:Update event. The link is prov:generated or its inverse prov:wasGeneratedBy. (2) ould:hasUpdatedEvent, if present, must point to a time:TemporalEntity. (3) If ould:hasPreviousHash is provided, ould:hasNewHash must be provided and must differ; same for IFC ID and for offline/online location pairs (previous vs new). (4) If any LinkedData location delta (e.g. ould:hasNewOfflineData) is asserted, exactly one ould:hasAffectedLinkedData must identify the ould:LinkedData individual, and that LinkedData must use ould:hasChronologyEntry to at least one Update generated by this activity; new offline/online values must match the LinkedData's ould:hasOfflineData / ould:hasOnlineData. Warning: (5) If ould:hasAffectedLinkedData is asserted and the affected LinkedData is not itself the UpdatableEntity of the generated Update, that LinkedData should also appear in the same entity's inventory via ould:hasLinkedData. (6) If prov:startedAtTime or prov:endedAtTime is present, it must be xsd:dateTime in UTC with a trailing Z. ould:EntryAndActivityTimeFormatShape checks those two properties and ould:entryTime. It does not check ocp:hasActualTime, ocp:hasEstimatedTime, time:inXSDDateTime or prov:generatedAtTime.</span>
+  </div>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="http://www.w3.org/ns/prov#Activity" target="_blank" title="http://www.w3.org/ns/prov#Activity">Activity</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>has sub-classes</dt>
+   <dd>
+    <a href="#UpdateReplacementActivity" title="https://w3id.org/cmod/ould#UpdateReplacementActivity">Update Replacement Activity</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is in domain of</dt>
+   <dd>
+    <a href="#hasAffectedLinkedData" title="https://w3id.org/cmod/ould#hasAffectedLinkedData">has affected linked data</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasNewIFCModelID" title="https://w3id.org/cmod/ould#hasNewIFCModelID">has new GlobalId</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#hasNewDataLocation" title="https://w3id.org/cmod/ould#hasNewDataLocation">has new data location</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#hasNewHash" title="https://w3id.org/cmod/ould#hasNewHash">has new hash</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#hasNewOfflineData" title="https://w3id.org/cmod/ould#hasNewOfflineData">has new offline data</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#hasNewOnlineData" title="https://w3id.org/cmod/ould#hasNewOnlineData">has new online data</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#hasPreviousIFCModelID" title="https://w3id.org/cmod/ould#hasPreviousIFCModelID">has previous GlobalId</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#hasPreviousDataLocation" title="https://w3id.org/cmod/ould#hasPreviousDataLocation">has previous data location</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#hasPreviousHash" title="https://w3id.org/cmod/ould#hasPreviousHash">has previous hash</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#hasPreviousOfflineData" title="https://w3id.org/cmod/ould#hasPreviousOfflineData">has previous offline data</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#hasPreviousOnlineData" title="https://w3id.org/cmod/ould#hasPreviousOnlineData">has previous online data</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#hasUpdatedEvent" title="https://w3id.org/cmod/ould#hasUpdatedEvent">has updated event</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+   <dt>is in range of</dt>
+   <dd>
+    <a href="#isAffectedLinkedDataOf" title="https://w3id.org/cmod/ould#isAffectedLinkedDataOf">is affected linked data of</a> <sup class="type-op" title="object property">op</sup>, <a href="#isUpdated" title="https://w3id.org/cmod/ould#isUpdated">is updated</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="UpdateChain">
+  <h3>Update Chain<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/cmod/ould#UpdateChain</p>
+  <div class="comment">
+   <span class="markdown">Logical grouping/collection of Update events for a given UpdatableEntity. Members are Update events. SHACL constraints for conformant usage: (1) At least one member must be declared via ould:hasUpdateChainElement. (2) All values of ould:hasUpdateChainElement must be ould:Update events.</span>
+  </div>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="http://www.w3.org/ns/prov#Collection" target="_blank" title="http://www.w3.org/ns/prov#Collection">Collection</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is in domain of</dt>
+   <dd>
+    <a href="#hasUpdateChainElement" title="https://w3id.org/cmod/ould#hasUpdateChainElement">has update chain element</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+   <dt>is in range of</dt>
+   <dd>
+    <a href="#hasUpdateChain" title="https://w3id.org/cmod/ould#hasUpdateChain">has update chain</a> <sup class="type-op" title="object property">op</sup>, <a href="#isUpdateChainElementOf" title="https://w3id.org/cmod/ould#isUpdateChainElementOf">is update chain element of</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+   <dt>is disjoint with</dt>
+   <dd>
+    <a href="#UpdatableEntity" title="https://w3id.org/cmod/ould#UpdatableEntity">Updatable Entity</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="UpdateReplacementActivity">
+  <h3>Update Replacement Activity<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/cmod/ould#UpdateReplacementActivity</p>
+  <div class="comment">
+   <span class="markdown">Update activity that replaces the last Update of an update chain. The new Update is generated via prov:generated or its inverse prov:wasGeneratedBy and follows the replaced Update via ould:hasPredecessor. Update chains stay linear. Branches and merges are not modelled, versioning of alternative states is left to Git. SHACL constraints for conformant usage: (1) Must generate exactly one ould:Update event via prov:generated or its inverse prov:wasGeneratedBy. (2) Must reference exactly one replaced ould:Update event via ould:replacesUpdate. (3) Violation: the replaced Update must not have a successor other than the ould:Update that this same UpdateReplacementActivity generates via prov:generated or prov:wasGeneratedBy. (4) Violation: each Update generated via prov:generated or prov:wasGeneratedBy must follow the replaced Update via ould:hasPredecessor, and both Updates must belong to the same UpdateChain and the same UpdatableEntity.</span>
+  </div>
+  <dl class="description">
+   <dt>has super-classes</dt>
+   <dd>
+    <a href="#UpdateActivity" title="https://w3id.org/cmod/ould#UpdateActivity">Update Activity</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>is in domain of</dt>
+   <dd>
+    <a href="#replacesUpdate" title="https://w3id.org/cmod/ould#replacesUpdate">replaces update</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+  </dl>
+ </div>
+</div><div xmlns="" xmlns:widoco="https://w3id.org/widoco/vocab#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="objectproperties">
+ <h3 id="properties" class="list">Object Properties</h3>
+ <ul class="hlist">
+  <li><a href="#contains" title="https://w3id.org/cmod/ould#contains">contains</a></li>
+  <li><a href="#hasAffectedLinkedData" title="https://w3id.org/cmod/ould#hasAffectedLinkedData">has affected linked data</a></li>
+  <li><a href="#hasChild" title="https://w3id.org/cmod/ould#hasChild">has child</a></li>
+  <li><a href="#hasChronologyEntry" title="https://w3id.org/cmod/ould#hasChronologyEntry">has chronology entry</a></li>
+  <li><a href="#hasLinkedData" title="https://w3id.org/cmod/ould#hasLinkedData">has linked data</a></li>
+  <li><a href="#hasParent" title="https://w3id.org/cmod/ould#hasParent">has parent</a></li>
+  <li><a href="#hasPredecessor" title="https://w3id.org/cmod/ould#hasPredecessor">has predecessor</a></li>
+  <li><a href="#hasPredecessorTransitive" title="https://w3id.org/cmod/ould#hasPredecessorTransitive">has predecessor (transitive)</a></li>
+  <li><a href="#hasSuccessor" title="https://w3id.org/cmod/ould#hasSuccessor">has successor</a></li>
+  <li><a href="#hasSuccessorTransitive" title="https://w3id.org/cmod/ould#hasSuccessorTransitive">has successor (transitive)</a></li>
+  <li><a href="#hasUpdatableEntity" title="https://w3id.org/cmod/ould#hasUpdatableEntity">has updatable entity</a></li>
+  <li><a href="#hasUpdate" title="https://w3id.org/cmod/ould#hasUpdate">has update</a></li>
+  <li><a href="#hasUpdateChain" title="https://w3id.org/cmod/ould#hasUpdateChain">has update chain</a></li>
+  <li><a href="#hasUpdateChainElement" title="https://w3id.org/cmod/ould#hasUpdateChainElement">has update chain element</a></li>
+  <li><a href="#hasUpdatedEvent" title="https://w3id.org/cmod/ould#hasUpdatedEvent">has updated event</a></li>
+  <li><a href="#isAffectedLinkedDataOf" title="https://w3id.org/cmod/ould#isAffectedLinkedDataOf">is affected linked data of</a></li>
+  <li><a href="#isChronologyEntryOf" title="https://w3id.org/cmod/ould#isChronologyEntryOf">is chronology entry of</a></li>
+  <li><a href="#isContainedIn" title="https://w3id.org/cmod/ould#isContainedIn">is contained in</a></li>
+  <li><a href="#isUpdateChainElementOf" title="https://w3id.org/cmod/ould#isUpdateChainElementOf">is update chain element of</a></li>
+  <li><a href="#isUpdated" title="https://w3id.org/cmod/ould#isUpdated">is updated</a></li>
+  <li><a href="#replacesUpdate" title="https://w3id.org/cmod/ould#replacesUpdate">replaces update</a></li>
+ </ul>
+ <div class="entity" id="contains">
+  <h3>contains<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/cmod/ould#contains</p>
+  <div class="comment">
+   <span class="markdown">Container contains updatable entities (collection membership; subproperty of prov:hadMember). SHACL constraint: Must point to ould:UpdatableEntity individuals.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>has super-properties</dt>
+    <dd>
+     <a href="http://www.w3.org/ns/prov#hadMember" target="_blank" title="http://www.w3.org/ns/prov#hadMember">had Member</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+    <dt>has domain</dt>
+    <dd>
+     <a href="#Container" title="https://w3id.org/cmod/ould#Container">Container</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="#UpdatableEntity" title="https://w3id.org/cmod/ould#UpdatableEntity">Updatable Entity</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>is inverse of</dt>
+    <dd>
+     <a href="#isContainedIn" title="https://w3id.org/cmod/ould#isContainedIn">is contained in</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="hasAffectedLinkedData">
+  <h3>has affected linked data<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/cmod/ould#hasAffectedLinkedData</p>
+  <div class="comment">
+   <span class="markdown">Identifies the LinkedData individual whose file location or content delta is described by this UpdateActivity. SHACL: at most one value (sh:maxCount 1); if asserted, the LinkedData must use ould:hasChronologyEntry to an ould:Update generated by this activity (prov:generated); if ould:hasNewOfflineData or ould:hasNewOnlineData is asserted, values must match the affected LinkedData. Use when asserting location deltas or when introducing a new LinkedData version with hash-only deltas on the activity. File order along the update chain is not required and does not use this property.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>has domain</dt>
+    <dd>
+     <a href="#UpdateActivity" title="https://w3id.org/cmod/ould#UpdateActivity">Update Activity</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="#LinkedData" title="https://w3id.org/cmod/ould#LinkedData">Linked Data</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>is inverse of</dt>
+    <dd>
+     <a href="#isAffectedLinkedDataOf" title="https://w3id.org/cmod/ould#isAffectedLinkedDataOf">is affected linked data of</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="hasChild">
+  <h3>has child<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/cmod/ould#hasChild</p>
+  <div class="comment">
+   <span class="markdown">Hierarchy: child part (mapped to dct:hasPart).</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>has super-properties</dt>
+    <dd>
+     <a href="http://purl.org/dc/terms/hasPart" target="_blank" title="http://purl.org/dc/terms/hasPart">Has Part</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+    <dt>has domain</dt>
+    <dd>
+     <a href="#UpdatableEntity" title="https://w3id.org/cmod/ould#UpdatableEntity">Updatable Entity</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="#UpdatableEntity" title="https://w3id.org/cmod/ould#UpdatableEntity">Updatable Entity</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>is inverse of</dt>
+    <dd>
+     <a href="#hasParent" title="https://w3id.org/cmod/ould#hasParent">has parent</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="hasChronologyEntry">
+  <h3>has chronology entry<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/cmod/ould#hasChronologyEntry</p>
+  <div class="comment">
+   <span class="markdown">Relates an updatable entity (component/model/file) to a temporal entity that represents an entry in its chronology (phase/process/transition, instant/interval). For ould:LinkedData individuals, SHACL requires exactly one ould:hasChronologyEntry pointing to the ould:Update that introduces that file snapshot (not merely an OCP/OCCP phase instant).</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>has domain</dt>
+    <dd>
+     <a href="#UpdatableEntity" title="https://w3id.org/cmod/ould#UpdatableEntity">Updatable Entity</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="http://www.w3.org/2006/time#TemporalEntity" target="_blank" title="http://www.w3.org/2006/time#TemporalEntity">Temporal entity</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>is inverse of</dt>
+    <dd>
+     <a href="#isChronologyEntryOf" title="https://w3id.org/cmod/ould#isChronologyEntryOf">is chronology entry of</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="hasLinkedData">
+  <h3>has linked data<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/cmod/ould#hasLinkedData</p>
+  <div class="comment">
+   <span class="markdown">Link an updatable entity to a Linked Data file/object. SHACL constraint: If asserted, each object must be an ould:LinkedData individual (UpdatableEntityShape).</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>has super-properties</dt>
+    <dd>
+     <a href="http://purl.org/dc/terms/relation" target="_blank" title="http://purl.org/dc/terms/relation">Relation</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+    <dt>has domain</dt>
+    <dd>
+     <a href="#UpdatableEntity" title="https://w3id.org/cmod/ould#UpdatableEntity">Updatable Entity</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="#LinkedData" title="https://w3id.org/cmod/ould#LinkedData">Linked Data</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="hasParent">
+  <h3>has parent<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/cmod/ould#hasParent</p>
+  <div class="comment">
+   <span class="markdown">Hierarchy: parent part (mapped to dct:isPartOf).</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>has super-properties</dt>
+    <dd>
+     <a href="http://purl.org/dc/terms/isPartOf" target="_blank" title="http://purl.org/dc/terms/isPartOf">Is Part Of</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+    <dt>has domain</dt>
+    <dd>
+     <a href="#UpdatableEntity" title="https://w3id.org/cmod/ould#UpdatableEntity">Updatable Entity</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="#UpdatableEntity" title="https://w3id.org/cmod/ould#UpdatableEntity">Updatable Entity</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>is inverse of</dt>
+    <dd>
+     <a href="#hasChild" title="https://w3id.org/cmod/ould#hasChild">has child</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="hasPredecessor">
+  <h3>has predecessor<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/cmod/ould#hasPredecessor</p>
+  <div class="comment">
+   <span class="markdown">Direct link to the immediately preceding Update event in the chain. Not transitive. All earlier Updates are reached via the property path ould:hasPredecessor+ or, with an OWL reasoner, via ould:hasPredecessorTransitive. SHACL constraints: (1) Must be an ould:Update and must not overlap with successors. (2) A predecessor Update must have an earlier update timestamp (time:inXSDDateTime) than this Update. (3) An Update must not be its own predecessor (closed chain).</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>has super-properties</dt>
+    <dd>
+     <a href="#hasPredecessorTransitive" title="https://w3id.org/cmod/ould#hasPredecessorTransitive">has predecessor (transitive)</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+    <dt>has domain</dt>
+    <dd>
+     <a href="#Update" title="https://w3id.org/cmod/ould#Update">Update</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="#Update" title="https://w3id.org/cmod/ould#Update">Update</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>is inverse of</dt>
+    <dd>
+     <a href="#hasSuccessor" title="https://w3id.org/cmod/ould#hasSuccessor">has successor</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="hasPredecessorTransitive">
+  <h3>has predecessor (transitive)<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/cmod/ould#hasPredecessorTransitive</p>
+  <div class="comment">
+   <span class="markdown">Transitive super-property of ould:hasPredecessor. Links an Update to every earlier Update of the same chain. Intended for OWL reasoners. Data should assert only ould:hasPredecessor. Without a reasoner use the property path ould:hasPredecessor+.</span>
+  </div>
+  <div class="description">
+   <p><strong>has characteristics: </strong> transitive</p>
+   <dl>
+    <dt>has sub-properties</dt>
+    <dd>
+     <a href="#hasPredecessor" title="https://w3id.org/cmod/ould#hasPredecessor">has predecessor</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+    <dt>has domain</dt>
+    <dd>
+     <a href="#Update" title="https://w3id.org/cmod/ould#Update">Update</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="#Update" title="https://w3id.org/cmod/ould#Update">Update</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>is inverse of</dt>
+    <dd>
+     <a href="#hasSuccessorTransitive" title="https://w3id.org/cmod/ould#hasSuccessorTransitive">has successor (transitive)</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="hasSuccessor">
+  <h3>has successor<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/cmod/ould#hasSuccessor</p>
+  <div class="comment">
+   <span class="markdown">Direct link to the immediately following Update event in the chain. Not transitive. All later Updates are reached via the property path ould:hasSuccessor+ or, with an OWL reasoner, via ould:hasSuccessorTransitive. SHACL constraints: (1) Must be an ould:Update. (2) A closed chain along ould:hasSuccessor, including a self-loop and any longer closed chain, is a Violation.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>has super-properties</dt>
+    <dd>
+     <a href="#hasSuccessorTransitive" title="https://w3id.org/cmod/ould#hasSuccessorTransitive">has successor (transitive)</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+    <dt>has domain</dt>
+    <dd>
+     <a href="#Update" title="https://w3id.org/cmod/ould#Update">Update</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="#Update" title="https://w3id.org/cmod/ould#Update">Update</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>is inverse of</dt>
+    <dd>
+     <a href="#hasPredecessor" title="https://w3id.org/cmod/ould#hasPredecessor">has predecessor</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="hasSuccessorTransitive">
+  <h3>has successor (transitive)<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/cmod/ould#hasSuccessorTransitive</p>
+  <div class="comment">
+   <span class="markdown">Transitive super-property of ould:hasSuccessor. Links an Update to every later Update of the same chain. Intended for OWL reasoners. Data should assert only ould:hasSuccessor. Without a reasoner use the property path ould:hasSuccessor+.</span>
+  </div>
+  <div class="description">
+   <p><strong>has characteristics: </strong> transitive</p>
+   <dl>
+    <dt>has sub-properties</dt>
+    <dd>
+     <a href="#hasSuccessor" title="https://w3id.org/cmod/ould#hasSuccessor">has successor</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+    <dt>has domain</dt>
+    <dd>
+     <a href="#Update" title="https://w3id.org/cmod/ould#Update">Update</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="#Update" title="https://w3id.org/cmod/ould#Update">Update</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>is inverse of</dt>
+    <dd>
+     <a href="#hasPredecessorTransitive" title="https://w3id.org/cmod/ould#hasPredecessorTransitive">has predecessor (transitive)</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="hasUpdatableEntity">
+  <h3>has updatable entity<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/cmod/ould#hasUpdatableEntity</p>
+  <div class="comment">
+   <span class="markdown">Inverse convenience link from an Update event to the (logical) UpdatableEntity it concerns. SHACL constraint: Each ould:Update must reference exactly one ould:UpdatableEntity via ould:hasUpdatableEntity.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>has domain</dt>
+    <dd>
+     <a href="#Update" title="https://w3id.org/cmod/ould#Update">Update</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="#UpdatableEntity" title="https://w3id.org/cmod/ould#UpdatableEntity">Updatable Entity</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>is inverse of</dt>
+    <dd>
+     <a href="#hasUpdate" title="https://w3id.org/cmod/ould#hasUpdate">has update</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="hasUpdate">
+  <h3>has update<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/cmod/ould#hasUpdate</p>
+  <div class="comment">
+   <span class="markdown">Convenience link from an UpdatableEntity to an Update event. The event is generated by an UpdateActivity. SHACL constraint: If asserted, must point to an ould:Update event.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>has domain</dt>
+    <dd>
+     <a href="#UpdatableEntity" title="https://w3id.org/cmod/ould#UpdatableEntity">Updatable Entity</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="#Update" title="https://w3id.org/cmod/ould#Update">Update</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>is inverse of</dt>
+    <dd>
+     <a href="#hasUpdatableEntity" title="https://w3id.org/cmod/ould#hasUpdatableEntity">has updatable entity</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="hasUpdateChain">
+  <h3>has update chain<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/cmod/ould#hasUpdateChain</p>
+  <div class="comment">
+   <span class="markdown">Attach an UpdateChain to an UpdatableEntity. SHACL constraint: Must point to an ould:UpdateChain.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>has domain</dt>
+    <dd>
+     <a href="#UpdatableEntity" title="https://w3id.org/cmod/ould#UpdatableEntity">Updatable Entity</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="#UpdateChain" title="https://w3id.org/cmod/ould#UpdateChain">Update Chain</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="hasUpdateChainElement">
+  <h3>has update chain element<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/cmod/ould#hasUpdateChainElement</p>
+  <div class="comment">
+   <span class="markdown">Membership: an UpdateChain has an Update event as member (subproperty of prov:hadMember). SHACL constraint: All chain elements must be ould:Update events.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>has super-properties</dt>
+    <dd>
+     <a href="http://www.w3.org/ns/prov#hadMember" target="_blank" title="http://www.w3.org/ns/prov#hadMember">had Member</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+    <dt>has domain</dt>
+    <dd>
+     <a href="#UpdateChain" title="https://w3id.org/cmod/ould#UpdateChain">Update Chain</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="#Update" title="https://w3id.org/cmod/ould#Update">Update</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>is inverse of</dt>
+    <dd>
+     <a href="#isUpdateChainElementOf" title="https://w3id.org/cmod/ould#isUpdateChainElementOf">is update chain element of</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="hasUpdatedEvent">
+  <h3>has updated event<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/cmod/ould#hasUpdatedEvent</p>
+  <div class="comment">
+   <span class="markdown">Links the update activity to the lifecycle temporal entity it concerns. This is the OCP/OCCP instant the documented building state refers to, or the phase interval if no matching instant exists, or a temporal entity whose time value the activity corrects. Several update activities may point to the same temporal entity. The building time stays on the instant (ocp:hasActualTime or ocp:hasEstimatedTime). The update time is time:inXSDDateTime on the generated ould:Update. SHACL constraint: If present, must point to a time:TemporalEntity.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>has domain</dt>
+    <dd>
+     <a href="#UpdateActivity" title="https://w3id.org/cmod/ould#UpdateActivity">Update Activity</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="http://www.w3.org/2006/time#TemporalEntity" target="_blank" title="http://www.w3.org/2006/time#TemporalEntity">Temporal entity</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>is inverse of</dt>
+    <dd>
+     <a href="#isUpdated" title="https://w3id.org/cmod/ould#isUpdated">is updated</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="isAffectedLinkedDataOf">
+  <h3>is affected linked data of<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/cmod/ould#isAffectedLinkedDataOf</p>
+  <div class="comment">
+   <span class="markdown">Inverse relation: this LinkedData is the one whose location/content delta is described by the UpdateActivity.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>has domain</dt>
+    <dd>
+     <a href="#LinkedData" title="https://w3id.org/cmod/ould#LinkedData">Linked Data</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="#UpdateActivity" title="https://w3id.org/cmod/ould#UpdateActivity">Update Activity</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>is inverse of</dt>
+    <dd>
+     <a href="#hasAffectedLinkedData" title="https://w3id.org/cmod/ould#hasAffectedLinkedData">has affected linked data</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="isChronologyEntryOf">
+  <h3>is chronology entry of<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/cmod/ould#isChronologyEntryOf</p>
+  <div class="comment">
+   <span class="markdown">Inverse bridge: lifecycle entry points back to the updatable entity it qualifies.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>has domain</dt>
+    <dd>
+     <a href="http://www.w3.org/2006/time#TemporalEntity" target="_blank" title="http://www.w3.org/2006/time#TemporalEntity">Temporal entity</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="#UpdatableEntity" title="https://w3id.org/cmod/ould#UpdatableEntity">Updatable Entity</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>is inverse of</dt>
+    <dd>
+     <a href="#hasChronologyEntry" title="https://w3id.org/cmod/ould#hasChronologyEntry">has chronology entry</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="isContainedIn">
+  <h3>is contained in<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/cmod/ould#isContainedIn</p>
+  <div class="comment">
+   <span class="markdown">Updatable entity is contained in the container (collection membership).</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>has domain</dt>
+    <dd>
+     <a href="#UpdatableEntity" title="https://w3id.org/cmod/ould#UpdatableEntity">Updatable Entity</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="#Container" title="https://w3id.org/cmod/ould#Container">Container</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>is inverse of</dt>
+    <dd>
+     <a href="#contains" title="https://w3id.org/cmod/ould#contains">contains</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="isUpdateChainElementOf">
+  <h3>is update chain element of<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/cmod/ould#isUpdateChainElementOf</p>
+  <div class="comment">
+   <span class="markdown">Inverse membership: an Update event belongs to an UpdateChain. SHACL constraint: Each ould:Update must belong to exactly one ould:UpdateChain via ould:isUpdateChainElementOf.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>has domain</dt>
+    <dd>
+     <a href="#Update" title="https://w3id.org/cmod/ould#Update">Update</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="#UpdateChain" title="https://w3id.org/cmod/ould#UpdateChain">Update Chain</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>is inverse of</dt>
+    <dd>
+     <a href="#hasUpdateChainElement" title="https://w3id.org/cmod/ould#hasUpdateChainElement">has update chain element</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="isUpdated">
+  <h3>is updated<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/cmod/ould#isUpdated</p>
+  <div class="comment">
+   <span class="markdown">A lifecycle temporal entity is referenced or updated by the given update activity (inverse of ould:hasUpdatedEvent).</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>has domain</dt>
+    <dd>
+     <a href="http://www.w3.org/2006/time#TemporalEntity" target="_blank" title="http://www.w3.org/2006/time#TemporalEntity">Temporal entity</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="#UpdateActivity" title="https://w3id.org/cmod/ould#UpdateActivity">Update Activity</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>is inverse of</dt>
+    <dd>
+     <a href="#hasUpdatedEvent" title="https://w3id.org/cmod/ould#hasUpdatedEvent">has updated event</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="replacesUpdate">
+  <h3>replaces update<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/cmod/ould#replacesUpdate</p>
+  <div class="comment">
+   <span class="markdown">Links a replacement activity to the Update event it replaces. SHACL constraints: (1) Exactly one replaced ould:Update is required on UpdateReplacementActivity. (2) Violation: only the last Update of a chain can be replaced, so the replaced Update must not have any successor except the new ould:Update generated by the same UpdateReplacementActivity via prov:generated. (3) Violation: each generated Update must follow the replaced Update via ould:hasPredecessor, and both Updates must belong to the same UpdateChain and the same UpdatableEntity.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>has domain</dt>
+    <dd>
+     <a href="#UpdateReplacementActivity" title="https://w3id.org/cmod/ould#UpdateReplacementActivity">Update Replacement Activity</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="#Update" title="https://w3id.org/cmod/ould#Update">Update</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+</div><div xmlns="" xmlns:widoco="https://w3id.org/widoco/vocab#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="dataproperties">
+ <h3 id="dataproperties-headline" class="list">Data Properties</h3>
+ <ul class="hlist">
+
+  <li><a href="#entryTime" title="https://w3id.org/cmod/ould#entryTime">entry time</a></li>
+  <li><a href="#hasDataLocation" title="https://w3id.org/cmod/ould#hasDataLocation">has data location</a></li>
+  <li><a href="#hasHash" title="https://w3id.org/cmod/ould#hasHash">has hash</a></li>
+  <li><a href="#hasIFCModelID" title="https://w3id.org/cmod/ould#hasIFCModelID">has IFC GlobalId</a></li>
+  <li><a href="#hasNewDataLocation" title="https://w3id.org/cmod/ould#hasNewDataLocation">has new data location</a></li>
+  <li><a href="#hasNewIFCModelID" title="https://w3id.org/cmod/ould#hasNewIFCModelID">has new GlobalId</a></li>
+  <li><a href="#hasNewHash" title="https://w3id.org/cmod/ould#hasNewHash">has new hash</a></li>
+  <li><a href="#hasNewOfflineData" title="https://w3id.org/cmod/ould#hasNewOfflineData">has new offline data</a></li>
+  <li><a href="#hasNewOnlineData" title="https://w3id.org/cmod/ould#hasNewOnlineData">has new online data</a></li>
+  <li><a href="#hasOfflineData" title="https://w3id.org/cmod/ould#hasOfflineData">has offline data</a></li>
+  <li><a href="#hasOnlineData" title="https://w3id.org/cmod/ould#hasOnlineData">has online data</a></li>
+  <li><a href="#hasPreviousDataLocation" title="https://w3id.org/cmod/ould#hasPreviousDataLocation">has previous data location</a></li>
+  <li><a href="#hasPreviousIFCModelID" title="https://w3id.org/cmod/ould#hasPreviousIFCModelID">has previous GlobalId</a></li>
+  <li><a href="#hasPreviousHash" title="https://w3id.org/cmod/ould#hasPreviousHash">has previous hash</a></li>
+  <li><a href="#hasPreviousOfflineData" title="https://w3id.org/cmod/ould#hasPreviousOfflineData">has previous offline data</a></li>
+  <li><a href="#hasPreviousOnlineData" title="https://w3id.org/cmod/ould#hasPreviousOnlineData">has previous online data</a></li>
+
+ </ul>
+
+ <div class="entity" id="entryTime">
+  <h3>entry time<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/cmod/ould#entryTime</p>
+  <div class="comment">
+   <span class="markdown">Convenience timestamp with time zone (e.g. 2025-03-01T08:00:00Z) on the Update event; prefer time:inXSDDateTime. When present, ould:EntryAndActivityTimeFormatShape requires xsd:dateTime in UTC with a trailing Z. +00:00 and -00:00 are the same UTC form. ocp:hasActualTime, ocp:hasEstimatedTime, time:inXSDDateTime and prov:generatedAtTime are checked by the OCP time format shape, not here.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>has domain</dt>
+    <dd>
+     <a href="#Update" title="https://w3id.org/cmod/ould#Update">Update</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#dateTime" target="_blank" title="http://www.w3.org/2001/XMLSchema#dateTime">date Time</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="hasDataLocation">
+  <h3>has data location<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/cmod/ould#hasDataLocation</p>
+  <div class="comment">
+   <span class="markdown">Generic data location for the linked data (URI or local path).</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>has sub-properties</dt>
+    <dd>
+     <a href="#hasOfflineData" title="https://w3id.org/cmod/ould#hasOfflineData">has offline data</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#hasOnlineData" title="https://w3id.org/cmod/ould#hasOnlineData">has online data</a> <sup class="type-dp" title="data property">dp</sup>
+    </dd>
+    <dt>has domain</dt>
+    <dd>
+     <a href="#LinkedData" title="https://w3id.org/cmod/ould#LinkedData">Linked Data</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="http://www.w3.org/2000/01/rdf-schema#Literal" target="_blank" title="http://www.w3.org/2000/01/rdf-schema#Literal">Literal</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="hasHash">
+  <h3>has hash<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/cmod/ould#hasHash</p>
+  <div class="comment">
+   <span class="markdown">Current content hash of this updatable entity's latest state. At most one current hash. Older hashes stay on the update activity as ould:hasPreviousHash and ould:hasNewHash. SHACL constraint: at most one string.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>has domain</dt>
+    <dd>
+     <a href="#UpdatableEntity" title="https://w3id.org/cmod/ould#UpdatableEntity">Updatable Entity</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#string" target="_blank" title="http://www.w3.org/2001/XMLSchema#string">string</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="hasIFCModelID">
+  <h3>has IFC GlobalId<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/cmod/ould#hasIFCModelID</p>
+  <div class="comment">
+   <span class="markdown">IFC GlobalId of this updatable entity in its newest update state, i.e. the IfcGloballyUniqueId carried by the newest update of the entity's update chain. At most one current GlobalId. Older values stay on the update activity as ould:hasPreviousIFCModelID and ould:hasNewIFCModelID. The local name hasIFCModelID is kept. The value is the GlobalId of the entity, not a separate model identifier. A changed GlobalId of the same component is recorded on the UpdateActivity. An exchanged component is a new ould:UpdatableEntity with its own chain, not a new GlobalId of the old entity. SHACL constraint: at most one string.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>has domain</dt>
+    <dd>
+     <a href="#UpdatableEntity" title="https://w3id.org/cmod/ould#UpdatableEntity">Updatable Entity</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#string" target="_blank" title="http://www.w3.org/2001/XMLSchema#string">string</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="hasNewDataLocation">
+  <h3>has new data location<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/cmod/ould#hasNewDataLocation</p>
+  <div class="comment">
+   <span class="markdown">New data location produced by the update activity. Generic superproperty for new online/offline location values. SHACL: together with ould:hasPreviousDataLocation and the specific online/offline delta properties, any asserted LinkedData location delta triggers the rule that exactly one ould:hasAffectedLinkedData must be present (UpdateActivityShape SPARQL union over location-delta paths).</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>has sub-properties</dt>
+    <dd>
+     <a href="#hasNewOfflineData" title="https://w3id.org/cmod/ould#hasNewOfflineData">has new offline data</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#hasNewOnlineData" title="https://w3id.org/cmod/ould#hasNewOnlineData">has new online data</a> <sup class="type-dp" title="data property">dp</sup>
+    </dd>
+    <dt>has domain</dt>
+    <dd>
+     <a href="#UpdateActivity" title="https://w3id.org/cmod/ould#UpdateActivity">Update Activity</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="http://www.w3.org/2000/01/rdf-schema#Literal" target="_blank" title="http://www.w3.org/2000/01/rdf-schema#Literal">Literal</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="hasNewIFCModelID">
+  <h3>has new GlobalId<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/cmod/ould#hasNewIFCModelID</p>
+  <div class="comment">
+   <span class="markdown">New IFC identifier produced by the update activity (delta). SHACL constraint: If ould:hasPreviousIFCModelID is provided, ould:hasNewIFCModelID must be provided and must differ.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>has domain</dt>
+    <dd>
+     <a href="#UpdateActivity" title="https://w3id.org/cmod/ould#UpdateActivity">Update Activity</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#string" target="_blank" title="http://www.w3.org/2001/XMLSchema#string">string</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="hasNewHash">
+  <h3>has new hash<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/cmod/ould#hasNewHash</p>
+  <div class="comment">
+   <span class="markdown">New hash produced by the update activity (delta). SHACL constraint: If ould:hasPreviousHash is provided, ould:hasNewHash must be provided and must differ.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>has domain</dt>
+    <dd>
+     <a href="#UpdateActivity" title="https://w3id.org/cmod/ould#UpdateActivity">Update Activity</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#string" target="_blank" title="http://www.w3.org/2001/XMLSchema#string">string</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="hasNewOfflineData">
+  <h3>has new offline data<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/cmod/ould#hasNewOfflineData</p>
+  <div class="comment">
+   <span class="markdown">New offline/local path produced by the update activity.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>has super-properties</dt>
+    <dd>
+     <a href="#hasNewDataLocation" title="https://w3id.org/cmod/ould#hasNewDataLocation">has new data location</a> <sup class="type-dp" title="data property">dp</sup>
+    </dd>
+    <dt>has domain</dt>
+    <dd>
+     <a href="#UpdateActivity" title="https://w3id.org/cmod/ould#UpdateActivity">Update Activity</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#string" target="_blank" title="http://www.w3.org/2001/XMLSchema#string">string</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="hasNewOnlineData">
+  <h3>has new online data<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/cmod/ould#hasNewOnlineData</p>
+  <div class="comment">
+   <span class="markdown">New online URL produced by the update activity.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>has super-properties</dt>
+    <dd>
+     <a href="#hasNewDataLocation" title="https://w3id.org/cmod/ould#hasNewDataLocation">has new data location</a> <sup class="type-dp" title="data property">dp</sup>
+    </dd>
+    <dt>has domain</dt>
+    <dd>
+     <a href="#UpdateActivity" title="https://w3id.org/cmod/ould#UpdateActivity">Update Activity</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#anyURI" target="_blank" title="http://www.w3.org/2001/XMLSchema#anyURI">any U R I</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="hasOfflineData">
+  <h3>has offline data<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/cmod/ould#hasOfflineData</p>
+  <div class="comment">
+   <span class="markdown">Offline/local path for the linked data (subproperty of hasDataLocation). SHACL constraints: (1) Must provide at least one location (either ould:hasOnlineData or ould:hasOfflineData). (2) If present, must be a string (e.g., file path).</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>has super-properties</dt>
+    <dd>
+     <a href="#hasDataLocation" title="https://w3id.org/cmod/ould#hasDataLocation">has data location</a> <sup class="type-dp" title="data property">dp</sup>
+    </dd>
+    <dt>has domain</dt>
+    <dd>
+     <a href="#LinkedData" title="https://w3id.org/cmod/ould#LinkedData">Linked Data</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#string" target="_blank" title="http://www.w3.org/2001/XMLSchema#string">string</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="hasOnlineData">
+  <h3>has online data<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/cmod/ould#hasOnlineData</p>
+  <div class="comment">
+   <span class="markdown">Online URL for the linked data (subproperty of hasDataLocation). SHACL constraints: (1) Must provide at least one location (either ould:hasOnlineData or ould:hasOfflineData). (2) If present, must be an anyURI.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>has super-properties</dt>
+    <dd>
+     <a href="#hasDataLocation" title="https://w3id.org/cmod/ould#hasDataLocation">has data location</a> <sup class="type-dp" title="data property">dp</sup>
+    </dd>
+    <dt>has domain</dt>
+    <dd>
+     <a href="#LinkedData" title="https://w3id.org/cmod/ould#LinkedData">Linked Data</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#anyURI" target="_blank" title="http://www.w3.org/2001/XMLSchema#anyURI">any U R I</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="hasPreviousDataLocation">
+  <h3>has previous data location<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/cmod/ould#hasPreviousDataLocation</p>
+  <div class="comment">
+   <span class="markdown">Previous data location observed by the update activity. Generic superproperty for previous online/offline location values. SHACL: together with ould:hasNewDataLocation and the specific online/offline delta properties, any asserted LinkedData location delta triggers the rule that exactly one ould:hasAffectedLinkedData must be present (UpdateActivityShape SPARQL union over location-delta paths).</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>has sub-properties</dt>
+    <dd>
+     <a href="#hasPreviousOfflineData" title="https://w3id.org/cmod/ould#hasPreviousOfflineData">has previous offline data</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#hasPreviousOnlineData" title="https://w3id.org/cmod/ould#hasPreviousOnlineData">has previous online data</a> <sup class="type-dp" title="data property">dp</sup>
+    </dd>
+    <dt>has domain</dt>
+    <dd>
+     <a href="#UpdateActivity" title="https://w3id.org/cmod/ould#UpdateActivity">Update Activity</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="http://www.w3.org/2000/01/rdf-schema#Literal" target="_blank" title="http://www.w3.org/2000/01/rdf-schema#Literal">Literal</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="hasPreviousIFCModelID">
+  <h3>has previous GlobalId<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/cmod/ould#hasPreviousIFCModelID</p>
+  <div class="comment">
+   <span class="markdown">Old IFC identifier observed by the update activity (delta). SHACL constraint: If ould:hasPreviousIFCModelID is provided, ould:hasNewIFCModelID must be provided and must differ.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>has domain</dt>
+    <dd>
+     <a href="#UpdateActivity" title="https://w3id.org/cmod/ould#UpdateActivity">Update Activity</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#string" target="_blank" title="http://www.w3.org/2001/XMLSchema#string">string</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="hasPreviousHash">
+  <h3>has previous hash<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/cmod/ould#hasPreviousHash</p>
+  <div class="comment">
+   <span class="markdown">Old hash observed by the update activity (delta). SHACL constraint: If ould:hasPreviousHash is provided, ould:hasNewHash must be provided and must differ.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>has domain</dt>
+    <dd>
+     <a href="#UpdateActivity" title="https://w3id.org/cmod/ould#UpdateActivity">Update Activity</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#string" target="_blank" title="http://www.w3.org/2001/XMLSchema#string">string</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="hasPreviousOfflineData">
+  <h3>has previous offline data<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/cmod/ould#hasPreviousOfflineData</p>
+  <div class="comment">
+   <span class="markdown">Previous offline/local path observed by the update activity.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>has super-properties</dt>
+    <dd>
+     <a href="#hasPreviousDataLocation" title="https://w3id.org/cmod/ould#hasPreviousDataLocation">has previous data location</a> <sup class="type-dp" title="data property">dp</sup>
+    </dd>
+    <dt>has domain</dt>
+    <dd>
+     <a href="#UpdateActivity" title="https://w3id.org/cmod/ould#UpdateActivity">Update Activity</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#string" target="_blank" title="http://www.w3.org/2001/XMLSchema#string">string</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="hasPreviousOnlineData">
+  <h3>has previous online data<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/cmod/ould#hasPreviousOnlineData</p>
+  <div class="comment">
+   <span class="markdown">Previous online URL observed by the update activity.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>has super-properties</dt>
+    <dd>
+     <a href="#hasPreviousDataLocation" title="https://w3id.org/cmod/ould#hasPreviousDataLocation">has previous data location</a> <sup class="type-dp" title="data property">dp</sup>
+    </dd>
+    <dt>has domain</dt>
+    <dd>
+     <a href="#UpdateActivity" title="https://w3id.org/cmod/ould#UpdateActivity">Update Activity</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>has range</dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#anyURI" target="_blank" title="http://www.w3.org/2001/XMLSchema#anyURI">any U R I</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+
+</div><div xmlns="" xmlns:widoco="https://w3id.org/widoco/vocab#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="namedindividuals">
+ <h3 id="namedindividuals" class="list">Named Individuals</h3>
+ <ul class="hlist">
+
+  <li><a href="#https://w3id.org/cmod/ould" title="https://w3id.org/cmod/ould"> <span>OULD – Ontology for Updates and Linked Data</span> </a></li>
+
+ </ul>
+
+ <div class="entity" id="https://w3id.org/cmod/ould">
+  <h3>OULD – Ontology for Updates and Linked Data<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/cmod/ould</p>
+  <dl class="description">
+   <dt>has facts</dt>
+   <dd>
+    <a href="http://purl.org/dc/terms/issued" target="_blank" title="http://purl.org/dc/terms/issued">Date Issued</a> <sup class="type-dp" title="data property">dp</sup> <span class="literal">"2026-10-01"^^<a href="http://www.w3.org/2001/XMLSchema#date" target="_blank" title="http://www.w3.org/2001/XMLSchema#date">date</a> </span>
+   </dd>
+   <dd>
+    <a href="http://purl.org/dc/terms/title" target="_blank" title="http://purl.org/dc/terms/title">Title</a> <sup class="type-dp" title="data property">dp</sup> <span class="literal">"OULD – Ontology for Updates and Linked Data"@en</span>
+   </dd>
+  </dl>
+ </div>
+
+</div><div id="legend">
+<h2>Legend <span class="backlink"> back to <a href="#toc">ToC</a></span></h2>
+<div   class="entity">
+<sup class="type-c" title="Classes">c</sup>: Classes <br/>
+<sup class="type-op" title="Object Properties">op</sup>: Object Properties <br/>
+<sup class="type-dp" title="Data Properties">dp</sup>: Data Properties <br/>
+<sup class="type-ni" title="Named Individuals">ni</sup>: Named Individuals <br/>
+<sup class="type-ep" title="External Properties">ep</sup>: External Properties
+</div>
+</div>
+</div>
+
+<!--REFERENCES SECTION-->
+  <div id="references">
+<h2 id="ref" class="list">References <span class="backlink"> back to <a href="#toc">ToC</a></span></h2>
+<span class="markdown">
+Add your references here. It is recommended to have them as a list.</span>
+
+</div>
+<div id="acknowledgments">
+<h2 id="ack" class="list">Acknowledgments <span class="backlink"> back to <a href="#toc">ToC</a></span></h2>
+<p>
+The authors would like to thank <a href="http://www.essepuntato.it/">Silvio Peroni</a> for developing <a href="http://www.essepuntato.it/lode">LODE</a>, a Live OWL Documentation Environment, which is used for representing the Cross Referencing Section of this document and <a href="https://w3id.org/people/dgarijo">Daniel Garijo</a> for developing <a href="https://github.com/dgarijo/Widoco">Widoco</a>, the program used to create the template used in this documentation.</p>
+</div>
+
+</div>
+</body>
+</html>

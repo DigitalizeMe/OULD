@@ -1,0 +1,8 @@
+@prefix ould: <https://w3id.org/cmod/ould#> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix : <http://example.org/nachweis#> .
+
+:Entity a ould:UpdatableEntity ; ould:hasUpdateChain :Chain .
+:Chain a ould:UpdateChain ; ould:hasUpdateChainElement :U .
+:U a ould:Update , time:Instant ; time:inXSDDateTime "2024-02-01T00:00:00Z"^^xsd:dateTime .

@@ -1,0 +1,10 @@
+PREFIX ould: <https://w3id.org/cmod/ould#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+
+# List LinkedData resources with generic and specific locations.
+SELECT ?ld ?generic ?offline WHERE {
+  ?ld a ould:LinkedData .
+  OPTIONAL { ?ld ould:hasDataLocation ?generic }
+  OPTIONAL { ?ld ould:hasOfflineData ?offline }
+}
+

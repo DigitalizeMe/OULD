@@ -1,0 +1,447 @@
+@prefix owl:   <http://www.w3.org/2002/07/owl#> .
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix prov:  <http://www.w3.org/ns/prov#> .
+@prefix dct:   <http://purl.org/dc/terms/> .
+@prefix geo:   <http://www.opengis.net/ont/geosparql#> .
+@prefix vann:  <http://purl.org/vocab/vann/> .
+@prefix foaf:  <http://xmlns.com/foaf/0.1/> .
+
+@prefix ocp:   <https://w3id.org/cmod/ocp#> .
+@prefix occp:  <https://w3id.org/cmod/occp#> .
+@prefix ould:  <https://w3id.org/cmod/ould#> .
+@prefix amo:    <https://w3id.org/cmod/amo#> .
+
+<https://w3id.org/cmod/amo/shapes> rdf:type owl:Ontology ;
+    rdfs:label "AMO SHACL shapes"@en ;
+    rdfs:comment """SHACL shapes for the Area Model Ontology (AMO). This graph is a validation artefact. It is not part of the AMO vocabulary. Load it separately from https://w3id.org/cmod/amo. Node shape IRIs use the term namespace with the amo prefix and names such as amo:AreaShape. The shapes check Area and Anchor structure and CRS. They check optional area lifecycle against ocp:Lifecycle. They check geometry WKT and spatial scope of root UpdatableEntities. They check physical presence exclusivity with reference to OCP and OCCP time properties. They check WKT CRS consistency. They check non empty IFC references. They check anchor line LINESTRING geometry."""@en ;
+    dct:title "AMO SHACL shapes"@en ;
+    dct:description """SHACL shapes for the Area Model Ontology (AMO). This graph is a validation artefact. It is not part of the AMO vocabulary. Load it separately from https://w3id.org/cmod/amo. Node shape IRIs use the term namespace with the amo prefix and names such as amo:AreaShape."""@en ;
+    dct:creator [
+        a foaf:Person ;
+        foaf:name "Albrecht Vaatz" ;
+        foaf:homepage <https://orcid.org/0009-0008-9255-2107> ;
+        foaf:mbox <mailto:albrecht.vaatz@mailbox.tu-dresden.de>
+    ] ;
+    dct:created "2026-10-27"^^xsd:date ;
+    dct:issued "2026-10-27"^^xsd:date ;
+    dct:modified "2026-10-27"^^xsd:date ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    owl:versionInfo "1.0" ;
+    owl:versionIRI <https://w3id.org/cmod/amo/shapes/1.0> ;
+    vann:preferredNamespacePrefix "amo" ;
+    vann:preferredNamespaceUri "https://w3id.org/cmod/amo#" ;
+    rdfs:seeAlso <https://w3id.org/cmod/amo> .
+
+#################################################################
+# 1) AREA SHAPE — Area must have at least one Anchor and a CRS
+#################################################################
+
+amo:AreaShape a sh:NodeShape ;
+  sh:targetClass amo:Area ;
+  sh:message "Area must have at least one Anchor and a coordinate reference system (CRS or CRS code)."@en ;
+
+  sh:property [
+    sh:path amo:hasAnchor ;
+    sh:class amo:Anchor ;
+    sh:minCount 1 ;
+    sh:message "Area must have at least one amo:hasAnchor link to an amo:Anchor."@en ;
+  ] ;
+
+  sh:or (
+    [ sh:property [
+        sh:path amo:hasCRS ;
+        sh:minCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:message "Area or Anchor must provide amo:hasCRS or amo:hasCRSCode."@en ;
+      ]
+    ]
+    [ sh:property [
+        sh:path amo:hasCRSCode ;
+        sh:minCount 1 ;
+        sh:datatype xsd:string ;
+        sh:message "Area or Anchor must provide amo:hasCRS or amo:hasCRSCode."@en ;
+      ]
+    ]
+  ) ;
+
+  sh:property [
+    sh:path amo:hasBoundary ;
+    sh:class geo:Geometry ;
+    sh:minCount 0 ;
+    sh:message "If amo:hasBoundary is present, it must point to a geo:Geometry node with geo:asWKT."@en ;
+  ] ;
+
+  sh:property [
+    sh:path amo:hasCRS ;
+    sh:nodeKind sh:IRI ;
+    sh:minCount 0 ;
+    sh:message "amo:hasCRS must be an IRI."@en ;
+  ] .
+
+#################################################################
+# 1b) AREA LIFECYCLE — optional; at most one ocp:Lifecycle (Warning)
+#################################################################
+
+amo:AreaLifecycleShape a sh:NodeShape ;
+  sh:targetClass amo:Area ;
+  sh:severity sh:Warning ;
+  sh:message "When used, amo:hasAreaLifecycle must link to at most one ocp:Lifecycle (warning severity)."@en ;
+
+  sh:property [
+    sh:path amo:hasAreaLifecycle ;
+    sh:minCount 0 ;
+    sh:maxCount 1 ;
+    sh:class ocp:Lifecycle ;
+    sh:severity sh:Warning ;
+    sh:message "If amo:hasAreaLifecycle is present, there must be at most one value, and it must be an ocp:Lifecycle."@en ;
+  ] .
+
+#################################################################
+# 2) ANCHOR SHAPE — exactly one Area; spatial description required
+#################################################################
+
+amo:AnchorShape a sh:NodeShape ;
+  sh:targetClass amo:Anchor ;
+  sh:message "Anchor must belong to exactly one Area and must have at least one valid spatial description (geometry, IFC element, or linked GIS/BIM file)."@en ;
+
+  sh:property [
+    sh:path amo:isAnchorOf ;
+    sh:class amo:Area ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:message "Anchor must be linked to exactly one Area via amo:isAnchorOf."@en ;
+  ] ;
+
+  sh:or (
+    [ sh:property [
+        sh:path amo:hasCRS ;
+        sh:minCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:message "Area or Anchor must provide amo:hasCRS or amo:hasCRSCode."@en ;
+      ]
+    ]
+    [ sh:property [
+        sh:path amo:hasCRSCode ;
+        sh:minCount 1 ;
+        sh:datatype xsd:string ;
+        sh:message "Area or Anchor must provide amo:hasCRS or amo:hasCRSCode."@en ;
+      ]
+    ]
+  ) ;
+
+  sh:or (
+    [ sh:property [
+        sh:path amo:hasGeometry ;
+        sh:minCount 1 ;
+        sh:class geo:Geometry ;
+        sh:message "Anchor must have a geometry via amo:hasGeometry pointing to a geo:Geometry node."@en ;
+      ]
+    ]
+    [ sh:property [
+        sh:path amo:refersToIfcElement ;
+        sh:minCount 1 ;
+        sh:datatype xsd:string ;
+        sh:message "Anchor must reference at least one IFC element via amo:refersToIfcElement (for example an IFC GlobalId)."@en ;
+      ]
+    ]
+    [ sh:property [
+        sh:path ould:hasLinkedData ;
+        sh:minCount 1 ;
+        sh:class ould:LinkedData ;
+        sh:message "Anchor must have at least one linked GIS/BIM file via ould:hasLinkedData (for example Shapefile, KML/KMZ, GeoJSON, IFC)."@en ;
+      ]
+    ]
+  ) ;
+
+  # Optional: Inverse of hasSpatialScope; typically materialized via CONSTRUCT (01_isSpatialScopeOf.rq)
+  sh:property [
+    sh:path amo:isSpatialScopeOf ;
+    sh:minCount 0 ;
+    sh:message "If present, amo:isSpatialScopeOf links an Anchor to entities that reference it. Usually materialized via CONSTRUCT for queries that read the inverse."@en ;
+  ] ;
+
+  sh:property [
+    sh:path amo:hasCRS ;
+    sh:nodeKind sh:IRI ;
+    sh:minCount 0 ;
+    sh:message "amo:hasCRS must be an IRI."@en ;
+  ] .
+
+#################################################################
+# 3) GEOMETRY SHAPE — geo:Geometry must provide WKT
+#################################################################
+
+amo:GeometryShape a sh:NodeShape ;
+  sh:targetClass geo:Geometry ;
+  sh:message "Geometry nodes must provide at least one WKT representation."@en ;
+
+  sh:property [
+    sh:path geo:asWKT ;
+    sh:minCount 1 ;
+    sh:datatype geo:wktLiteral ;
+    sh:message "Each geo:Geometry must have at least one geo:asWKT literal of type geo:wktLiteral."@en ;
+  ] .
+
+#################################################################
+# 4) SPATIALLY SCOPED ENTITY SHAPE — entities must point to Anchors
+#################################################################
+
+amo:SpatiallyScopedEntityShape a sh:NodeShape ;
+  sh:message "Top-level spatially scoped entities (ould:UpdatableEntity without ould:hasParent) must have at least one amo:hasSpatialScope link to an Anchor. Child entities inherit scope. Excludes amo:Anchor, ould:LinkedData and ould:Update."@en ;
+
+  # Target: root ould:UpdatableEntity. Convention: file-like objects in the AMO context (IFC, PDF, GIS files, reports)
+  # are ould:UpdatableEntity. A plain prov:Entity without ould:UpdatableEntity is not checked (no warning).
+  sh:target [
+    a sh:SPARQLTarget ;
+    sh:select """
+      PREFIX amo:   <https://w3id.org/cmod/amo#>
+      PREFIX ould: <https://w3id.org/cmod/ould#>
+      SELECT ?this WHERE {
+        ?this a ould:UpdatableEntity .
+        # Anchor inheritance (P32, E2): children inherit the anchor of their parent
+        FILTER NOT EXISTS { ?this ould:hasParent [] }
+        FILTER NOT EXISTS { ?this a amo:Anchor }
+        FILTER NOT EXISTS { ?this a ould:LinkedData }
+        FILTER NOT EXISTS { ?this a ould:Update }
+      }
+    """ ;
+  ] ;
+
+  sh:property [
+    sh:path amo:hasSpatialScope ;
+    sh:minCount 1 ;
+    sh:class amo:Anchor ;
+    sh:message "Entity must have at least one amo:hasSpatialScope link to an amo:Anchor."@en ;
+  ] .
+
+#################################################################
+# 5) ANCHOR PHYSICAL EXCLUSIVITY
+# The AMO package pipeline does not run OCCP 04_phase_c.rq or 06_phase_m.rq.
+# Those templates materialise hasActualBeginning and hasActualEnd in full_cma.
+# This shape also reads startsPhase and endsPhase with ocp:hasActualTime, so the
+# check is not dead on the raw package graph. The sentinel applies only when
+# neither end path has an actual time. Severity stays sh:Violation.
+#################################################################
+
+amo:AnchorPhysicalExclusivityShape a sh:NodeShape ;
+  sh:targetClass amo:Anchor ;
+  sh:severity sh:Violation ;
+  sh:message "Anchor physical exclusivity constraint."@en ;
+  sh:sparql [
+    a sh:SPARQLConstraint ;
+    sh:message "Physical exclusivity violation at anchor {$this}: entities {?entity1} and {?entity2} have overlapping physical presence periods."@en ;
+    sh:select """
+      PREFIX amo:   <https://w3id.org/cmod/amo#>
+      PREFIX ocp:  <https://w3id.org/cmod/ocp#>
+      PREFIX occp: <https://w3id.org/cmod/occp#>
+      PREFIX ould: <https://w3id.org/cmod/ould#>
+      PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+
+      SELECT $this ?entity1 ?entity2
+      WHERE {
+        # Anchor inheritance (E2): effective anchor directly or via ancestors
+        ?entity1 ould:hasParent*/amo:hasSpatialScope $this .
+        ?entity2 ould:hasParent*/amo:hasSpatialScope $this .
+        FILTER (STR(?entity1) < STR(?entity2))
+        # Child and ancestor are part of the same whole, no exclusivity
+        FILTER NOT EXISTS { ?entity1 ould:hasParent+ ?entity2 }
+        FILTER NOT EXISTS { ?entity2 ould:hasParent+ ?entity1 }
+        # Siblings: both inherit the anchor from the same ancestor, no exclusivity
+        FILTER NOT EXISTS { ?entity1 ould:hasParent+ ?r . ?entity2 ould:hasParent+ ?r . ?r amo:hasSpatialScope $this }
+
+        { { ?lc1 ocp:lifecycleOf ?entity1 } UNION { ?entity1 ocp:hasLifecycle ?lc1 } }
+        ?lc1 ocp:containsPhase ?phaseC1 .
+        ?phaseC1 a occp:PhaseC_Construction .
+        {
+          ?phaseC1 ocp:hasActualBeginning ?csStart1 .
+          ?csStart1 ocp:hasActualTime ?t_start1 .
+        } UNION {
+          ?csStart1 ocp:startsPhase ?phaseC1 .
+          ?csStart1 ocp:hasActualTime ?t_start1 .
+          FILTER NOT EXISTS {
+            ?phaseC1 ocp:hasActualBeginning ?begun1 .
+            ?begun1 ocp:hasActualTime ?begunTime1 .
+          }
+        }
+
+        { { ?lc2 ocp:lifecycleOf ?entity2 } UNION { ?entity2 ocp:hasLifecycle ?lc2 } }
+        ?lc2 ocp:containsPhase ?phaseC2 .
+        ?phaseC2 a occp:PhaseC_Construction .
+        {
+          ?phaseC2 ocp:hasActualBeginning ?csStart2 .
+          ?csStart2 ocp:hasActualTime ?t_start2 .
+        } UNION {
+          ?csStart2 ocp:startsPhase ?phaseC2 .
+          ?csStart2 ocp:hasActualTime ?t_start2 .
+          FILTER NOT EXISTS {
+            ?phaseC2 ocp:hasActualBeginning ?begun2 .
+            ?begun2 ocp:hasActualTime ?begunTime2 .
+          }
+        }
+
+        OPTIONAL {
+          ?lc1 ocp:containsPhase ?phaseM1 .
+          ?phaseM1 a occp:PhaseM_Deconstruction .
+          {
+            ?phaseM1 ocp:hasActualEnd ?dcEnd1 .
+            ?dcEnd1 ocp:hasActualTime ?t_end1 .
+          } UNION {
+            ?dcEnd1 ocp:endsPhase ?phaseM1 .
+            ?dcEnd1 ocp:hasActualTime ?t_end1 .
+            FILTER NOT EXISTS {
+              ?phaseM1 ocp:hasActualEnd ?ended1 .
+              ?ended1 ocp:hasActualTime ?endedTime1 .
+            }
+          }
+        }
+
+        OPTIONAL {
+          ?lc2 ocp:containsPhase ?phaseM2 .
+          ?phaseM2 a occp:PhaseM_Deconstruction .
+          {
+            ?phaseM2 ocp:hasActualEnd ?dcEnd2 .
+            ?dcEnd2 ocp:hasActualTime ?t_end2 .
+          } UNION {
+            ?dcEnd2 ocp:endsPhase ?phaseM2 .
+            ?dcEnd2 ocp:hasActualTime ?t_end2 .
+            FILTER NOT EXISTS {
+              ?phaseM2 ocp:hasActualEnd ?ended2 .
+              ?ended2 ocp:hasActualTime ?endedTime2 .
+            }
+          }
+        }
+
+        BIND(COALESCE(?t_end1, "9999-12-31T23:59:59Z"^^xsd:dateTime) AS ?eff_end1)
+        BIND(COALESCE(?t_end2, "9999-12-31T23:59:59Z"^^xsd:dateTime) AS ?eff_end2)
+        FILTER (?t_start1 < ?eff_end2 && ?t_start2 < ?eff_end1)
+      }
+    """ ;
+  ] .
+
+#################################################################
+# E6 option A. Domain and range of hasSpatialScope as validation instead of RDFS inference
+# prov:Collection is subClassOf prov:Entity via PROV-O (loaded as external import) and needs no separate branch
+#################################################################
+
+amo:HasSpatialScopeUsageShape a sh:NodeShape ;
+  sh:targetSubjectsOf amo:hasSpatialScope ;
+  sh:or ( [ sh:class prov:Entity ] [ sh:class ould:UpdatableEntity ] ) ;
+  sh:message "The subject of amo:hasSpatialScope must be a prov:Entity or an ould:UpdatableEntity."@en ;
+  sh:property [
+    sh:path amo:hasSpatialScope ;
+    sh:class amo:Anchor ;
+    sh:message "amo:hasSpatialScope must point to an amo:Anchor."@en ;
+  ] .
+
+amo:IsSpatialScopeOfUsageShape a sh:NodeShape ;
+  sh:targetSubjectsOf amo:isSpatialScopeOf ;
+  sh:class amo:Anchor ;
+  sh:message "The subject of amo:isSpatialScopeOf must be an amo:Anchor."@en ;
+  sh:property [
+    sh:path amo:isSpatialScopeOf ;
+    sh:or ( [ sh:class prov:Entity ] [ sh:class ould:UpdatableEntity ] ) ;
+    sh:message "amo:isSpatialScopeOf must point to a prov:Entity or an ould:UpdatableEntity."@en ;
+  ] .
+
+#################################################################
+# 6) WKT CRS CONSISTENCY — Warning
+# A geo:wktLiteral without a leading CRS IRI is CRS84 in GeoSPARQL.
+# EPSG:NNNN maps to http://www.opengis.net/def/crs/EPSG/0/NNNN.
+#################################################################
+
+amo:WktCrsConsistencyShape a sh:NodeShape ;
+  sh:targetClass geo:Geometry ;
+  sh:severity sh:Warning ;
+  sh:message "The CRS IRI inside geo:asWKT must agree with amo:hasCRSCode and amo:hasCRS of the Area or Anchor that carries the geometry."@en ;
+  sh:sparql [
+    a sh:SPARQLConstraint ;
+    sh:severity sh:Warning ;
+    sh:message "WKT CRS IRI {?wktCrs} on {$this} does not match the CRS declared on {?carrier}."@en ;
+    sh:select """
+      PREFIX amo: <https://w3id.org/cmod/amo#>
+      PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+
+      SELECT $this ?carrier ?wktCrs
+      WHERE {
+        $this geo:asWKT ?wkt .
+        {
+          ?carrier amo:hasGeometry $this .
+        } UNION {
+          ?carrier amo:hasBoundary $this .
+        }
+        BIND(STR(?wkt) AS ?wktStr)
+        BIND(IF(STRSTARTS(?wktStr, "<"), STRBEFORE(STRAFTER(?wktStr, "<"), ">"), "http://www.opengis.net/def/crs/OGC/1.3/CRS84") AS ?wktCrs)
+        OPTIONAL { ?carrier amo:hasCRSCode ?crsCode }
+        OPTIONAL { ?carrier amo:hasCRS ?crs }
+        BIND(IF(BOUND(?crsCode) && STRSTARTS(STR(?crsCode), "EPSG:"), CONCAT("http://www.opengis.net/def/crs/EPSG/0/", STRAFTER(STR(?crsCode), "EPSG:")), IF(BOUND(?crsCode) && (STRSTARTS(STR(?crsCode), "http://") || STRSTARTS(STR(?crsCode), "https://")), STR(?crsCode), IF(BOUND(?crsCode) && (STR(?crsCode) = "CRS84" || STR(?crsCode) = "OGC:CRS84"), "http://www.opengis.net/def/crs/OGC/1.3/CRS84", ""))) AS ?codeIri)
+        FILTER(
+          (BOUND(?crsCode) && ?codeIri != "" && ?wktCrs != ?codeIri)
+          || (BOUND(?crs) && isIRI(?crs) && ?wktCrs != STR(?crs))
+        )
+      }
+    """ ;
+  ] .
+
+#################################################################
+# 7) NON-EMPTY IFC REFERENCE — Warning
+# An empty string still satisfies the spatial-description alternative
+# in amo:AnchorShape. This shape only warns. It is not a Violation.
+#################################################################
+
+amo:RefersToIfcElementNonEmptyShape a sh:NodeShape ;
+  sh:targetSubjectsOf amo:refersToIfcElement ;
+  sh:severity sh:Warning ;
+  sh:message "amo:refersToIfcElement must be a non-empty string."@en ;
+  sh:property [
+    sh:path amo:refersToIfcElement ;
+    sh:minCount 0 ;
+    sh:minLength 1 ;
+    sh:severity sh:Warning ;
+    sh:message "amo:refersToIfcElement must contain at least one character."@en ;
+  ] .
+
+#################################################################
+# 8) ANCHOR LINE GEOMETRY — Violation
+# Target is amo:AnchorLine, not geo:Geometry. A target on every
+# geometry would reject existing polygons and points.
+# The SPARQL constraint strips one leading CRS IRI in angle brackets
+# and requires the remaining text, after whitespace, to start with
+# LINESTRING. MULTILINESTRING, POLYGON, POINT and an empty literal fail.
+#################################################################
+
+amo:AnchorLineGeometryShape a sh:NodeShape ;
+  sh:targetClass amo:AnchorLine ;
+  sh:severity sh:Violation ;
+  sh:message "An anchor line must have a LINESTRING geometry with the CRS IRI in the WKT literal."@en ;
+
+  sh:property [
+    sh:path amo:hasGeometry ;
+    sh:class geo:Geometry ;
+    sh:minCount 1 ;
+    sh:severity sh:Violation ;
+    sh:message "An anchor line must have at least one amo:hasGeometry link to a geo:Geometry."@en ;
+  ] ;
+
+  sh:sparql [
+    a sh:SPARQLConstraint ;
+    sh:severity sh:Violation ;
+    sh:message "Geometry of anchor line {$this} must be a LINESTRING after an optional leading CRS IRI."@en ;
+    sh:select """
+      PREFIX amo: <https://w3id.org/cmod/amo#>
+      PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+
+      SELECT $this ?wkt
+      WHERE {
+        $this amo:hasGeometry ?geom .
+        ?geom geo:asWKT ?wkt .
+        BIND(STR(?wkt) AS ?raw)
+        BIND(IF(CONTAINS(?raw, ">"), STRAFTER(?raw, ">"), ?raw) AS ?afterCrs)
+        BIND(REPLACE(?afterCrs, "^\\\\s+", "") AS ?body)
+        FILTER(!STRSTARTS(?body, "LINESTRING"))
+      }
+    """ ;
+  ] .
+

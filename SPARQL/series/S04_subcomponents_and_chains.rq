@@ -1,0 +1,36 @@
+PREFIX ould: <https://w3id.org/cmod/ould#>
+PREFIX ocp: <https://w3id.org/cmod/ocp#>
+PREFIX occp: <https://w3id.org/cmod/occp#>
+
+# Hierarchy paths (depth 0..2) and phase coverage per node.
+# Provides begin/estimated end information if available on connected phases.
+SELECT ?root ?node ?depth ?phase ?beginInstant ?begin ?endInstant ?estimatedEnd WHERE {
+  # pick roots (no parent)
+  ?root a ould:UpdatableEntity .
+  FILTER NOT EXISTS { ?root ould:hasParent ?_p }
+
+  {
+    BIND(0 AS ?depth)
+    BIND(?root AS ?node)
+    FILTER(?node = ?root)  # Only root itself
+  } UNION {
+    BIND(1 AS ?depth)
+    ?root ould:hasChild ?node .
+    FILTER(?node != ?root)  # Prevent root in depth 1
+    FILTER NOT EXISTS { ?root ould:hasChild/ould:hasChild ?node }  # Prevent grandchildren in depth 1
+  } UNION {
+    BIND(2 AS ?depth)
+    ?root ould:hasChild/ould:hasChild ?node .
+    FILTER(?node != ?root)  # Prevent root/children in depth 2
+  }
+
+  OPTIONAL {
+    ?node  ould:hasChronologyEntry ?phase .
+    OPTIONAL { ?phase ocp:hasActualBeginning ?beginInstant .
+               OPTIONAL { ?beginInstant ocp:hasActualTime ?begin } }
+    OPTIONAL { ?phase ocp:hasEstimatedEnd ?endInstant .
+               OPTIONAL { ?endInstant ocp:hasEstimatedTime ?estimatedEnd } }
+  }
+}
+ORDER BY ?root ?depth ?node
+

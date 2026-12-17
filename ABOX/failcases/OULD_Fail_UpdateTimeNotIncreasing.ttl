@@ -1,0 +1,38 @@
+@prefix ex:    <http://example.org/example#> .
+@prefix ould:  <https://w3id.org/cmod/ould#> .
+@prefix ocp:   <https://w3id.org/cmod/ocp#> .
+@prefix prov:  <http://www.w3.org/ns/prov#> .
+@prefix time:  <http://www.w3.org/2006/time#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+
+# INTENTIONAL FAILCASE (M5): The update time decreases along the chain.
+# ex:fail_u2 has ex:fail_u1 as predecessor but is registered earlier.
+# Expected: ould:UpdateEventShape on ex:fail_u2 (predecessor must have an earlier update time).
+# Identical update times would also be a violation. Building-chronology time is irrelevant for this rule.
+
+ex:fail_entity a ould:UpdatableEntity ;
+    ould:hasUpdateChain ex:fail_chain .
+
+ex:fail_chain a ould:UpdateChain ;
+    ould:hasUpdateChainElement ex:fail_u1, ex:fail_u2 .
+
+ex:fail_u1 a ould:Update ;
+    ould:hasUpdatableEntity ex:fail_entity ;
+    ould:isUpdateChainElementOf ex:fail_chain ;
+    prov:wasGeneratedBy ex:fail_a1 ;
+    time:inXSDDateTime "2025-02-01T10:00:00Z"^^xsd:dateTime ;
+    ocp:hasActualTime "2025-01-10T08:00:00Z"^^xsd:dateTime .
+
+ex:fail_u2 a ould:Update ;
+    ould:hasUpdatableEntity ex:fail_entity ;
+    ould:isUpdateChainElementOf ex:fail_chain ;
+    ould:hasPredecessor ex:fail_u1 ;
+    prov:wasGeneratedBy ex:fail_a2 ;
+    time:inXSDDateTime "2025-01-15T10:00:00Z"^^xsd:dateTime ;
+    ocp:hasActualTime "2025-01-12T08:00:00Z"^^xsd:dateTime .
+
+ex:fail_a1 a ould:UpdateActivity ;
+    prov:generated ex:fail_u1 .
+
+ex:fail_a2 a ould:UpdateActivity ;
+    prov:generated ex:fail_u2 .

@@ -1,0 +1,34 @@
+@prefix ex:    <http://example.org/example#> .
+@prefix amo:   <https://w3id.org/cmod/amo#> .
+@prefix ould:  <https://w3id.org/cmod/ould#> .
+@prefix ocp:   <https://w3id.org/cmod/ocp#> .
+@prefix prov:  <http://www.w3.org/ns/prov#> .
+@prefix time:  <http://www.w3.org/2006/time#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+
+# Replacement activity linked to the new Update only by prov:wasGeneratedBy.
+
+ex:rep_area a amo:Area ; amo:hasAnchor ex:rep_anchor ; amo:hasCRSCode "EPSG:25832" .
+ex:rep_anchor a amo:Anchor ; amo:isAnchorOf ex:rep_area ; amo:hasCRSCode "EPSG:25832" ;
+    amo:refersToIfcElement "3zR0BOEcLADRKln4HYporH" .
+ex:rep_entity a ould:UpdatableEntity ; ould:hasUpdateChain ex:rep_chain ;
+    amo:hasSpatialScope ex:rep_anchor .
+ex:rep_chain a ould:UpdateChain ; ould:hasUpdateChainElement ex:rep_old, ex:rep_new .
+
+ex:rep_old a ould:Update ;
+    ould:hasUpdatableEntity ex:rep_entity ;
+    ould:isUpdateChainElementOf ex:rep_chain ;
+    prov:wasGeneratedBy ex:rep_old_act ;
+    time:inXSDDateTime "2025-02-01T10:00:00Z"^^xsd:dateTime ;
+    ocp:hasActualTime "2025-01-01T10:00:00Z"^^xsd:dateTime .
+ex:rep_old_act a ould:UpdateActivity .
+
+ex:rep_new a ould:Update ;
+    ould:hasUpdatableEntity ex:rep_entity ;
+    ould:isUpdateChainElementOf ex:rep_chain ;
+    ould:hasPredecessor ex:rep_old ;
+    prov:wasGeneratedBy ex:rep_act ;
+    time:inXSDDateTime "2025-03-01T10:00:00Z"^^xsd:dateTime ;
+    ocp:hasActualTime "2025-02-01T10:00:00Z"^^xsd:dateTime .
+ex:rep_act a ould:UpdateReplacementActivity ;
+    ould:replacesUpdate ex:rep_old .

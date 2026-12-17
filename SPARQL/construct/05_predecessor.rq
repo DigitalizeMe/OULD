@@ -1,0 +1,8 @@
+# OULD CONSTRUCT Query 8: hasPredecessor
+# Demonstrator 1 asserts ould:hasSuccessor by hand on the original window chain d1:OBE_UC_Window_Old. This template asserts ould:hasPredecessor.
+# Infers: ould:hasPredecessor from ould:hasSuccessor
+# Usage: Execute on graph with hasSuccessor triples
+
+PREFIX ould: <https://w3id.org/cmod/ould#>
+CONSTRUCT { ?v ould:hasPredecessor ?u }
+WHERE { ?u ould:hasSuccessor ?v . FILTER(?u != ?v) }

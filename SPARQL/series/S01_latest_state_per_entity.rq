@@ -1,0 +1,15 @@
+PREFIX ould: <https://w3id.org/cmod/ould#>
+PREFIX time: <http://www.w3.org/2006/time#>
+
+# Latest update state per entity (M5).
+# The latest update state is the update of the entity's update chain that has no successor.
+# It follows the update chain, not the building chronology (ocp:hasActualTime / ocp:hasEstimatedTime).
+# ?t is the update timestamp (time:inXSDDateTime) of that update.
+# Chain membership is read in both directions, because ABoxes may state either
+# ould:isUpdateChainElementOf or ould:hasUpdateChainElement.
+SELECT DISTINCT ?entity ?lastUpdate ?t WHERE {
+  ?lastUpdate a ould:Update ; ould:hasUpdatableEntity ?entity .
+  { ?lastUpdate ould:isUpdateChainElementOf ?chain } UNION { ?chain ould:hasUpdateChainElement ?lastUpdate }
+  FILTER NOT EXISTS { ?next ould:hasPredecessor ?lastUpdate }
+  OPTIONAL { ?lastUpdate time:inXSDDateTime ?t }
+}

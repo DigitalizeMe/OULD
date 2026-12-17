@@ -1,0 +1,10 @@
+@prefix ould: <https://w3id.org/cmod/ould#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix : <http://example.org/nachweis#> .
+
+:A a ould:UpdateActivity .
+:U a ould:Update , time:Instant ;
+   prov:wasGeneratedBy :A ;
+   time:inXSDDateTime "2024-01-01T00:00:00Z"^^xsd:dateTime .

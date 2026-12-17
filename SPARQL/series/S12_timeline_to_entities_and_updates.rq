@@ -1,0 +1,14 @@
+PREFIX ould: <https://w3id.org/cmod/ould#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+
+# CQ9: OCP/OCCP chronology entry of an updatable entity, then the activity
+# that updated that same temporal and the Update the activity generated.
+# ould:Update instants are not answers. Activity and Update are nested on
+# ?temporal, so a foreign update is not paired with another temporal.
+SELECT DISTINCT ?entity ?temporal ?activity ?update WHERE {
+  { ?entity ould:hasChronologyEntry ?temporal } UNION { ?temporal ould:isChronologyEntryOf ?entity }
+  FILTER NOT EXISTS { ?temporal a ould:Update }
+  OPTIONAL { { ?activity ould:hasUpdatedEvent ?temporal } UNION { ?temporal ould:isUpdated ?activity }
+    OPTIONAL { ?update a ould:Update ; prov:wasGeneratedBy ?activity } }
+}

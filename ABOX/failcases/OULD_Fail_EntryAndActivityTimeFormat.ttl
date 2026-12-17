@@ -1,0 +1,84 @@
+@prefix ex:    <http://example.org/example#> .
+@prefix ould:  <https://w3id.org/cmod/ould#> .
+@prefix ocp:   <https://w3id.org/cmod/ocp#> .
+@prefix prov:  <http://www.w3.org/ns/prov#> .
+@prefix time:  <http://www.w3.org/2006/time#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+
+# OULD zone and datatype check for ould:entryTime, prov:startedAtTime and prov:endedAtTime.
+# osh:TimeFormatShape in OCP covers ocp:hasActualTime, ocp:hasEstimatedTime,
+# time:inXSDDateTime and prov:generatedAtTime. This file does not put a bad value on those four.
+# rdflib 7.6.0 stores a trailing Z as +00:00. The control uses Z, +00:00 and -00:00 and must stay silent.
+# ex:tf_entry has ould:entryTime without a zone.
+# ex:tf_start has prov:startedAtTime with offset +01:00.
+# ex:tf_end has prov:endedAtTime without a zone.
+
+ex:tf_ok_entity a ould:UpdatableEntity ;
+    ould:hasUpdateChain ex:tf_ok_chain .
+
+ex:tf_ok_chain a ould:UpdateChain ;
+    ould:hasUpdateChainElement ex:tf_ok_u .
+
+ex:tf_ok_u a ould:Update ;
+    ould:hasUpdatableEntity ex:tf_ok_entity ;
+    ould:isUpdateChainElementOf ex:tf_ok_chain ;
+    prov:wasGeneratedBy ex:tf_ok_act ;
+    time:inXSDDateTime "2025-03-01T10:00:00Z"^^xsd:dateTime ;
+    ocp:hasActualTime "2025-02-01T10:00:00Z"^^xsd:dateTime ;
+    ould:entryTime "2025-03-01T09:00:00Z"^^xsd:dateTime .
+
+ex:tf_ok_act a ould:UpdateActivity ;
+    prov:generated ex:tf_ok_u ;
+    prov:startedAtTime "2025-03-01T08:00:00+00:00"^^xsd:dateTime ;
+    prov:endedAtTime "2025-03-01T11:00:00-00:00"^^xsd:dateTime .
+
+ex:tf_entry_entity a ould:UpdatableEntity ;
+    ould:hasUpdateChain ex:tf_entry_chain .
+
+ex:tf_entry_chain a ould:UpdateChain ;
+    ould:hasUpdateChainElement ex:tf_entry .
+
+ex:tf_entry a ould:Update ;
+    ould:hasUpdatableEntity ex:tf_entry_entity ;
+    ould:isUpdateChainElementOf ex:tf_entry_chain ;
+    prov:wasGeneratedBy ex:tf_entry_act ;
+    time:inXSDDateTime "2025-04-01T10:00:00Z"^^xsd:dateTime ;
+    ocp:hasActualTime "2025-03-20T08:00:00Z"^^xsd:dateTime ;
+    ould:entryTime "2025-04-01T10:00:00"^^xsd:dateTime .
+
+ex:tf_entry_act a ould:UpdateActivity ;
+    prov:generated ex:tf_entry .
+
+ex:tf_start_entity a ould:UpdatableEntity ;
+    ould:hasUpdateChain ex:tf_start_chain .
+
+ex:tf_start_chain a ould:UpdateChain ;
+    ould:hasUpdateChainElement ex:tf_start_u .
+
+ex:tf_start_u a ould:Update ;
+    ould:hasUpdatableEntity ex:tf_start_entity ;
+    ould:isUpdateChainElementOf ex:tf_start_chain ;
+    prov:wasGeneratedBy ex:tf_start ;
+    time:inXSDDateTime "2025-04-02T10:00:00Z"^^xsd:dateTime ;
+    ocp:hasActualTime "2025-04-01T08:00:00Z"^^xsd:dateTime .
+
+ex:tf_start a ould:UpdateActivity ;
+    prov:generated ex:tf_start_u ;
+    prov:startedAtTime "2025-04-02T09:00:00+01:00"^^xsd:dateTime .
+
+ex:tf_end_entity a ould:UpdatableEntity ;
+    ould:hasUpdateChain ex:tf_end_chain .
+
+ex:tf_end_chain a ould:UpdateChain ;
+    ould:hasUpdateChainElement ex:tf_end_u .
+
+ex:tf_end_u a ould:Update ;
+    ould:hasUpdatableEntity ex:tf_end_entity ;
+    ould:isUpdateChainElementOf ex:tf_end_chain ;
+    prov:wasGeneratedBy ex:tf_end ;
+    time:inXSDDateTime "2025-04-03T10:00:00Z"^^xsd:dateTime ;
+    ocp:hasActualTime "2025-04-02T08:00:00Z"^^xsd:dateTime .
+
+ex:tf_end a ould:UpdateActivity ;
+    prov:generated ex:tf_end_u ;
+    prov:endedAtTime "2025-04-03T12:00:00"^^xsd:dateTime .

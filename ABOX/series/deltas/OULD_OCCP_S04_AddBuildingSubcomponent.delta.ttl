@@ -1,0 +1,125 @@
+@prefix ex: <http://example.org/example#> .
+@prefix occp: <https://w3id.org/cmod/occp#> .
+@prefix ocp: <https://w3id.org/cmod/ocp#> .
+@prefix ould: <https://w3id.org/cmod/ould#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+
+# ====================================================================================
+# OULD_OCCP_S04_AddBuildingSubcomponent
+# Goal:
+#   - Add slab subcomponents (left/right) and floor
+#   - expand linked update patterns.
+#   - Demonstrates:
+#       * Further ould:UpdatableEntity instances and chains
+#       * OCCP/OCP temporal hooks per entity
+#   - Related:
+#       * SPARQL/series/S04_subcomponents_and_chains.rq
+#       * CONSTRUCT 01_hierarchical
+# ====================================================================================
+
+
+ex:instant_EstimatedEndOfPlanning_floor a time:Instant ;
+    ocp:hasEstimatedTime "2025-01-31T17:00:00Z"^^xsd:dateTime .
+
+ex:instant_EstimatedEndOfPlanning_slab_left a time:Instant ;
+    ocp:hasEstimatedTime "2025-01-31T17:00:00Z"^^xsd:dateTime .
+
+ex:instant_EstimatedEndOfPlanning_slab_right a time:Instant ;
+    ocp:hasEstimatedTime "2025-01-31T17:00:00Z"^^xsd:dateTime .
+
+ex:ua_add_floor a ould:UpdateActivity ;
+    prov:generated ex:ue_floor_v1 .
+
+ex:ua_add_slab_left a ould:UpdateActivity ;
+    prov:generated ex:ue_slab_left_v1 .
+
+ex:ua_add_slab_right a ould:UpdateActivity ;
+    prov:generated ex:ue_slab_right_v1 .
+
+ex:floor a ould:UpdatableEntity ;
+    ould:hasChronologyEntry ex:instant_BeginningOfPlanning_floor,
+        ex:phaseA_floor ;
+    ould:hasIFCModelID "3zR0BOEcLADRKln4HYporH" ;
+    ould:hasParent ex:IfcSlab ;
+    ould:hasUpdateChain ex:uc_floor .
+
+ex:house_-_roof_-_slab_left a ould:UpdatableEntity ;
+    ould:hasChronologyEntry ex:instant_BeginningOfPlanning_slab_left,
+        ex:phaseA_slab_left ;
+    ould:hasIFCModelID "0ZTBBPo6f6bxqV2K7Oelrq" ;
+    ould:hasParent ex:IfcSlab ;
+    ould:hasUpdateChain ex:uc_slab_left .
+
+ex:house_-_roof_-_slab_right a ould:UpdatableEntity ;
+    ould:hasChronologyEntry ex:instant_BeginningOfPlanning_slab_right,
+        ex:phaseA_slab_right ;
+    ould:hasIFCModelID "12UVOn4wvAJPMUExKdZLb8" ;
+    ould:hasParent ex:IfcSlab ;
+    ould:hasUpdateChain ex:uc_slab_right .
+
+ex:instant_BeginningOfPlanning_floor a occp:BeginningOfPlanning ;
+    ocp:hasActualTime "2025-01-07T09:00:00Z"^^xsd:dateTime ;
+    ocp:startsPhase ex:phaseA_floor .
+
+ex:instant_BeginningOfPlanning_slab_left a occp:BeginningOfPlanning ;
+    ocp:hasActualTime "2025-01-07T09:05:00Z"^^xsd:dateTime ;
+    ocp:startsPhase ex:phaseA_slab_left .
+
+ex:instant_BeginningOfPlanning_slab_right a occp:BeginningOfPlanning ;
+    ocp:hasActualTime "2025-01-07T09:10:00Z"^^xsd:dateTime ;
+    ocp:startsPhase ex:phaseA_slab_right .
+
+ex:phaseA_floor a occp:PhaseA_Planning ;
+    ocp:belongsToProcess ex:ConstructionLifecycle ;
+    ocp:hasActualBeginning ex:instant_BeginningOfPlanning_floor ;
+    ocp:hasEstimatedEnd ex:instant_EstimatedEndOfPlanning_floor .
+
+ex:phaseA_slab_left a occp:PhaseA_Planning ;
+    ocp:belongsToProcess ex:ConstructionLifecycle ;
+    ocp:hasActualBeginning ex:instant_BeginningOfPlanning_slab_left ;
+    ocp:hasEstimatedEnd ex:instant_EstimatedEndOfPlanning_slab_left .
+
+ex:phaseA_slab_right a occp:PhaseA_Planning ;
+    ocp:belongsToProcess ex:ConstructionLifecycle ;
+    ocp:hasActualBeginning ex:instant_BeginningOfPlanning_slab_right ;
+    ocp:hasEstimatedEnd ex:instant_EstimatedEndOfPlanning_slab_right .
+
+ex:uc_floor a ould:UpdateChain ;
+    ould:hasUpdateChainElement ex:ue_floor_v1 .
+
+ex:uc_slab_left a ould:UpdateChain ;
+    ould:hasUpdateChainElement ex:ue_slab_left_v1 .
+
+ex:uc_slab_right a ould:UpdateChain ;
+    ould:hasUpdateChainElement ex:ue_slab_right_v1 .
+
+ex:ue_floor_v1 a time:Instant,
+        ould:Update ;
+    time:inXSDDateTime "2025-01-11T21:35:49Z"^^xsd:dateTime ;
+    prov:wasGeneratedBy ex:ua_add_floor ;
+    ocp:hasActualTime "2025-01-07T09:00:00Z"^^xsd:dateTime ;
+    ould:hasUpdatableEntity ex:floor ;
+    ould:isUpdateChainElementOf ex:uc_floor .
+
+ex:ue_slab_left_v1 a time:Instant,
+        ould:Update ;
+    time:inXSDDateTime "2025-01-08T20:00:23Z"^^xsd:dateTime ;
+    prov:wasGeneratedBy ex:ua_add_slab_left ;
+    ocp:hasActualTime "2025-01-07T09:05:00Z"^^xsd:dateTime ;
+    ould:hasUpdatableEntity ex:house_-_roof_-_slab_left ;
+    ould:isUpdateChainElementOf ex:uc_slab_left .
+
+ex:ue_slab_right_v1 a time:Instant,
+        ould:Update ;
+    time:inXSDDateTime "2025-01-11T16:03:00Z"^^xsd:dateTime ;
+    prov:wasGeneratedBy ex:ua_add_slab_right ;
+    ocp:hasActualTime "2025-01-07T09:10:00Z"^^xsd:dateTime ;
+    ould:hasUpdatableEntity ex:house_-_roof_-_slab_right ;
+    ould:isUpdateChainElementOf ex:uc_slab_right .
+
+ex:IfcSlab ould:hasChild ex:floor,
+        ex:house_-_roof_-_slab_left,
+        ex:house_-_roof_-_slab_right .

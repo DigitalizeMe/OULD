@@ -1,0 +1,12 @@
+PREFIX ould: <https://w3id.org/cmod/ould#>
+
+# List activities that carry previous/new IFC IDs or hashes
+SELECT ?activity ?prevId ?newId ?prev ?new WHERE {
+  ?activity a ould:UpdateActivity .
+  OPTIONAL { ?activity ould:hasPreviousIFCModelID ?prevId }
+  OPTIONAL { ?activity ould:hasNewIFCModelID ?newId }
+  OPTIONAL { ?activity ould:hasPreviousHash ?prev }
+  OPTIONAL { ?activity ould:hasNewHash ?new }
+}
+
+

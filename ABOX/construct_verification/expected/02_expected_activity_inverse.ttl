@@ -1,0 +1,4 @@
+@prefix prov: <http://www.w3.org/ns/prov#> .
+
+<http://example.org/nachweis#A> prov:generated <http://example.org/nachweis#U> .
+<http://example.org/nachweis#U> prov:wasGeneratedBy <http://example.org/nachweis#A> .

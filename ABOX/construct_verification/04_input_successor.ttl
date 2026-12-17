@@ -1,0 +1,7 @@
+@prefix ould: <https://w3id.org/cmod/ould#> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix : <http://example.org/nachweis#> .
+
+:U1 a ould:Update , time:Instant ; time:inXSDDateTime "2024-04-01T00:00:00Z"^^xsd:dateTime .
+:U2 a ould:Update , time:Instant ; time:inXSDDateTime "2024-04-02T00:00:00Z"^^xsd:dateTime ; ould:hasPredecessor :U1 .

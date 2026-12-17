@@ -1,0 +1,12 @@
+PREFIX ould: <https://w3id.org/cmod/ould#>
+
+# Replacement pairs (activity / replaced) and COUNT of replaced updates per activity (always 1, because a replacement replaces exactly the last update).
+SELECT ?activity ?replaced ?numReplacedForActivity WHERE {
+  ?activity a ould:UpdateReplacementActivity ; ould:replacesUpdate ?replaced .
+  {
+    SELECT ?activity (COUNT(?u) AS ?numReplacedForActivity) WHERE {
+      ?activity a ould:UpdateReplacementActivity ; ould:replacesUpdate ?u .
+    }
+    GROUP BY ?activity
+  }
+}

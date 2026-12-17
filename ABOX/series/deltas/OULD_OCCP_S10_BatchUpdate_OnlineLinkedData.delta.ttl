@@ -1,0 +1,129 @@
+@prefix ex: <http://example.org/example#> .
+@prefix occp: <https://w3id.org/cmod/occp#> .
+@prefix ocp: <https://w3id.org/cmod/ocp#> .
+@prefix ould: <https://w3id.org/cmod/ould#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+
+# ====================================================================================
+# OULD_OCCP_S10_BatchUpdate_OnlineLinkedData
+# Goal:
+#   - Batch-style updates
+#   - preference of online linked data over offline.
+#   - Demonstrates:
+#       * ould:hasOnlineData / ould:hasOfflineData
+#       * Multiple activities and updates in one slice
+#   - Related:
+#       * SPARQL/series/S10_prefer_online_linked_data.rq (CQ1)
+# ====================================================================================
+
+
+ex:floor_material_online a ould:LinkedData ;
+    prov:generatedAtTime "2025-03-02T21:35:49Z"^^xsd:dateTime ;
+    ould:hasChronologyEntry ex:ue_floor_online_2025_01_16 ;
+    ould:hasOnlineData "https://data.example.org/floor/Material_Info_v2.pdf"^^xsd:anyURI .
+
+ex:slab_left_drawing_online a ould:LinkedData ;
+    prov:generatedAtTime "2025-02-12T11:53:56Z"^^xsd:dateTime ;
+    ould:hasChronologyEntry ex:ue_slab_left_online_2025_01_16 ;
+    ould:hasOnlineData "https://data.example.org/slab_left/Drawing_v3.pdf"^^xsd:anyURI .
+
+ex:slab_right_manufacturer_online a ould:LinkedData ;
+    prov:generatedAtTime "2025-02-19T16:03:00Z"^^xsd:dateTime ;
+    ould:hasChronologyEntry ex:ue_slab_right_online_2025_01_16 ;
+    ould:hasOnlineData "https://data.example.org/slab_right/Manufacturer_Info.pdf"^^xsd:anyURI .
+
+ex:ua_floor_batch_2025_01_16 a ould:UpdateActivity ;
+    prov:generated ex:ue_floor_batch_2025_01_16 ;
+    ould:hasNewHash "h_floor_v2_1" ;
+    ould:hasPreviousHash "h_floor_v2_1_prev" .
+
+ex:ua_floor_online_2025_01_16 a ould:UpdateActivity ;
+    prov:generated ex:ue_floor_online_2025_01_16 .
+
+ex:ua_slab_left_batch_2025_01_16 a ould:UpdateActivity ;
+    prov:generated ex:ue_slab_left_batch_2025_01_16 ;
+    ould:hasNewHash "h_slab_left_v3_1" ;
+    ould:hasPreviousHash "h_slab_left_v3_prev" .
+
+ex:ua_slab_left_online_2025_01_16 a ould:UpdateActivity ;
+    prov:generated ex:ue_slab_left_online_2025_01_16 .
+
+ex:ua_slab_right_batch_2025_01_16 a ould:UpdateActivity ;
+    prov:generated ex:ue_slab_right_batch_2025_01_16 ;
+    ould:hasNewHash "h_slab_right_v1_1" ;
+    ould:hasPreviousHash "h_slab_right_v1_prev" .
+
+ex:ua_slab_right_online_2025_01_16 a ould:UpdateActivity ;
+    prov:generated ex:ue_slab_right_online_2025_01_16 .
+
+ex:floor ould:hasLinkedData ex:floor_material_online .
+
+ex:house_-_roof_-_slab_left ould:hasLinkedData ex:slab_left_drawing_online .
+
+ex:house_-_roof_-_slab_right ould:hasLinkedData ex:slab_right_manufacturer_online .
+
+ex:uc_floor ould:hasUpdateChainElement ex:ue_floor_batch_2025_01_16,
+        ex:ue_floor_online_2025_01_16 .
+
+ex:uc_slab_left ould:hasUpdateChainElement ex:ue_slab_left_batch_2025_01_16,
+        ex:ue_slab_left_online_2025_01_16 .
+
+ex:uc_slab_right ould:hasUpdateChainElement ex:ue_slab_right_batch_2025_01_16,
+        ex:ue_slab_right_online_2025_01_16 .
+
+ex:ue_floor_batch_2025_01_16 a time:Instant,
+        ould:Update ;
+    time:inXSDDateTime "2025-02-22T21:35:49Z"^^xsd:dateTime ;
+    prov:wasGeneratedBy ex:ua_floor_batch_2025_01_16 ;
+    ocp:hasActualTime "2025-01-16T09:00:00Z"^^xsd:dateTime ;
+    ould:hasPredecessor ex:ue_floor_ld_2025_01_12 ;
+    ould:hasUpdatableEntity ex:floor ;
+    ould:isUpdateChainElementOf ex:uc_floor .
+
+ex:ue_floor_online_2025_01_16 a time:Instant,
+        ould:Update ;
+    time:inXSDDateTime "2025-03-08T21:35:49Z"^^xsd:dateTime ;
+    prov:wasGeneratedBy ex:ua_floor_online_2025_01_16 ;
+    ocp:hasActualTime "2025-01-16T09:20:00Z"^^xsd:dateTime ;
+    ould:hasPredecessor ex:ue_floor_batch_2025_01_16 ;
+    ould:hasUpdatableEntity ex:floor ;
+    ould:isUpdateChainElementOf ex:uc_floor .
+
+ex:ue_slab_left_batch_2025_01_16 a time:Instant,
+        ould:Update ;
+    time:inXSDDateTime "2025-01-31T11:53:56Z"^^xsd:dateTime ;
+    prov:wasGeneratedBy ex:ua_slab_left_batch_2025_01_16 ;
+    ocp:hasActualTime "2025-01-16T09:05:00Z"^^xsd:dateTime ;
+    ould:hasPredecessor ex:ue_slab_left_ld_2025_01_15 ;
+    ould:hasUpdatableEntity ex:house_-_roof_-_slab_left ;
+    ould:isUpdateChainElementOf ex:uc_slab_left .
+
+ex:ue_slab_left_online_2025_01_16 a time:Instant,
+        ould:Update ;
+    time:inXSDDateTime "2025-02-14T11:53:56Z"^^xsd:dateTime ;
+    prov:wasGeneratedBy ex:ua_slab_left_online_2025_01_16 ;
+    ocp:hasActualTime "2025-01-16T09:25:00Z"^^xsd:dateTime ;
+    ould:hasPredecessor ex:ue_slab_left_batch_2025_01_16 ;
+    ould:hasUpdatableEntity ex:house_-_roof_-_slab_left ;
+    ould:isUpdateChainElementOf ex:uc_slab_left .
+
+ex:ue_slab_right_batch_2025_01_16 a time:Instant,
+        ould:Update ;
+    time:inXSDDateTime "2025-02-08T16:03:00Z"^^xsd:dateTime ;
+    prov:wasGeneratedBy ex:ua_slab_right_batch_2025_01_16 ;
+    ocp:hasActualTime "2025-01-16T09:10:00Z"^^xsd:dateTime ;
+    ould:hasPredecessor ex:ue_slab_right_ld_2025_01_08 ;
+    ould:hasUpdatableEntity ex:house_-_roof_-_slab_right ;
+    ould:isUpdateChainElementOf ex:uc_slab_right .
+
+ex:ue_slab_right_online_2025_01_16 a time:Instant,
+        ould:Update ;
+    time:inXSDDateTime "2025-02-22T16:03:00Z"^^xsd:dateTime ;
+    prov:wasGeneratedBy ex:ua_slab_right_online_2025_01_16 ;
+    ocp:hasActualTime "2025-01-16T09:30:00Z"^^xsd:dateTime ;
+    ould:hasPredecessor ex:ue_slab_right_batch_2025_01_16 ;
+    ould:hasUpdatableEntity ex:house_-_roof_-_slab_right ;
+    ould:isUpdateChainElementOf ex:uc_slab_right .

@@ -1,0 +1,51 @@
+# OULD-Paketrunner. Keine CMA-Suiten. Pfade relativ zu --tree (Elternordner von OULD/).
+version: 1
+package_id: OULD
+
+ontologies:
+  OULD:
+    ns: "https://w3id.org/cmod/ould#"
+    tbox: OULD/TBOX/OULD_TBOX.ttl
+    shapes: OULD/SHACL/OULD_SHACL-Shapes.ttl
+    imports: []
+  OCP:
+    ns: "https://w3id.org/cmod/ocp#"
+    tbox: OCP/TBOX/OCP_TBOX.ttl
+    shapes: OCP/SHACL/OCP_SHACL-Shapes.ttl
+    imports: []
+  OCCP:
+    ns: "https://w3id.org/cmod/occp#"
+    tbox: OCCP/TBOX/OCCP_TBOX.ttl
+    shapes: OCCP/SHACL/OCCP_SHACL-Shapes.ttl
+    imports: [OCP]
+  AMO:
+    ns: "https://w3id.org/cmod/amo#"
+    tbox: AMO/TBOX/AMO_TBOX.ttl
+    shapes: AMO/SHACL/AMO_SHACL-Shapes.ttl
+    imports: [OCP, OULD]
+
+external_imports:
+  "http://www.w3.org/2006/time#": _runner/imports/time.ttl
+  "http://www.w3.org/ns/prov-o#": _runner/imports/prov-o.ttl
+  "http://purl.org/dc/terms/": _runner/imports/dcterms.ttl
+  "http://www.opengis.net/ont/geosparql": _runner/imports/geosparql.ttl
+
+validation_suites:
+  - id: OULD
+    folder: OULD/ABOX
+    include: [series/*.ttl, failcases/*.ttl, construct_verification/*.ttl]
+    pipeline: ould
+    expectations: OULD/ABOX/expected_validation.csv
+    series: ABOX/series/SERIES.csv
+
+construct_verification:
+  - {id: OULD_construct, dir: OULD/ABOX/construct_verification, rq_dir: OULD/SPARQL/construct}
+
+query_suites:
+  - id: OULD_queries
+    graph: {tboxes: [OULD, OCP, OCCP], files: [OULD/ABOX/series/OULD_OCCP_S12_Inverses_DataLocation.ttl], pipeline: ould}
+    queries: [OULD/SPARQL/series/*.rq]
+    expected: {type: rowlist_json, dir: OULD/ABOX/expected_results, name: "{stem}.json"}
+
+pipeline_order_suites:
+  - {id: OULD_order, dir: OULD/SPARQL/construct, stems: [OULD_CMA_STEMS]}

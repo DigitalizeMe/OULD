@@ -1,0 +1,65 @@
+@prefix ex: <http://example.org/example#> .
+@prefix occp: <https://w3id.org/cmod/occp#> .
+@prefix ocp: <https://w3id.org/cmod/ocp#> .
+@prefix ould: <https://w3id.org/cmod/ould#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+
+# ====================================================================================
+# OULD_OCCP_S08_SiteContainer
+# Goal:
+#   - Site container groups parsed IFC entities
+#   - container membership and lifecycle stubs.
+#   - Demonstrates:
+#       * ould:Container; ould:contains
+#   - Related:
+#       * SPARQL/series/S08_container_membership.rq
+#       * container membership is written in this file
+#       * SHACL: Container
+# ====================================================================================
+
+
+ex:phaseA_building ocp:hasActualEnd ex:instant_ReviewApproval_building_act .
+
+ex:phaseA_floor ocp:hasActualEnd ex:instant_ReviewApproval_floor_act .
+
+ex:phaseA_model ocp:hasActualEnd ex:instant_ReviewApproval_model_act .
+
+ex:phaseA_slab ocp:hasActualEnd ex:instant_ReviewApproval_slab_act .
+
+ex:phaseA_slab_left ocp:hasActualEnd ex:instant_ReviewApproval_slab_left_act .
+
+ex:phaseA_slab_right ocp:hasActualEnd ex:instant_ReviewApproval_slab_right_act .
+
+ex:IFC_Architecture_parsed ould:isContainedIn ex:IFC_Site_parsed .
+
+ex:IFC_Site_parsed a ould:Container ;
+    ould:contains ex:IFC_Architecture_parsed ;
+    ould:hasHash "h_IFC_Site_v1" ;
+    ould:hasIFCModelID "0MeIOxWsw2OFyUb2VKewKj" .
+
+ex:instant_ReviewApproval_building_act a occp:ReviewApproval ;
+    ocp:belongsToPhase ex:phaseB_building_review ;
+    ocp:hasActualTime "2025-01-18T00:00:00Z"^^xsd:dateTime .
+
+ex:instant_ReviewApproval_floor_act a occp:ReviewApproval ;
+    ocp:belongsToPhase ex:phaseB_floor_review ;
+    ocp:hasActualTime "2025-01-10T00:00:00Z"^^xsd:dateTime .
+
+ex:instant_ReviewApproval_model_act a occp:ReviewApproval ;
+    ocp:belongsToPhase ex:phaseB_model_review ;
+    ocp:hasActualTime "2025-01-20T00:00:00Z"^^xsd:dateTime .
+
+ex:instant_ReviewApproval_slab_act a occp:ReviewApproval ;
+    ocp:belongsToPhase ex:phaseB_slab_review ;
+    ocp:hasActualTime "2025-01-13T00:00:00Z"^^xsd:dateTime .
+
+ex:instant_ReviewApproval_slab_left_act a occp:ReviewApproval ;
+    ocp:belongsToPhase ex:phaseB_slab_left_review ;
+    ocp:hasActualTime "2025-01-12T00:00:00Z"^^xsd:dateTime .
+
+ex:instant_ReviewApproval_slab_right_act a occp:ReviewApproval ;
+    ocp:belongsToPhase ex:phaseB_slab_right_review ;
+    ocp:hasActualTime "2025-01-12T00:00:00Z"^^xsd:dateTime .

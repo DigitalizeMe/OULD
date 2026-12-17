@@ -1,0 +1,18 @@
+# OULD CONSTRUCT Query 4: prov:generated and prov:wasGeneratedBy
+# Closes either direction. Shapes read prov:generated|^prov:wasGeneratedBy, and this
+# template materialises the missing direction so both triples are present.
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX ould: <https://w3id.org/cmod/ould#>
+CONSTRUCT {
+  ?u prov:wasGeneratedBy ?a .
+  ?a prov:generated ?u .
+}
+WHERE {
+  {
+    ?a a ould:UpdateActivity ;
+       prov:generated ?u .
+  } UNION {
+    ?u prov:wasGeneratedBy ?a .
+    ?a a ould:UpdateActivity .
+  }
+}

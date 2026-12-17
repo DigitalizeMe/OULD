@@ -1,0 +1,48 @@
+@prefix ex: <http://example.org/example#> .
+@prefix occp: <https://w3id.org/cmod/occp#> .
+@prefix ocp: <https://w3id.org/cmod/ocp#> .
+@prefix ould: <https://w3id.org/cmod/ould#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+
+# ====================================================================================
+# OULD_OCCP_S11_IFCIDChange
+# Goal:
+#   - IFC model ID change captured on UpdateActivity.
+#   - Demonstrates:
+#       * ould:hasPreviousIFCModelID / ould:hasNewIFCModelID
+#       * ould:hasPreviousHash / ould:hasNewHash
+#   - Related:
+#       * SPARQL/series/S11_id_and_hash_deltas.rq (CQ4, CQ5)
+# ====================================================================================
+
+
+ex:floor ould:hasChronologyEntry ex:instant_EditBeforeSubmission_floor_2025_01_20 ;
+    ould:hasIFCModelID "39SkKlv44rz4E6Xqg4aUCv" .
+
+ex:ua_floor_ifcid_change_2025_01_20 a ould:UpdateActivity ;
+    prov:generated ex:ue_floor_ifcid_change_2025_01_20 ;
+    ould:hasNewHash "h_floor_v2_2" ;
+    ould:hasNewIFCModelID "39SkKlv44rz4E6Xqg4aUCv" ;
+    ould:hasPreviousHash "h_floor_v2_1" ;
+    ould:hasPreviousIFCModelID "3zR0BOEcLADRKln4HYporH" ;
+    ould:hasUpdatedEvent ex:instant_EditBeforeSubmission_floor_2025_01_20 .
+
+ex:uc_floor ould:hasUpdateChainElement ex:ue_floor_ifcid_change_2025_01_20 .
+
+ex:instant_EditBeforeSubmission_floor_2025_01_20 a time:Instant,
+        time:TemporalEntity,
+        occp:EditBeforeSubmissionToReview ;
+    ocp:belongsToPhase ex:phaseA_floor ;
+    ocp:hasActualTime "2025-01-20T09:00:00Z"^^xsd:dateTime .
+
+ex:ue_floor_ifcid_change_2025_01_20 a time:Instant,
+        ould:Update ;
+    time:inXSDDateTime "2025-03-22T21:35:49Z"^^xsd:dateTime ;
+    prov:wasGeneratedBy ex:ua_floor_ifcid_change_2025_01_20 ;
+    ocp:hasActualTime "2025-01-20T09:00:00Z"^^xsd:dateTime ;
+    ould:hasPredecessor ex:ue_floor_online_2025_01_16 ;
+    ould:hasUpdatableEntity ex:floor ;
+    ould:isUpdateChainElementOf ex:uc_floor .
